@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 import { CTASection, TrustStrip, OfficialTrustBanner } from "@/components/sections";
 import { LeadForm } from "@/components/lead-form";
 import { JsonLd, breadcrumbSchema, localBusinessSchema, organizationSchema } from "@/components/json-ld";
-import { HiOutlineShieldCheck, HiOutlineClock, HiOutlineStar, HiOutlineUsers } from "react-icons/hi2";
+import { HiOutlineShieldCheck, HiOutlineClock, HiOutlineStar, HiOutlineUsers, HiOutlineCheckCircle } from "react-icons/hi2";
 
 export const metadata: Metadata = {
   title: "About Homzcare | Dubai Smart Home & Maintenance Specialists",
@@ -68,8 +68,8 @@ export default function AboutPage() {
                 "Satisfaction Guaranteed - We get it right, or we fix it",
                 "24/7 Emergency Support - Help when you need it most",
               ].map((v, i) => (
-                <li key={v} className={`reveal delay-${(i + 1) * 75} flex items-start gap-2 text-ink-soft`}>
-                  <span className="mt-1 h-2 w-2 rounded-full bg-green" />
+                <li key={v} className={`reveal delay-${(i + 1) * 75} flex items-start gap-2.5 text-ink-soft`}>
+                  <HiOutlineCheckCircle className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
                   <span>{v}</span>
                 </li>
               ))}

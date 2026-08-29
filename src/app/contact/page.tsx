@@ -1,21 +1,48 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
-import { LeadForm } from "@/components/lead-form";
 import { JsonLd, breadcrumbSchema, localBusinessSchema } from "@/components/json-ld";
-import { HiOutlinePhone, HiOutlineMapPin, HiOutlineClock, HiOutlineShieldCheck } from "react-icons/hi2";
-import { HiOutlineMail } from "react-icons/hi";
-import { FaWhatsapp } from "react-icons/fa";
+import { ContactForm } from "./ContactForm";
+import {
+  HiOutlinePhone,
+  HiOutlineMapPin,
+  HiOutlineClock,
+  HiOutlineEnvelope,
+} from "react-icons/hi2";
+import { FaWhatsapp } from "react-icons/fa6";
 
 export const metadata: Metadata = {
-  title: "Contact Homzcare | Get a Free Quote in Dubai",
+  title: "Contact Us | Homzcare Dubai Smart Home & Technical Services",
   description:
-    "Contact Homzcare for smart home, CCTV, electrical, AC, plumbing, and handyman services in Dubai. We respond within 30 minutes during business hours.",
+    "Contact Homzcare for licensed CCTV, smart home automation, AC & climate management, electrical, and 24/7 residential villa maintenance across Dubai. Rapid 30-minute response.",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact Us | Homzcare Dubai Smart Home & Technical Services",
+    description:
+      "Same-day technical service across Dubai. Speak with certified engineers for transparent quotes and rapid dispatch.",
+    url: `${siteConfig.url}/contact`,
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: `${siteConfig.url}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Homzcare Smart Home Technical Services Dubai",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | Homzcare Dubai",
+    description: "Get in touch with certified technicians across Dubai for same-day service.",
+    images: [`${siteConfig.url}/og-image.jpg`],
+  },
 };
 
 export default function ContactPage() {
   return (
-    <>
+    <main className="min-h-screen bg-slate-50 text-slate-900 selection:bg-emerald-500 selection:text-white">
+      {/* JSON-LD Structured Data */}
       <JsonLd
         data={[
           localBusinessSchema(),
@@ -26,142 +53,173 @@ export default function ContactPage() {
         ]}
       />
 
-      <section className="bg-soft border-b border-line overflow-hidden">
-        <div className="container-x py-14 md:py-20">
-          <div className="max-w-3xl">
-            <h1 className="reveal h-eyebrow">Contact</h1>
-            <h2 className="reveal delay-100 h-title">Get in touch with Homzcare</h2>
-            <p className="reveal delay-200 h-sub mt-4">
-              Call, WhatsApp, email, or use the form below. We respond within 30 minutes during
-              business hours, 7 days a week.
-            </p>
-          </div>
+      {/* =========================================================================
+          1. HERO HEADER SECTION (Dark cinematic background, centered title)
+          ========================================================================= */}
+      <section className="relative overflow-hidden bg-navy text-white pt-20 pb-44 sm:pt-24 sm:pb-52 md:pt-28 md:pb-60">
+        {/* Background Image with Dark Overlay */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=85&auto=format&fit=crop"
+            alt="Luxury modern Dubai villa with smart home automation and technical engineering"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center transform scale-105"
+          />
+          {/* Subtle Dark Gradient Overlay for Maximum Readability */}
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-[#0e2444]/80 via-[#102a50]/75 to-[#0b1b33]/90"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* Hero Centered Content */}
+        <div className="relative z-10 container-x text-center max-w-3xl mx-auto px-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
+            Contact us
+          </h1>
+          <p className="text-base sm:text-lg text-slate-200/90 font-normal leading-relaxed max-w-2xl mx-auto">
+            Homzcare is ready to provide the right smart home & maintenance solution according to your needs
+          </p>
         </div>
       </section>
 
-      <section className="section bg-white overflow-hidden">
-        <div className="container-x grid lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column: Direct Contact Details & Fast Response Promise */}
-          <div className="reveal delay-100 lg:col-span-5 h-full">
-            <div className="h-full rounded-2xl border border-line bg-white p-6 sm:p-8 shadow-[0_8px_30px_-12px_rgba(27,58,107,0.12)] flex flex-col justify-between">
+      {/* =========================================================================
+          2. FLOATING WHITE CARD (Get in touch + Send us a message)
+          ========================================================================= */}
+      <section className="container-x px-4 sm:px-6 lg:px-8 pb-16 md:pb-24">
+        <div className="max-w-6xl mx-auto -mt-32 sm:-mt-40 md:-mt-48 relative z-20 bg-white rounded-3xl p-6 sm:p-10 md:p-14 shadow-[0_25px_70px_-15px_rgba(16,42,80,0.12)] border border-slate-100">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+            
+            {/* LEFT COLUMN: Get in touch */}
+            <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-navy">Reach us directly</h2>
-                <p className="mt-1.5 text-sm text-ink-soft">
-                  Contact: <span className="font-semibold text-navy">{siteConfig.contactPerson}</span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-navy tracking-tight mb-2">
+                  Get in touch
+                </h2>
+                <p className="text-sm text-slate-500 font-normal leading-relaxed mb-8">
+                  Contact our certified technical team for fast assessments, transparent quotes, and same-day dispatch across Dubai.
                 </p>
 
-                <ul className="mt-6 space-y-4 text-sm">
-                  <li className="flex items-start gap-3.5">
-                    <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-soft text-navy text-lg shrink-0 mt-0.5">
-                      <HiOutlinePhone />
-                    </span>
-                    <div>
-                      <a href={`tel:${siteConfig.phone.primary}`} className="font-bold text-navy hover:text-green text-base block transition-colors">
-                        {siteConfig.phone.primaryDisplay}
-                      </a>
-                      <p className="text-ink-soft text-xs mt-0.5">Landline: Call our office directly</p>
+                {/* Circular Icon Info Rows */}
+                <div className="space-y-6">
+                  {/* Head Office */}
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
+                      <HiOutlineMapPin className="h-5 w-5" />
                     </div>
-                  </li>
-
-                  <li className="flex items-start gap-3.5">
-                    <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366] text-xl shrink-0 mt-0.5">
-                      <FaWhatsapp />
-                    </span>
                     <div>
+                      <h3 className="text-sm font-bold text-navy mb-0.5">Head Office</h3>
+                      <p className="text-sm text-slate-600 leading-snug">
+                        {siteConfig.address.line1}, {siteConfig.address.line2}
+                      </p>
+                      <p className="text-xs text-slate-400 mt-0.5">{siteConfig.address.city}, UAE</p>
+                    </div>
+                  </div>
+
+                  {/* Email Us */}
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
+                      <HiOutlineEnvelope className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-navy mb-0.5">Email Us</h3>
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="text-sm font-semibold text-slate-700 hover:text-green transition-colors block"
+                      >
+                        {siteConfig.email}
+                      </a>
+                      <p className="text-xs text-slate-400 mt-0.5">We reply the same business day</p>
+                    </div>
+                  </div>
+
+                  {/* Call Us / Landline */}
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
+                      <HiOutlinePhone className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-navy mb-0.5">Call Us</h3>
+                      <a
+                        href={`tel:${siteConfig.phone.primary}`}
+                        className="text-sm font-semibold text-slate-700 hover:text-green transition-colors block"
+                      >
+                        Phone: {siteConfig.phone.primaryDisplay}
+                      </a>
+                      <a
+                        href={`tel:${siteConfig.phone.mobile}`}
+                        className="text-xs text-slate-500 hover:text-green transition-colors block mt-0.5"
+                      >
+                        Mobile: {siteConfig.phone.mobileDisplay}
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* WhatsApp */}
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
+                      <FaWhatsapp className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-navy mb-0.5">WhatsApp</h3>
                       <a
                         href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-navy hover:text-green text-base block transition-colors"
+                        className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors block"
                       >
-                        {siteConfig.whatsappDisplay} <span className="text-xs font-semibold text-green">(WhatsApp)</span>
+                        {siteConfig.whatsappDisplay} <span className="text-xs font-normal text-slate-500">(Fastest)</span>
                       </a>
-                      <p className="text-ink-soft text-xs mt-0.5">Fastest way to get a quote & dispatch</p>
+                      <p className="text-xs text-slate-400 mt-0.5">Instant quotes and technician dispatch</p>
                     </div>
-                  </li>
+                  </div>
 
-                  <li className="flex items-start gap-3.5">
-                    <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-soft text-navy text-lg shrink-0 mt-0.5">
-                      <HiOutlineMail />
-                    </span>
+                  {/* Business Hours */}
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
+                      <HiOutlineClock className="h-5 w-5" />
+                    </div>
                     <div>
-                      <a href={`mailto:${siteConfig.email}`} className="font-semibold text-navy hover:text-green text-sm block transition-colors">
-                        {siteConfig.email}
-                      </a>
-                      <p className="text-ink-soft text-xs mt-0.5">We reply the same business day</p>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start gap-3.5">
-                    <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-soft text-navy text-lg shrink-0 mt-0.5">
-                      <HiOutlineMapPin />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-navy text-sm">{siteConfig.address.line1}, {siteConfig.address.line2}</p>
-                      <p className="text-ink-soft text-xs mt-0.5">{siteConfig.address.city}, UAE</p>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start gap-3.5">
-                    <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-soft text-navy text-lg shrink-0 mt-0.5">
-                      <HiOutlineClock />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-navy text-sm">Business hours</p>
-                      <p className="text-ink-soft text-xs mt-0.5">{siteConfig.hours.weekday} &middot; {siteConfig.hours.sunday}</p>
-                      <p className="text-green text-xs font-semibold mt-0.5">{siteConfig.hours.emergency}</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Bottom Fast Response Guarantee Section */}
-              <div className="mt-8 pt-6 border-t border-line/70">
-                <div className="flex items-start gap-3.5">
-                  <span className="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 text-lg shrink-0 mt-0.5 border border-emerald-500/20">
-                    <HiOutlineShieldCheck className="h-5 w-5" />
-                  </span>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-navy text-sm sm:text-[15px]">
-                      Fast Response Guarantee
-                    </h3>
-                    <p className="text-ink-soft text-xs mt-1 leading-relaxed">
-                      Certified technical team on standby across Dubai for emergency dispatch and same-day assessments.
-                    </p>
-                    <div className="mt-3.5 inline-flex items-center text-xs font-semibold text-navy bg-soft px-3 py-1.5 rounded-lg border border-line/80">
-                      <span>Average callback within 30 minutes</span>
+                      <h3 className="text-sm font-bold text-navy mb-0.5">Business Hours</h3>
+                      <p className="text-sm text-slate-600 leading-snug">
+                        {siteConfig.hours.weekday}
+                      </p>
+                      <p className="text-xs text-slate-500 mt-0.5">{siteConfig.hours.sunday}</p>
+                      <p className="text-xs font-semibold text-emerald-600 mt-0.5">{siteConfig.hours.emergency}</p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Right Column: Send Us a Message Form */}
-          <div className="reveal delay-200 lg:col-span-7 h-full">
-            <LeadForm variant="contact" source="contact" />
+            {/* RIGHT COLUMN: Send us a message */}
+            <div className="lg:col-span-7 lg:pl-4">
+              <ContactForm />
+            </div>
+
           </div>
         </div>
       </section>
 
-      <section className="bg-soft overflow-hidden">
-        <div className="container-x py-10">
-          <h2 className="reveal h-title">Visit us</h2>
-          <p className="reveal delay-100 h-sub mt-2">{siteConfig.address.full}</p>
-          <div className="reveal delay-200 mt-5 rounded-xl overflow-hidden border border-line shadow-xs">
-            <iframe
-              title="Homzcare office location on map"
-              src={siteConfig.address.mapEmbedUrl}
-              width="100%"
-              height="420"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              style={{ border: 0 }}
-              allowFullScreen
-            />
-          </div>
+      {/* =========================================================================
+          3. FULL-WIDTH MAP SECTION (Matching Reference Bottom Map)
+          ========================================================================= */}
+      <section className="w-full bg-slate-100 border-t border-slate-200">
+        <div className="w-full h-[400px] sm:h-[450px] relative">
+          <iframe
+            title="Homzcare office location on Google Maps in Business Bay Dubai"
+            src={siteConfig.address.mapEmbedUrl}
+            width="100%"
+            height="100%"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            style={{ border: 0 }}
+            allowFullScreen
+          />
         </div>
       </section>
-    </>
+    </main>
   );
 }

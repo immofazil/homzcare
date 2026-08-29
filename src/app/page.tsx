@@ -14,7 +14,6 @@ import {
   OfficialTrustBanner,
   OfficialTrustCards,
   HeroTrustBadges,
-  TrustConstellation,
 } from "@/components/sections";
 import { ServicesAccordionSection } from "@/sections/ServicesAccordionSection";
 import { ServicesCarousel } from "@/components/ServicesCarousel";
@@ -81,40 +80,31 @@ export default function HomePage() {
             aria-hidden
           />
         </div>
-        <div className="relative container-x py-12 md:py-16 text-white w-full">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            {/* Left Column: Headline, Subtext, CTAs */}
-            <div className="lg:col-span-7 xl:col-span-7">
-              <div className="hero-kicker reveal">
-                <span className="text-green font-sans font-bold text-xs" aria-hidden="true">&bull;</span>
-                <span>Dubai</span>
-                <span className="text-green font-sans font-bold text-xs" aria-hidden="true">&bull;</span>
-                <span>Licensed</span>
-                <span className="text-green font-sans font-bold text-xs" aria-hidden="true">&bull;</span>
-                <span>24/7 Technical Services</span>
-              </div>
-              <h1 className="reveal delay-100 mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
-                We Make Your Home <span className="text-green font-['Orbitron',sans-serif] font-black tracking-wide inline-block drop-shadow-xs">Smarter</span>
-              </h1>
-              <p className="reveal delay-200 mt-5 text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
-                Integrated smart solutions that bring comfort, security, efficiency, and control to your fingertips across Dubai. Licensed technical team on speed dial.
-              </p>
-              <div className="reveal delay-300 mt-8 flex flex-col sm:flex-row gap-3.5">
-                <Link href="/contact" className="btn btn-primary !py-3.5 !px-6 text-base shadow-md">
-                  Get a Free Quote <HiOutlineArrowRight />
-                </Link>
-                <a
-                  href={`tel:${siteConfig.phone.primary}`}
-                  className="btn bg-white/10 backdrop-blur text-white border border-white/30 hover:bg-white hover:text-navy !py-3.5 !px-6 text-base"
-                >
-                  <HiOutlinePhone /> Call Us Now: {siteConfig.phone.primaryDisplay}
-                </a>
-              </div>
+        <div className="relative container-x py-16 md:py-24 text-white w-full">
+          <div className="max-w-3xl">
+            <div className="hero-kicker hero-reveal">
+              <span>Dubai</span>
+              <span className="text-emerald-400/60 font-light mx-1 select-none" aria-hidden="true">|</span>
+              <span>Licensed</span>
+              <span className="text-emerald-400/60 font-light mx-1 select-none" aria-hidden="true">|</span>
+              <span>24/7 Technical Services</span>
             </div>
-
-            {/* Right Column: High-Impact Trust Constellation HUD */}
-            <div className="reveal delay-200 lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end">
-              <TrustConstellation />
+            <h1 className="hero-reveal mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
+              We Make Your Home <span className="text-emerald-400 font-extrabold tracking-tight inline-block drop-shadow-sm">Smarter</span>
+            </h1>
+            <p className="hero-reveal mt-5 text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
+              Integrated smart solutions that bring comfort, security, efficiency, and control to your fingertips across Dubai. Licensed technical team on speed dial.
+            </p>
+            <div className="hero-reveal mt-8 flex flex-col sm:flex-row gap-3.5">
+              <Link href="/contact" className="btn btn-primary !py-3.5 !px-6 text-base shadow-md">
+                Get a Free Quote <HiOutlineArrowRight />
+              </Link>
+              <a
+                href={`tel:${siteConfig.phone.primary}`}
+                className="btn bg-white/10 backdrop-blur text-white border border-white/30 hover:bg-white hover:text-navy !py-3.5 !px-6 text-base"
+              >
+                <HiOutlinePhone /> Call Us Now: {siteConfig.phone.primaryDisplay}
+              </a>
             </div>
           </div>
         </div>

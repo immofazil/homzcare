@@ -62,9 +62,8 @@ export function CTASection() {
     <section className="bg-navy text-white overflow-hidden">
       <div className="container-x py-14 md:py-16 text-center">
         <div className="reveal hero-kicker justify-center mb-4">
-          <span className="text-green font-sans font-bold text-xs" aria-hidden="true">&bull;</span>
           <span>Expert Maintenance</span>
-          <span className="text-green font-sans font-bold text-xs" aria-hidden="true">&bull;</span>
+          <span className="text-emerald-400/60 font-light mx-1 select-none" aria-hidden="true">|</span>
           <span>Exceptional Service</span>
         </div>
         <h2 className="reveal delay-100 text-3xl md:text-4xl font-bold leading-tight">
@@ -102,7 +101,6 @@ export {
   QualityRosetteIcon,
   Support24Icon,
 } from "@/components/trust-banner";
-export { TrustConstellation } from "@/components/trust-constellation";
 
 export function StepCard({
   num,

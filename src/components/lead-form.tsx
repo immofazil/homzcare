@@ -213,7 +213,7 @@ export function LeadForm({
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate autoComplete="off">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor={`${variant}-name`} className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">
@@ -229,7 +229,12 @@ export function LeadForm({
                   }}
                   onBlur={(e) => validateName(e.target.value)}
                   required
-                  autoComplete="name"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  data-lpignore="true"
+                  data-form-type="other"
                   placeholder="Your name"
                   className={`w-full h-11 px-3.5 py-2.5 rounded-lg border ${
                     nameError ? "border-red-500 bg-red-50/20" : "border-line bg-white"
@@ -257,9 +262,14 @@ export function LeadForm({
                   }}
                   onBlur={(e) => validatePhone(e.target.value)}
                   required
-                  autoComplete="tel"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  data-lpignore="true"
+                  data-form-type="other"
                   placeholder="+971 5x xxx xxxx"
-                  className={`w-full h-11 px-3.5 py-2.5 rounded-lg border ${
+                  className={`w-full h-11 px-4 py-2.5 rounded-lg border ${
                     phoneError ? "border-red-500 bg-red-50/20" : "border-line bg-white"
                   } text-sm text-ink transition-all focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15`}
                 />
@@ -279,7 +289,12 @@ export function LeadForm({
                 id={`${variant}-email`}
                 name="email"
                 type="email"
-                autoComplete="email"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                data-lpignore="true"
+                data-form-type="other"
                 placeholder="you@example.com"
                 className="w-full h-11 px-3.5 py-2.5 rounded-lg border border-line bg-white text-sm text-ink transition-all focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15"
               />

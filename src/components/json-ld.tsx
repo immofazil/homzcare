@@ -97,18 +97,45 @@ export const articleSchema = (
   description: string,
   url: string,
   publishDate: string,
-  author: string,
+  author: string | { name: string; role?: string; bio?: string },
+  image?: string,
+  dateModified?: string,
+  category?: string,
+  reviewedBy?: string,
 ) => ({
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "BlogPosting",
   headline: title,
   description,
   url,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": url,
+  },
+  image: image ? (image.startsWith("http") ? image : `${siteConfig.url}${image}`) : `${siteConfig.url}/og-image.jpg`,
   datePublished: publishDate,
-  author: { "@type": "Organization", name: author },
+  dateModified: dateModified || publishDate,
+  articleSection: category || "Home Maintenance & Security",
+  inLanguage: "en-AE",
+  isAccessibleForFree: true,
+  author: typeof author === "string" 
+    ? { "@type": "Organization", name: author }
+    : {
+        "@type": "Person",
+        name: author.name,
+        jobTitle: author.role || "Technical Specialist",
+        description: author.bio,
+      },
+  reviewedBy: reviewedBy
+    ? {
+        "@type": "Person",
+        name: reviewedBy.replace(/,\s*.*$/, ""),
+      }
+    : undefined,
   publisher: {
     "@type": "Organization",
     name: siteConfig.name,
+    url: siteConfig.url,
     logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo.svg` },
   },
 });
