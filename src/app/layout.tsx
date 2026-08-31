@@ -106,8 +106,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/google-sans" />
       </head>
-      <body className="bg-white text-ink antialiased">
+      <body className="bg-white text-ink antialiased font-sans">
         <RevealObserver />
         <Header />
         <main id="main">{children}</main>

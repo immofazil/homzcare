@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 import { services, blogPosts } from "@/lib/data";
 import { iconByKey } from "@/components/icon-map";
@@ -134,49 +135,122 @@ export default function HomePage() {
               <ProcessStep step="1" title="Tell us what you need" desc="WhatsApp, call, or submit a request. We listen first." />
             </div>
             <div className="reveal delay-200">
-              <ProcessStep step="2" title="Get a clear quote" desc="Fixed price in writing with no hidden fees." />
+              <ProcessStep step="2" title="We diagnose & quote" desc="Clear, fixed pricing upfront before any work starts." />
             </div>
             <div className="reveal delay-300">
-              <ProcessStep step="3" title="We arrive on time" desc="Punctual service as scheduled by skilled technicians." />
+              <ProcessStep step="3" title="We execute cleanly" desc="Licensed technicians, proper tools, zero mess left behind." />
             </div>
             <div className="reveal delay-400">
-              <ProcessStep step="4" title="Job done & clean" desc="Satisfaction guaranteed. We get it right or we fix it." />
+              <ProcessStep step="4" title="Sign-off & warranty" desc="You inspect, approve, and get guaranteed peace of mind." />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Areas We Serve - Clean 5-Column Uniform Grid */}
+      {/* Areas We Serve - Clean Editorial Directory */}
       <AreasWeServeSection />
 
+      {/* Homzcare Technical Journal - Editorial Magazine Layout */}
       <section className="section bg-soft overflow-hidden">
         <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-8">
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-10 md:mb-12">
             <div className="reveal">
-              <h1 className="h-eyebrow">From the blog</h1>
-              <h2 className="h-title">Practical guides for Dubai homeowners</h2>
+              <h1 className="h-eyebrow font-heading mb-1">TECHNICAL JOURNAL</h1>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy tracking-tight font-heading">
+                Engineering Insights for Dubai Properties
+              </h2>
             </div>
-            <Link href="/blog" className="reveal delay-100 text-sm font-semibold text-navy hover:text-green inline-flex items-center gap-1">
-              All articles <HiOutlineArrowRight />
+            <Link
+              href="/blog"
+              className="reveal delay-100 text-sm font-bold text-navy hover:text-green inline-flex items-center gap-1.5 font-heading"
+            >
+              <span>Explore all publications</span>
+              <HiOutlineArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {blogPosts.slice(0, 3).map((post, idx) => (
+
+          {/* Editorial Magazine Split: Lead Story (Left) + Curated List (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* LEFT: Lead Featured Article (7 Cols) */}
+            {blogPosts[0] && (
               <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className={`reveal delay-${(idx + 1) * 100} card flex flex-col h-full`}
+                href={`/blog/${blogPosts[0].slug}`}
+                className="lg:col-span-7 group flex flex-col"
               >
-                <div className="text-[12px] font-semibold uppercase tracking-wide text-green mb-2">
-                  {post.category}
+                <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-navy shadow-sm group-hover:shadow-md transition-shadow mb-4">
+                  <Image
+                    src={blogPosts[0].featuredImage.url}
+                    alt={blogPosts[0].featuredImage.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 700px"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-60" />
                 </div>
-                <h3 className="text-[17px] font-bold text-navy leading-snug mb-2">{post.title}</h3>
-                <p className="text-sm text-ink-soft leading-relaxed flex-1">{post.excerpt}</p>
-                <div className="mt-4 text-[12px] text-ink-mute">
-                  {post.readTime} &middot; {new Date(post.publishDate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-green font-heading mb-2">
+                  <span>{blogPosts[0].category}</span>
+                  <span className="text-line">•</span>
+                  <span className="text-ink-mute font-medium">
+                    {blogPosts[0].readTime}
+                  </span>
                 </div>
+
+                <h3 className="text-xl sm:text-2xl font-bold text-navy group-hover:text-green transition-colors leading-snug font-heading mb-2.5">
+                  {blogPosts[0].title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-ink-soft leading-relaxed font-sans line-clamp-3 mb-4">
+                  {blogPosts[0].excerpt}
+                </p>
+
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-green group-hover:text-navy font-heading">
+                  <span>Read Investigation</span>
+                  <HiOutlineArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </span>
               </Link>
-            ))}
+            )}
+
+            {/* RIGHT: Curated Secondary Stories (5 Cols) */}
+            <div className="lg:col-span-5 flex flex-col divide-y divide-line/60">
+              {blogPosts.slice(1, 4).map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group py-5 first:pt-0 last:pb-0 flex gap-4 items-start"
+                >
+                  {/* Side Thumbnail */}
+                  <div className="relative w-24 sm:w-28 aspect-[4/3] rounded-xl overflow-hidden bg-navy/5 shrink-0 shadow-2xs">
+                    <Image
+                      src={post.featuredImage.url}
+                      alt={post.featuredImage.alt}
+                      fill
+                      sizes="120px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Story Details */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-green font-heading mb-1">
+                      <span>{post.category}</span>
+                      <span className="text-line">•</span>
+                      <span className="text-ink-mute font-medium lowercase">
+                        {post.readTime}
+                      </span>
+                    </div>
+
+                    <h4 className="text-sm sm:text-base font-bold text-navy group-hover:text-green transition-colors leading-snug font-heading line-clamp-2 mb-1">
+                      {post.title}
+                    </h4>
+
+                    <p className="text-xs text-ink-soft font-sans line-clamp-2">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
