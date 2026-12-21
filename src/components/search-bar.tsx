@@ -8,11 +8,6 @@ import { siteConfig } from "@/lib/site-config";
 import { 
   HiOutlineMagnifyingGlass, 
   HiOutlineXMark, 
-  HiOutlineArrowRight, 
-  HiOutlineSparkles, 
-  HiOutlineMapPin,
-  HiOutlineDocumentText,
-  HiOutlineWrenchScrewdriver
 } from "react-icons/hi2";
 
 interface SearchResultItem {
@@ -132,7 +127,7 @@ export function SearchBar({
           id: `area-${a.slug}`,
           type: "area",
           title: a.name,
-          subtitle: `${a.landmark} · ${a.propertyTypes.join(", ")}`,
+          subtitle: `${a.landmark} - ${a.propertyTypes.join(", ")}`,
           href: "/areas-we-serve",
           badge: "Area",
         });
@@ -151,7 +146,7 @@ export function SearchBar({
           id: `blog-${b.slug}`,
           type: "blog",
           title: b.title,
-          subtitle: `${b.category} · ${b.readTime}`,
+          subtitle: `${b.category} - ${b.readTime}`,
           href: `/blog/${b.slug}`,
           badge: "Guide",
         });
@@ -160,11 +155,6 @@ export function SearchBar({
 
     return items.slice(0, 7);
   }, [query]);
-
-  // Reset selected index when results change
-  useEffect(() => {
-    setSelectedIndex(-1);
-  }, [results]);
 
   const handleSelect = useCallback(
     (href: string) => {
@@ -216,6 +206,7 @@ export function SearchBar({
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            setSelectedIndex(-1);
             setIsOpen(true);
           }}
           onFocus={() => setIsOpen(true)}
@@ -233,6 +224,7 @@ export function SearchBar({
               type="button"
               onClick={() => {
                 setQuery("");
+                setSelectedIndex(-1);
                 setIsOpen(true);
                 inputRef.current?.focus();
               }}
@@ -242,8 +234,8 @@ export function SearchBar({
               <HiOutlineXMark className="h-3.5 w-3.5" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-line/80 bg-white px-1.5 py-0.5 text-[10px] font-medium text-ink-mute/90 shadow-2xs">
-              <span className="text-[11px]">⌘</span>K
+            <kbd className="hidden sm:inline-flex items-center rounded border border-line/80 bg-white px-1.5 py-0.5 text-[10px] font-medium text-ink-mute/90 shadow-2xs">
+              Ctrl+K
             </kbd>
           )}
         </div>
@@ -255,8 +247,8 @@ export function SearchBar({
           {query.trim() === "" ? (
             /* Quick Popular Searches */
             <div className="p-4">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-mute mb-2.5">
-                <HiOutlineSparkles className="text-gold h-3.5 w-3.5" /> Popular Searches
+              <div className="text-xs font-semibold uppercase tracking-wider text-ink-mute mb-2.5">
+                Popular Searches
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {POPULAR_SEARCHES.map((item) => (
@@ -265,6 +257,7 @@ export function SearchBar({
                     type="button"
                     onClick={() => {
                       setQuery(item);
+                      setSelectedIndex(-1);
                       inputRef.current?.focus();
                     }}
                     className="inline-flex items-center rounded-lg bg-soft hover:bg-navy/10 hover:text-navy px-2.5 py-1 text-xs font-medium text-ink-soft transition-colors cursor-pointer"
@@ -279,7 +272,7 @@ export function SearchBar({
             <div className="flex flex-col">
               <div className="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-ink-mute bg-soft/50 border-b border-line/60 flex justify-between items-center">
                 <span>Matching Results ({results.length})</span>
-                <span className="text-[10px] lowercase text-ink-mute/70">Press ↑↓ to navigate</span>
+                <span className="text-[10px] lowercase text-ink-mute/70">Use arrow keys to navigate</span>
               </div>
               <ul className="max-h-[300px] overflow-y-auto divide-y divide-line/40 py-1">
                 {results.map((item, idx) => {
@@ -290,51 +283,29 @@ export function SearchBar({
                         type="button"
                         onClick={() => handleSelect(item.href)}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`w-full flex items-start gap-3 px-4 py-2.5 text-left transition-colors cursor-pointer ${
+                        className={`w-full px-4 py-2.5 text-left transition-colors cursor-pointer ${
                           isSelected ? "bg-soft-2 text-navy" : "hover:bg-soft text-ink"
                         }`}
                       >
-                        <span
-                          className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-                            item.type === "service"
-                              ? "bg-navy/10 text-navy"
-                              : item.type === "area"
-                              ? "bg-green/10 text-green-dark"
-                              : "bg-gold/15 text-gold"
-                          }`}
-                        >
-                          {item.type === "service" && <HiOutlineWrenchScrewdriver className="h-4 w-4" />}
-                          {item.type === "area" && <HiOutlineMapPin className="h-4 w-4" />}
-                          {item.type === "blog" && <HiOutlineDocumentText className="h-4 w-4" />}
-                        </span>
-
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="font-semibold text-[13px] leading-snug truncate">
-                              {item.title}
-                            </span>
-                            <span
-                              className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                                item.type === "service"
-                                  ? "bg-navy/10 text-navy"
-                                  : item.type === "area"
-                                  ? "bg-green/10 text-green-dark"
-                                  : "bg-amber-100 text-amber-800"
-                              }`}
-                            >
-                              {item.badge}
-                            </span>
-                          </div>
-                          <p className="text-[12px] text-ink-mute truncate mt-0.5">
-                            {item.subtitle}
-                          </p>
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold text-[13px] leading-snug truncate">
+                            {item.title}
+                          </span>
+                          <span
+                            className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                              item.type === "service"
+                                ? "bg-navy/10 text-navy"
+                                : item.type === "area"
+                                ? "bg-green/10 text-green-dark"
+                                : "bg-amber-100 text-amber-800"
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
                         </div>
-
-                        <HiOutlineArrowRight
-                          className={`h-4 w-4 shrink-0 mt-1.5 transition-transform ${
-                            isSelected ? "translate-x-0.5 text-navy" : "text-line"
-                          }`}
-                        />
+                        <p className="text-[12px] text-ink-mute truncate mt-0.5">
+                          {item.subtitle}
+                        </p>
                       </button>
                     </li>
                   );
@@ -349,16 +320,12 @@ export function SearchBar({
                   className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-navy hover:text-green-dark transition-colors cursor-pointer"
                 >
                   <span>See all results for &ldquo;{query}&rdquo;</span>
-                  <HiOutlineArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
           ) : (
             /* No Results State */
             <div className="p-6 text-center">
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-soft text-ink-mute mb-2">
-                <HiOutlineMagnifyingGlass className="h-5 w-5" />
-              </div>
               <p className="text-sm font-medium text-ink">No results for &ldquo;{query}&rdquo;</p>
               <p className="text-xs text-ink-mute mt-1">
                 Looking for custom assistance or a service not listed?

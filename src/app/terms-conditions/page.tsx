@@ -3,9 +3,24 @@ import { siteConfig } from "@/lib/site-config";
 import { JsonLd, breadcrumbSchema, localBusinessSchema } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Homzcare Dubai",
-  description: "Homzcare terms and conditions for services provided in Dubai, UAE.",
+  title: "Terms & Conditions",
+  description:
+    "Homzcare (HomeCare Dubai) terms and conditions covering AC maintenance, residential cleaning, smart home automation, and property maintenance across Palm Jumeirah, Dubai Springs, and Dubai.",
   alternates: { canonical: "/terms-conditions" },
+  openGraph: {
+    title: "Terms & Conditions",
+    description:
+      "Terms and conditions for AC maintenance, residential cleaning, and smart home technical services provided by Homzcare in Dubai, UAE.",
+    url: `${siteConfig.url}/terms-conditions`,
+    siteName: siteConfig.name,
+    images: [{ url: `${siteConfig.url}/og-image.jpg`, width: 1200, height: 630, alt: "Homzcare Terms and Conditions" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms & Conditions",
+    description: "Homzcare terms and conditions for services provided in Dubai, UAE.",
+    images: [`${siteConfig.url}/og-image.jpg`],
+  },
 };
 
 export default function TermsPage() {
@@ -21,26 +36,25 @@ export default function TermsPage() {
         ]}
       />
 
-      <section className="bg-soft border-b border-line">
+      <section className="bg-transparent border-b border-line">
         <div className="container-x py-12 md:py-16">
-          <h1 className="h-eyebrow">Legal</h1>
-          <h2 className="h-title">Terms &amp; Conditions</h2>
+          <h1 className="h-title">Terms &amp; Conditions</h1>
           <p className="text-sm text-ink-mute mt-2">Last updated: 1 January 2025</p>
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="container-x max-w-3xl prose">
+      <section className="section bg-transparent">
+        <div className="container-x max-w-3xl prose bg-white/95 p-6 sm:p-10 rounded-3xl border border-line shadow-xs">
           <p>
             These Terms govern your use of www.homzcare.ae and any service provided by Homzcare
-            Smart Home Technical Services (&ldquo;Homzcare&rdquo;). By using our website or engaging our
+            Smart Home Technical Services (&ldquo;Homzcare&rdquo;, &ldquo;HomeCare Dubai&rdquo;). By using our website or engaging our
             services, you agree to these Terms.
           </p>
 
           <h2>1. Services</h2>
           <p>
-            Homzcare provides smart home, CCTV, electrical, AC, plumbing, handyman, and home
-            maintenance services across Dubai, UAE. Service scope, pricing, and warranty are
+            Homzcare provides AC maintenance and duct cleaning, residential and deep cleaning, smart home automation, CCTV, electrical, plumbing, handyman, and home
+            maintenance services across Palm Jumeirah, Dubai Springs, and surrounding Dubai communities. Service scope, pricing, and warranty are
             defined in the written quote or annual maintenance contract provided to the customer.
           </p>
 
@@ -83,7 +97,8 @@ export default function TermsPage() {
           <p>
             Homzcare Smart Home Technical Services<br />
             {siteConfig.address.full}<br />
-            {siteConfig.email} &middot; {siteConfig.phone.primaryDisplay}
+            {siteConfig.email}<br />
+            {siteConfig.phone.primaryDisplay}
           </p>
         </div>
       </section>

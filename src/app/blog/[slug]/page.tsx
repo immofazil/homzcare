@@ -16,18 +16,18 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await params;
   const post = blogBySlug(slug);
-  if (!post) return { title: "Article Not Found | Homzcare Blog" };
+  if (!post) return { title: "Article Not Found" };
 
   const url = `${siteConfig.url}/blog/${post.slug}`;
   const ogImage = post.featuredImage?.url || `${siteConfig.url}/og-image.jpg`;
 
   return {
-    title: `${post.title} | Homzcare Blog`,
+    title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: `${post.title} | Homzcare Blog`,
+      title: post.title,
       description: post.excerpt,
       url,
       siteName: siteConfig.name,
@@ -45,7 +45,7 @@ export async function generateMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} | Homzcare Blog`,
+      title: post.title,
       description: post.excerpt,
       images: [ogImage],
     },

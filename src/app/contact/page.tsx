@@ -3,23 +3,16 @@ import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd, breadcrumbSchema, localBusinessSchema } from "@/components/json-ld";
 import { ContactForm } from "./ContactForm";
-import {
-  HiOutlinePhone,
-  HiOutlineMapPin,
-  HiOutlineClock,
-  HiOutlineEnvelope,
-} from "react-icons/hi2";
-import { FaWhatsapp } from "react-icons/fa6";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Homzcare Dubai Smart Home & Technical Services",
+  title: "Contact Us - AC Maintenance, Cleaning and Smart Home Quotes",
   description:
-    "Contact Homzcare for licensed CCTV, smart home automation, AC & climate management, electrical, and 24/7 residential villa maintenance across Dubai. Rapid 30-minute response.",
+    "Contact Homzcare (HomeCare Dubai) for licensed AC maintenance, residential and deep cleaning, CCTV, smart home automation, and 24/7 villa maintenance across Palm Jumeirah, Dubai Springs, and Dubai.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact Us | Homzcare Dubai Smart Home & Technical Services",
+    title: "Contact Us - AC Maintenance, Cleaning and Smart Home Quotes",
     description:
-      "Same-day technical service across Dubai. Speak with certified engineers for transparent quotes and rapid dispatch.",
+      "Same-day AC maintenance, residential deep cleaning, and smart home technical services across Palm Jumeirah, Dubai Springs, and Dubai.",
     url: `${siteConfig.url}/contact`,
     siteName: siteConfig.name,
     images: [
@@ -33,15 +26,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us | Homzcare Dubai",
-    description: "Get in touch with certified technicians across Dubai for same-day service.",
+    title: "Contact Us - AC Maintenance, Cleaning and Smart Home Quotes",
+    description: "Get in touch with certified technicians across Palm Jumeirah, Dubai Springs, and Dubai for same-day service.",
     images: [`${siteConfig.url}/og-image.jpg`],
   },
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-transparent text-slate-900 selection:bg-emerald-500 selection:text-white">
       {/* JSON-LD Structured Data */}
       <JsonLd
         data={[
@@ -56,7 +49,7 @@ export default function ContactPage() {
       {/* =========================================================================
           1. HERO HEADER SECTION (Dark cinematic background, centered title)
           ========================================================================= */}
-      <section className="relative overflow-hidden bg-navy text-white pt-20 pb-44 sm:pt-24 sm:pb-52 md:pt-28 md:pb-60">
+      <section className="relative overflow-hidden bg-navy text-white pt-14 pb-28 sm:pt-16 sm:pb-32 md:pt-20 md:pb-36">
         {/* Background Image with Dark Overlay */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -80,7 +73,7 @@ export default function ContactPage() {
             Contact us
           </h1>
           <p className="text-base sm:text-lg text-slate-200/90 font-normal leading-relaxed max-w-2xl mx-auto">
-            Homzcare is ready to provide the right smart home & maintenance solution according to your needs
+            Homzcare is ready to assist with AC maintenance, residential deep cleaning, and smart home services across Palm Jumeirah, Dubai Springs, and Dubai.
           </p>
         </div>
       </section>
@@ -89,7 +82,7 @@ export default function ContactPage() {
           2. FLOATING WHITE CARD (Get in touch + Send us a message)
           ========================================================================= */}
       <section className="container-x px-4 sm:px-6 lg:px-8 pb-16 md:pb-24">
-        <div className="max-w-6xl mx-auto -mt-32 sm:-mt-40 md:-mt-48 relative z-20 bg-white rounded-3xl p-6 sm:p-10 md:p-14 shadow-[0_25px_70px_-15px_rgba(16,42,80,0.12)] border border-slate-100">
+        <div className="max-w-6xl mx-auto -mt-16 sm:-mt-20 md:-mt-24 relative z-20 bg-white rounded-3xl p-6 sm:p-10 md:p-14 shadow-[0_25px_70px_-15px_rgba(16,42,80,0.12)] border border-slate-100">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             
             {/* LEFT COLUMN: Get in touch */}
@@ -102,93 +95,68 @@ export default function ContactPage() {
                   Contact our certified technical team for fast assessments, transparent quotes, and same-day dispatch across Dubai.
                 </p>
 
-                {/* Circular Icon Info Rows */}
-                <div className="space-y-6">
+                {/* Clean Hairline Contact Info Rows */}
+                <div className="divide-y divide-slate-200/80 border-y border-slate-200/80">
                   {/* Head Office */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
-                      <HiOutlineMapPin className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-navy mb-0.5">Head Office</h3>
-                      <p className="text-sm text-slate-600 leading-snug">
-                        {siteConfig.address.line1}, {siteConfig.address.line2}
-                      </p>
-                      <p className="text-xs text-slate-400 mt-0.5">{siteConfig.address.city}, UAE</p>
-                    </div>
+                  <div className="py-4">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Head Office</h3>
+                    <p className="text-sm text-slate-700 leading-snug">
+                      {siteConfig.address.line1}, {siteConfig.address.line2}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-0.5">{siteConfig.address.city}, UAE</p>
                   </div>
 
                   {/* Email Us */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
-                      <HiOutlineEnvelope className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-navy mb-0.5">Email Us</h3>
-                      <a
-                        href={`mailto:${siteConfig.email}`}
-                        className="text-sm font-semibold text-slate-700 hover:text-green transition-colors block"
-                      >
-                        {siteConfig.email}
-                      </a>
-                      <p className="text-xs text-slate-400 mt-0.5">We reply the same business day</p>
-                    </div>
+                  <div className="py-4">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Email Us</h3>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="text-sm font-semibold text-navy hover:text-green transition-colors block"
+                    >
+                      {siteConfig.email}
+                    </a>
+                    <p className="text-xs text-slate-500 mt-0.5">We reply the same business day</p>
                   </div>
 
                   {/* Call Us / Landline */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
-                      <HiOutlinePhone className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-navy mb-0.5">Call Us</h3>
-                      <a
-                        href={`tel:${siteConfig.phone.primary}`}
-                        className="text-sm font-semibold text-slate-700 hover:text-green transition-colors block"
-                      >
-                        Phone: {siteConfig.phone.primaryDisplay}
-                      </a>
-                      <a
-                        href={`tel:${siteConfig.phone.mobile}`}
-                        className="text-xs text-slate-500 hover:text-green transition-colors block mt-0.5"
-                      >
-                        Mobile: {siteConfig.phone.mobileDisplay}
-                      </a>
-                    </div>
+                  <div className="py-4">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Call Us</h3>
+                    <a
+                      href={`tel:${siteConfig.phone.primary}`}
+                      className="text-sm font-semibold text-navy hover:text-green transition-colors block tabular-nums"
+                    >
+                      Phone: {siteConfig.phone.primaryDisplay}
+                    </a>
+                    <a
+                      href={`tel:${siteConfig.phone.mobile}`}
+                      className="text-xs text-slate-600 hover:text-navy transition-colors block mt-0.5 tabular-nums"
+                    >
+                      Mobile: {siteConfig.phone.mobileDisplay}
+                    </a>
                   </div>
 
                   {/* WhatsApp */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
-                      <FaWhatsapp className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-navy mb-0.5">WhatsApp</h3>
-                      <a
-                        href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors block"
-                      >
-                        {siteConfig.whatsappDisplay} <span className="text-xs font-normal text-slate-500">(Fastest)</span>
-                      </a>
-                      <p className="text-xs text-slate-400 mt-0.5">Instant quotes and technician dispatch</p>
-                    </div>
+                  <div className="py-4">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">WhatsApp</h3>
+                    <a
+                      href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-navy hover:text-green transition-colors block tabular-nums"
+                    >
+                      {siteConfig.whatsappDisplay} <span className="text-xs font-normal text-slate-500">(Fastest)</span>
+                    </a>
+                    <p className="text-xs text-slate-500 mt-0.5">Instant quotes and technician dispatch</p>
                   </div>
 
                   {/* Business Hours */}
-                  <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-full bg-navy text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5" aria-hidden="true">
-                      <HiOutlineClock className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-navy mb-0.5">Business Hours</h3>
-                      <p className="text-sm text-slate-600 leading-snug">
-                        {siteConfig.hours.weekday}
-                      </p>
-                      <p className="text-xs text-slate-500 mt-0.5">{siteConfig.hours.sunday}</p>
-                      <p className="text-xs font-semibold text-emerald-600 mt-0.5">{siteConfig.hours.emergency}</p>
-                    </div>
+                  <div className="py-4">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Business Hours</h3>
+                    <p className="text-sm text-slate-700 leading-snug">
+                      {siteConfig.hours.weekday}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-0.5">{siteConfig.hours.sunday}</p>
+                    <p className="text-xs font-semibold text-slate-600 mt-0.5">{siteConfig.hours.emergency}</p>
                   </div>
                 </div>
               </div>
@@ -220,6 +188,6 @@ export default function ContactPage() {
           />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
 import { services, type Service } from "@/lib/data";
-import { iconByKey } from "@/components/icon-map";
 import {
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
@@ -51,9 +50,14 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
 
   useEffect(() => {
     if (!emblaApi) return;
-    onSelect(emblaApi);
+    const frameId = requestAnimationFrame(() => onSelect(emblaApi));
     emblaApi.on("reInit", onSelect);
     emblaApi.on("select", onSelect);
+    return () => {
+      cancelAnimationFrame(frameId);
+      emblaApi.off("reInit", onSelect);
+      emblaApi.off("select", onSelect);
+    };
   }, [emblaApi, onSelect]);
 
   // Click outside to deselect any active card
@@ -106,11 +110,10 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
       role="region"
       aria-label="Our 7 Core Specialized Services Carousel"
     >
-      {/* Header with Kicker, Title & All Services Link */}
+      {/* Header with Title & All Services Link */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <h1 className="h-eyebrow mb-1">SMART HOME TECHNICAL SERVICES</h1>
-          <h2 className="h-title">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight">
             Our 7 Core Specialized Services
           </h2>
         </div>
@@ -121,7 +124,7 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
           className="text-sm font-bold text-navy hover:text-green inline-flex items-center gap-1.5 transition-colors"
         >
           <span>All services</span>
-          <HiOutlineArrowRight className="h-4 w-4" />
+          <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
 
@@ -133,7 +136,7 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
           onClick={scrollPrev}
           disabled={prevBtnDisabled}
           aria-label="Previous services slide"
-          className={`absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-md border border-line/60 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-green focus-visible:outline-none ${
+          className={`absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-md border border-line/60 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none ${
             prevBtnDisabled
               ? "opacity-0 pointer-events-none"
               : "hover:bg-navy hover:text-white hover:border-navy hover:shadow-lg hover:scale-105 cursor-pointer"
@@ -148,7 +151,7 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
           onClick={scrollNext}
           disabled={nextBtnDisabled}
           aria-label="Next services slide"
-          className={`absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-md border border-line/60 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-green focus-visible:outline-none ${
+          className={`absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-md border border-line/60 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none ${
             nextBtnDisabled
               ? "opacity-0 pointer-events-none"
               : "hover:bg-navy hover:text-white hover:border-navy hover:shadow-lg hover:scale-105 cursor-pointer"
@@ -180,7 +183,6 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
                   role="button"
                   tabIndex={0}
                   aria-pressed={isSelected}
-                  aria-selected={isSelected}
                   aria-label={`${s.shortName} service`}
                   onClick={() => handleCardClick(s, idx)}
                   onKeyDown={(e) => {
@@ -189,23 +191,12 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
                       handleCardClick(s, idx);
                     }
                   }}
-                  className={`group relative flex flex-col items-center justify-center text-center p-6 sm:p-7 rounded-2xl border-0 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-green focus-visible:outline-none min-h-[210px] sm:min-h-[230px] ${
+                  className={`group relative flex flex-col items-center justify-center text-center p-6 rounded-2xl border-0 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-navy focus-visible:outline-none min-h-[120px] sm:min-h-[132px] ${
                     isSelected
-                      ? "bg-white ring-2 ring-green shadow-[0_16px_36px_-6px_rgba(0,229,117,0.3)] -translate-y-1.5 z-10 cursor-pointer"
-                      : "bg-transparent hover:bg-white hover:-translate-y-1.5 hover:shadow-[0_14px_32px_-6px_rgba(0,229,117,0.22)] hover:ring-2 hover:ring-green/50 cursor-pointer"
+                      ? "bg-white ring-2 ring-navy shadow-[0_16px_36px_-10px_rgba(27,58,107,0.22)] -translate-y-1.5 z-10 cursor-pointer"
+                      : "bg-transparent hover:bg-white hover:-translate-y-1.5 hover:shadow-[0_14px_32px_-10px_rgba(27,58,107,0.16)] hover:ring-2 hover:ring-navy/35 cursor-pointer"
                   }`}
                 >
-                  {/* Soft Icon Badge */}
-                  <div
-                    className={`h-16 w-16 sm:h-18 sm:w-18 inline-flex items-center justify-center rounded-2xl text-3xl sm:text-4xl transition-all duration-200 mb-3.5 ${
-                      isSelected
-                        ? "bg-green text-white shadow-md scale-105"
-                        : "bg-navy/5 text-navy group-hover:bg-green/10 group-hover:text-green-dark group-hover:scale-105"
-                    }`}
-                  >
-                    {iconByKey(s.iconKey)}
-                  </div>
-
                   {/* Centered Service Title */}
                   <h3
                     className={`text-[16px] sm:text-[18px] font-extrabold leading-snug transition-colors line-clamp-2 px-1 ${

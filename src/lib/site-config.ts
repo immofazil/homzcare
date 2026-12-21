@@ -6,7 +6,7 @@ export const siteConfig = {
   slogan: "Integrated smart solutions that bring comfort, security, efficiency and control to your fingertips.",
   heroHeading: "We Make Your Home Smarter",
   description:
-    "Homzcare Smart Home Technical Services provides licensed CCTV & surveillance, smart lighting, access control, home automation, AC & energy management, audio & video solutions, and 24/7 maintenance support across Dubai.",
+    "Homzcare Smart Home Technical Services (HomeCare Dubai) provides licensed AC maintenance, villa deep cleaning, smart home automation, CCTV surveillance, and 24/7 electrical and plumbing support exclusively for villas in Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.",
   valueProps: ["Safe. Smart. Served.", "Quality Solutions", "24/7 Support"],
   url: "https://www.homzcare.ae",
   ogImage: "/og-image.jpg",
@@ -19,7 +19,7 @@ export const siteConfig = {
   },
   whatsapp: "971509172163",
   whatsappDisplay: "+971 50 917 2163",
-  whatsappMessage: "Hello Homzcare, I am inquiring about your smart home, security, and home maintenance services in Dubai.",
+  whatsappMessage: "Hello Homzcare, I am inquiring about your AC maintenance, cleaning, and smart home services in Dubai.",
   email: "care@homzcare.ae",
   address: {
     line1: "Office No. 1425",
@@ -35,15 +35,11 @@ export const siteConfig = {
     emergency: "24/7 emergency support available",
   },
   serviceAreas: [
-    "Dubai Marina",
-    "Downtown Dubai",
-    "Business Bay",
-    "JBR",
-    "JLT",
-    "Deira",
-    "Bur Dubai",
+    "Dubai Springs",
+    "Jumeirah Golf Estates",
+    "Jumeirah Beach Residence (JBR)",
+    "Dubai Hills Estate",
     "Al Barsha",
-    "Dubai Hills",
     "Palm Jumeirah",
   ],
 };

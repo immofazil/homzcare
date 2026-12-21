@@ -7,17 +7,8 @@ import { siteConfig } from "@/lib/site-config";
 import { BlogPost } from "@/lib/data";
 import {
   HiOutlineArrowLeft,
-  HiOutlineShare,
-  HiOutlineCheck,
-  HiOutlineClock,
-  HiOutlineCalendar,
-  HiOutlineSparkles,
-  HiOutlineArrowRight,
-  HiOutlineArrowUpRight,
-  HiOutlinePhone,
   HiOutlineChevronDown,
 } from "react-icons/hi2";
-import { FaWhatsapp, FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
 
 export interface BlogArticleLayoutProps {
   post: BlogPost;
@@ -81,7 +72,7 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
       {/* =========================================================================
           1. CINEMATIC EDITORIAL HERO (Under Global Header)
           ========================================================================= */}
-      <section className="relative overflow-hidden bg-navy text-white min-h-[440px] sm:min-h-[480px] lg:min-h-[540px] flex items-end">
+      <section className="relative overflow-hidden bg-navy text-white min-h-[340px] sm:min-h-[380px] lg:min-h-[420px] flex items-end">
         {/* Featured Image Background with Optical Vignette */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -90,7 +81,7 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center transform scale-105 transition-transform duration-1000"
+            className="object-cover object-center"
           />
           {/* Layered Editorial Dark Overlay */}
           <div
@@ -120,19 +111,15 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-95 border text-sm backdrop-blur-md transition-all duration-200 cursor-pointer shadow-sm ${
+                className={`relative inline-flex h-11 px-4 items-center justify-center rounded-full active:scale-95 border text-xs font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-200 cursor-pointer shadow-sm ${
                   copied
                     ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300"
-                    : "bg-white/10 hover:bg-white/20 border-white/20 text-white hover:scale-105"
+                    : "bg-white/10 hover:bg-white/20 border-white/20 text-white"
                 }`}
                 aria-label="Copy guide link to clipboard"
                 title="Copy link"
               >
-                {copied ? (
-                  <HiOutlineCheck className="h-5 w-5 text-emerald-300 transition-transform duration-200 scale-110" />
-                ) : (
-                  <HiOutlineShare className="h-5 w-5 transition-transform duration-200" />
-                )}
+                {copied ? "Copied" : "Copy Link"}
               </button>
 
               {/* Smooth Link Copied Floating Tooltip */}
@@ -145,13 +132,9 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                     : "opacity-0 -translate-y-1.5 scale-95 pointer-events-none"
                 }`}
               >
-                <div className="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-950/95 text-white text-xs font-semibold shadow-2xl border border-white/15 backdrop-blur-xl whitespace-nowrap">
-                  {/* Subtle top caret pointer */}
+                <div className="relative px-3.5 py-2 rounded-full bg-slate-950/95 text-white text-xs font-semibold shadow-2xl border border-white/15 backdrop-blur-xl whitespace-nowrap">
                   <div className="absolute -top-1 right-4 w-2 h-2 bg-slate-950 rotate-45 border-t border-l border-white/15" />
-                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 text-emerald-400">
-                    <HiOutlineCheck className="h-2.5 w-2.5 stroke-[3]" />
-                  </span>
-                  <span className="text-slate-100">Link copied!</span>
+                  <span className="text-slate-100">Link copied</span>
                 </div>
               </div>
             </div>
@@ -170,23 +153,9 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
             )}
 
             {/* Hero Meta Line */}
-            <div className="mt-6 flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm text-slate-300">
-              <div className="flex items-center gap-2 font-semibold text-white">
-                <span className="h-6 w-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">
-                  {post.author.name.charAt(0)}
-                </span>
-                <span>{post.author.name}</span>
-              </div>
-              <span className="text-slate-500 select-none">|</span>
-              <div className="flex items-center gap-1.5">
-                <HiOutlineCalendar className="h-4 w-4 text-emerald-400" />
-                <span>{formattedDate}</span>
-              </div>
-              <span className="text-slate-500 select-none">|</span>
-              <div className="flex items-center gap-1.5">
-                <HiOutlineClock className="h-4 w-4 text-emerald-400" />
-                <span>{post.readTime}</span>
-              </div>
+            <div className="mt-6 flex flex-wrap items-center gap-y-2 gap-x-5 text-xs sm:text-sm text-slate-300">
+              <span>{formattedDate}</span>
+              <span>{post.readTime}</span>
             </div>
           </div>
         </div>
@@ -198,46 +167,45 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
       <div className="container-x max-w-[1280px] mx-auto pt-8 sm:pt-12">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-10 lg:gap-14 items-start">
           {/* Main Article Column */}
-          <main className="bg-white rounded-none p-6 sm:p-10 md:p-12 shadow-[0_4px_30px_rgba(0,0,0,0.04)] border border-slate-100/80">
+          <div className="bg-white rounded-none p-6 sm:p-10 md:p-12 shadow-[0_4px_30px_rgba(0,0,0,0.04)] border border-slate-100/80">
             {/* Mobile Share Bar (Minimal Editorial) */}
             <div className="lg:hidden p-3.5 mb-6 border border-slate-900/10 bg-[#102a50]/[0.04] rounded-none flex items-center justify-between gap-3">
               <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Share:</span>
-              <div className="flex items-center gap-3 text-slate-600">
+              <div className="flex items-center gap-3 text-xs font-bold text-slate-700">
                 <a
                   href={shareWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Share on WhatsApp"
-                  className="p-1 hover:text-[#25D366] transition-colors"
+                  className="hover:text-[#25D366] transition-colors"
                 >
-                  <FaWhatsapp className="h-4 w-4" />
+                  WhatsApp
                 </a>
                 <a
                   href={shareLinkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Share on LinkedIn"
-                  className="p-1 hover:text-[#0A66C2] transition-colors"
+                  className="hover:text-[#0A66C2] transition-colors"
                 >
-                  <FaLinkedinIn className="h-4 w-4" />
+                  LinkedIn
                 </a>
                 <a
                   href={shareXUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Share on X"
-                  className="p-1 hover:text-black transition-colors"
+                  className="hover:text-black transition-colors"
                 >
-                  <FaXTwitter className="h-4 w-4" />
+                  X
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyLink}
                   aria-label="Copy article link"
-                  className="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-navy transition-colors pl-2 border-l border-slate-900/10"
+                  className="hover:text-navy transition-colors pl-2 border-l border-slate-900/10 cursor-pointer"
                 >
-                  <HiOutlineShare className="h-4 w-4" />
-                  <span>{copied ? "Copied" : "Copy"}</span>
+                  {copied ? "Copied" : "Copy"}
                 </button>
               </div>
             </div>
@@ -262,14 +230,16 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                   The short version
                 </h2>
               </div>
-              <ul className="space-y-3.5 list-none p-0 m-0">
+              <ol className="space-y-3 list-none p-0 m-0 divide-y divide-slate-900/10">
                 {post.keyTakeaways.map((point, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-[15px] sm:text-base font-medium text-navy/90 leading-[1.55]">
-                    <HiOutlineCheck className="h-4 w-4 text-slate-400 stroke-2 mt-1 shrink-0" aria-hidden="true" />
+                  <li key={idx} className="pt-3 first:pt-0 flex items-baseline gap-3 text-[15px] sm:text-base font-medium text-navy/90 leading-[1.55]">
+                    <span className="font-plex text-xs font-semibold tabular-nums text-slate-500 shrink-0">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
                     <span>{point}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </section>
 
             {/* =========================================================================
@@ -287,7 +257,7 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                     </h2>
                   </div>
                   <span className="text-xs font-semibold text-slate-500 shrink-0">
-                    DEWA | SIRA aligned
+                    DEWA and SIRA aligned
                   </span>
                 </div>
 
@@ -296,7 +266,7 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                     <thead>
                       <tr className="bg-[#102a50]/[0.04] border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
                         <th scope="col" className="px-4 sm:px-6 py-3.5 border-r border-slate-200 font-bold w-1/2">
-                          Standard / Metric
+                          Standard and Metric
                         </th>
                         <th scope="col" className="px-4 sm:px-6 py-3.5 font-bold w-1/2">
                           Benchmark Value
@@ -363,10 +333,9 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                       </div>
                       <Link
                         href={sec.internalLink.href}
-                        className="shrink-0 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-navy hover:text-green transition-colors"
+                        className="shrink-0 text-xs font-bold uppercase tracking-wider text-navy hover:text-green transition-colors"
                       >
-                        <span>{sec.internalLink.label}</span>
-                        <HiOutlineArrowRight className="h-3.5 w-3.5" />
+                        {sec.internalLink.label}
                       </Link>
                     </div>
                   )}
@@ -407,7 +376,7 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                 </blockquote>
                 <figcaption className="mt-3.5 pt-3 border-t border-slate-900/10 text-xs sm:text-sm text-slate-500 font-normal">
                   <span className="font-bold text-navy">{post.pullQuote.author}</span>
-                  {post.pullQuote.role && <span> &bull; {post.pullQuote.role}</span>}
+                  {post.pullQuote.role && <span>, {post.pullQuote.role}</span>}
                 </figcaption>
               </figure>
             )}
@@ -418,20 +387,17 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
             {post.proTip && (
               <aside
                 aria-label="Maintenance Tip"
-                className="my-10 border border-slate-900/10 border-l-4 border-l-emerald-600 bg-[#16a34a]/[0.06] p-6 rounded-none flex items-start gap-3.5"
+                className="my-10 border border-slate-900/10 border-l-4 border-l-emerald-600 bg-[#16a34a]/[0.06] p-6 rounded-none"
               >
-                <HiOutlineSparkles className="h-4 w-4 text-emerald-700 shrink-0 mt-1" aria-hidden="true" />
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800/80 block mb-1">
-                    Maintenance Tip
-                  </span>
-                  <h3 className="text-base font-bold text-navy m-0 mb-1.5">
-                    {post.proTip.title}
-                  </h3>
-                  <p className="text-sm font-medium text-slate-700 leading-relaxed m-0">
-                    {post.proTip.text}
-                  </p>
-                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800/80 block mb-1">
+                  Maintenance Tip
+                </span>
+                <h3 className="text-base font-bold text-navy m-0 mb-1.5">
+                  {post.proTip.title}
+                </h3>
+                <p className="text-sm font-medium text-slate-700 leading-relaxed m-0">
+                  {post.proTip.text}
+                </p>
               </aside>
             )}
 
@@ -469,7 +435,7 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                 ========================================================================= */}
             <div className="my-10 rounded-none bg-navy text-white p-7 sm:p-10 text-center relative border border-slate-800/80">
               <span className="text-[11px] font-bold uppercase tracking-widest text-slate-300 block">
-                HOMZCARE TECHNICAL SERVICES | DUBAI, UAE
+                HOMZCARE TECHNICAL SERVICES - DUBAI, UAE
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2.5 mb-3 leading-snug max-w-xl mx-auto">
                 Need Professional Assistance at Your Villa or Home?
@@ -480,40 +446,19 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <Link
                   href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-green hover:bg-green/90 text-white font-bold text-xs uppercase tracking-wider transition-all rounded-none"
+                  className="w-full sm:w-auto inline-flex items-center justify-center py-3.5 px-6 bg-green hover:bg-green/90 text-white font-bold text-xs uppercase tracking-wider transition-all rounded-none"
                 >
-                  <span>Request Free Site Quote</span>
-                  <HiOutlineArrowRight className="h-4 w-4" />
+                  Request Free Site Quote
                 </Link>
                 <a
                   href={`tel:${siteConfig.phone.primary}`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition-all rounded-none"
+                  className="w-full sm:w-auto inline-flex items-center justify-center py-3.5 px-6 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs uppercase tracking-wider transition-all rounded-none tabular-nums"
                 >
-                  <HiOutlinePhone className="h-4 w-4" />
-                  <span>Call {siteConfig.phone.primaryDisplay}</span>
+                  Call {siteConfig.phone.primaryDisplay}
                 </a>
               </div>
             </div>
-
-            {/* =========================================================================
-                AUTHOR BIO CARD (Clean Editorial Hierarchy)
-                ========================================================================= */}
-            <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center sm:items-start gap-5">
-              <div className="h-14 w-14 shrink-0 rounded-full bg-navy text-white font-bold text-xl flex items-center justify-center border border-slate-200 overflow-hidden shadow-xs">
-                {post.author.name.charAt(0)}
-              </div>
-              <div className="text-center sm:text-left">
-                <h4 className="text-lg font-bold text-navy m-0">{post.author.name}</h4>
-                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed font-normal m-0">
-                  {post.author.bio}
-                </p>
-                <p className="mt-2.5 text-xs text-slate-500 font-normal m-0">
-                  <span className="font-bold text-navy">Specialties: </span>
-                  {post.author.expertise}
-                </p>
-              </div>
-            </div>
-          </main>
+          </div>
 
           {/* =========================================================================
               3. DESKTOP STICKY SIDEBAR (Floating Share & Related Links)
@@ -530,13 +475,9 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                     href={shareWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between py-3 px-2 text-sm font-medium text-slate-700 hover:text-navy hover:bg-[#102a50]/[0.05] transition-colors group"
+                    className="flex items-center justify-between py-3 px-2 text-sm font-medium text-slate-700 hover:text-navy hover:bg-[#102a50]/[0.05] transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <FaWhatsapp className="h-4 w-4 text-slate-500 group-hover:text-navy transition-colors" />
-                      <span>Share on WhatsApp</span>
-                    </div>
-                    <HiOutlineArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-navy transition-colors" />
+                    <span>Share on WhatsApp</span>
                   </a>
                 </li>
                 <li>
@@ -544,13 +485,9 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                     href={shareLinkedInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between py-3 px-2 text-sm font-medium text-slate-700 hover:text-navy hover:bg-[#102a50]/[0.05] transition-colors group"
+                    className="flex items-center justify-between py-3 px-2 text-sm font-medium text-slate-700 hover:text-navy hover:bg-[#102a50]/[0.05] transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <FaLinkedinIn className="h-4 w-4 text-slate-500 group-hover:text-navy transition-colors" />
-                      <span>Share on LinkedIn</span>
-                    </div>
-                    <HiOutlineArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-navy transition-colors" />
+                    <span>Share on LinkedIn</span>
                   </a>
                 </li>
                 <li>
@@ -558,27 +495,20 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                     href={shareXUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between py-3 px-2 text-sm font-medium text-slate-700 hover:text-navy hover:bg-[#102a50]/[0.05] transition-colors group"
+                    className="flex items-center justify-between py-3 px-2 text-sm font-medium text-slate-700 hover:text-navy hover:bg-[#102a50]/[0.05] transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <FaXTwitter className="h-4 w-4 text-slate-500 group-hover:text-navy transition-colors" />
-                      <span>Share on X</span>
-                    </div>
-                    <HiOutlineArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-navy transition-colors" />
+                    <span>Share on X</span>
                   </a>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="flex items-center justify-between w-full py-3 px-2 text-sm font-medium text-slate-700 hover:text-navy hover:bg-[#102a50]/[0.05] transition-colors group text-left cursor-pointer"
+                    className="flex items-center justify-between w-full py-3 px-2 text-sm font-medium text-slate-700 hover:text-navy hover:bg-[#102a50]/[0.05] transition-colors text-left cursor-pointer"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <HiOutlineShare className="h-4 w-4 text-slate-500 group-hover:text-navy transition-colors" />
-                      <span>{copied ? "Copied" : "Copy article link"}</span>
-                    </div>
-                    <span className="text-xs font-semibold text-slate-400 group-hover:text-navy">
-                      {copied ? "✓" : "Copy"}
+                    <span>{copied ? "Copied" : "Copy article link"}</span>
+                    <span className="text-xs font-semibold text-slate-500">
+                      {copied ? "Done" : "Copy"}
                     </span>
                   </button>
                 </li>
@@ -598,10 +528,9 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
               </p>
               <a
                 href={`tel:${siteConfig.phone.primary}`}
-                className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-green hover:bg-green/90 text-white font-bold text-xs uppercase tracking-wider transition-colors rounded-none"
+                className="flex items-center justify-center w-full py-3 px-4 bg-green hover:bg-green/90 text-white font-bold text-xs uppercase tracking-wider transition-colors rounded-none tabular-nums"
               >
-                <HiOutlinePhone className="h-4 w-4" />
-                <span>Call Now: {siteConfig.phone.primaryDisplay}</span>
+                Call Now: {siteConfig.phone.primaryDisplay}
               </a>
               <p className="text-[11px] text-slate-500 text-center mt-3 mb-0">
                 Average response time: 30 to 45 minutes
@@ -626,10 +555,9 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
               </div>
               <Link
                 href="/blog"
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-navy hover:text-green transition-colors"
+                className="hidden sm:inline-block text-xs font-bold uppercase tracking-wider text-navy hover:text-green transition-colors"
               >
-                <span>View All Articles</span>
-                <HiOutlineArrowRight className="h-4 w-4" />
+                View All Articles
               </Link>
             </div>
 
@@ -638,7 +566,7 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                 <Link
                   key={item.slug}
                   href={`/blog/${item.slug}`}
-                  className="group flex flex-col h-full bg-white rounded-3xl overflow-hidden border border-slate-200/80 hover:border-emerald-500/50 shadow-xs hover:shadow-md transition-all duration-300"
+                  className="group flex flex-col h-full bg-white rounded-none overflow-hidden border border-slate-200/80 hover:border-emerald-500/50 shadow-xs hover:shadow-md transition-all duration-300"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                     <Image
@@ -646,7 +574,7 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                       alt={item.featuredImage.alt}
                       fill
                       sizes="(max-width: 768px) 100vw, 400px"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover object-center"
                       loading="lazy"
                     />
                     <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy/80 backdrop-blur-sm text-white text-[10px] font-black uppercase tracking-wider">
@@ -654,9 +582,8 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                     </div>
                   </div>
                   <div className="p-5 sm:p-6 flex flex-col flex-1">
-                    <div className="flex items-center gap-2 text-xs text-slate-500 mb-2 font-medium">
+                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-2 font-medium">
                       <span>{item.readTime}</span>
-                      <span>&bull;</span>
                       <span>{new Date(item.publishDate).toLocaleDateString("en-GB", { month: "short", day: "numeric" })}</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-black text-navy group-hover:text-emerald-600 transition-colors leading-snug mb-2 flex-1">
@@ -665,8 +592,8 @@ export function BlogArticleLayout({ post, relatedPosts, url }: BlogArticleLayout
                     <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-4">
                       {item.excerpt}
                     </p>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-navy group-hover:text-green mt-auto">
-                      Read Guide <HiOutlineArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                    <span className="text-xs font-bold text-navy group-hover:text-green mt-auto">
+                      Read Guide
                     </span>
                   </div>
                 </Link>

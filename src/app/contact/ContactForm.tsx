@@ -4,10 +4,6 @@ import React, { useState, useRef, useCallback } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { useGlobalFormRateLimit } from "@/hooks/useGlobalFormRateLimit";
 import { CaptchaWidget } from "@/components/captcha-widget";
-import {
-  HiOutlineCheckCircle,
-  HiOutlineExclamationCircle,
-} from "react-icons/hi2";
 
 const SERVICE_OPTIONS = [
   { label: "Smart Home Services", value: "smart-home" },
@@ -22,11 +18,10 @@ const SERVICE_OPTIONS = [
 ];
 
 const PROPERTY_OPTIONS = [
-  { label: "Villa", value: "villa" },
-  { label: "Apartment", value: "apartment" },
-  { label: "Townhouse", value: "townhouse" },
-  { label: "Office", value: "office" },
-  { label: "Commercial", value: "commercial" },
+  { label: "Independent Villa", value: "villa" },
+  { label: "Golf Estate Villa", value: "golf-villa" },
+  { label: "Beachfront Villa", value: "beachfront-villa" },
+  { label: "Community Villa", value: "community-villa" },
 ];
 
 export function ContactForm() {
@@ -228,9 +223,6 @@ export function ContactForm() {
 
         {status === "success" ? (
           <div className="py-8 px-4 text-center rounded-2xl bg-[#16a34a]/[0.06] border border-emerald-500/20" role="status" aria-live="polite">
-            <div className="mx-auto h-12 w-12 rounded-full bg-emerald-500/20 text-emerald-600 flex items-center justify-center text-2xl mb-3">
-              <HiOutlineCheckCircle className="h-7 w-7" aria-hidden="true" />
-            </div>
             <h3 className="text-lg font-bold text-navy">
               Thanks! We received your request and will contact you shortly.
             </h3>
@@ -253,7 +245,7 @@ export function ContactForm() {
               </button>
               <a
                 href={`tel:${siteConfig.phone.primary}`}
-                className="text-xs font-bold text-navy hover:text-green underline"
+                className="text-xs font-bold text-navy hover:text-navy hover:underline"
               >
                 Need immediate help? Call {siteConfig.phone.primaryDisplay}
               </a>
@@ -299,9 +291,8 @@ export function ContactForm() {
                   } text-sm text-slate-900 transition-all focus:outline-none placeholder:text-slate-400`}
                 />
                 {nameError && (
-                  <p id="contact-name-error" role="alert" className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                    <HiOutlineExclamationCircle className="shrink-0 h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{nameError}</span>
+                  <p id="contact-name-error" role="alert" className="text-[11px] text-red-600 mt-1 font-medium">
+                    {nameError}
                   </p>
                 )}
               </div>
@@ -367,9 +358,8 @@ export function ContactForm() {
                   } text-sm text-slate-900 transition-all focus:outline-none placeholder:text-slate-400`}
                 />
                 {phoneError && (
-                  <p id="contact-phone-error" role="alert" className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                    <HiOutlineExclamationCircle className="shrink-0 h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{phoneError}</span>
+                  <p id="contact-phone-error" role="alert" className="text-[11px] text-red-600 mt-1 font-medium">
+                    {phoneError}
                   </p>
                 )}
               </div>
@@ -408,9 +398,8 @@ export function ContactForm() {
                   } text-sm text-slate-900 transition-all focus:outline-none placeholder:text-slate-400`}
                 />
                 {emailError && (
-                  <p id="contact-email-error" role="alert" className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                    <HiOutlineExclamationCircle className="shrink-0 h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{emailError}</span>
+                  <p id="contact-email-error" role="alert" className="text-[11px] text-red-600 mt-1 font-medium">
+                    {emailError}
                   </p>
                 )}
               </div>
@@ -454,9 +443,8 @@ export function ContactForm() {
                   ))}
                 </select>
                 {serviceError && (
-                  <p id="contact-service-error" role="alert" className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                    <HiOutlineExclamationCircle className="shrink-0 h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{serviceError}</span>
+                  <p id="contact-service-error" role="alert" className="text-[11px] text-red-600 mt-1 font-medium">
+                    {serviceError}
                   </p>
                 )}
               </div>
@@ -515,9 +503,8 @@ export function ContactForm() {
                 } text-sm text-slate-900 transition-all focus:outline-none resize-none placeholder:text-slate-400`}
               />
               {messageError && (
-                <p id="contact-message-error" role="alert" className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                  <HiOutlineExclamationCircle className="shrink-0 h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{messageError}</span>
+                <p id="contact-message-error" role="alert" className="text-[11px] text-red-600 mt-1 font-medium">
+                  {messageError}
                 </p>
               )}
             </div>

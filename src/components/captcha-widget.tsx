@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { HiOutlineShieldCheck } from "react-icons/hi2";
+import React, { useEffect, useRef } from "react";
 
 declare global {
   interface Window {
@@ -28,16 +27,14 @@ interface CaptchaWidgetProps {
   className?: string;
 }
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || null;
+
 export function CaptchaWidget({ onVerify, className = "" }: CaptchaWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [siteKey, setSiteKey] = useState<string | null>(null);
-  const [isVerified, setIsVerified] = useState(false);
 
   useEffect(() => {
-    const envKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+    const envKey = TURNSTILE_SITE_KEY;
     if (envKey) {
-      setSiteKey(envKey);
-
       // Load Cloudflare Turnstile script if not already present
       if (!document.getElementById("turnstile-script")) {
         const script = document.createElement("script");
@@ -55,11 +52,9 @@ export function CaptchaWidget({ onVerify, className = "" }: CaptchaWidgetProps) 
             window.turnstile.render(containerRef.current, {
               sitekey: envKey,
               callback: (token: string) => {
-                setIsVerified(true);
                 onVerify(token);
               },
               "expired-callback": () => {
-                setIsVerified(false);
                 onVerify("");
               },
               theme: "light",
@@ -77,12 +72,11 @@ export function CaptchaWidget({ onVerify, className = "" }: CaptchaWidgetProps) 
       const timestamp = Date.now().toString(36);
       const randomNonce = Math.random().toString(36).substring(2, 12);
       const fallbackToken = `hc_sec_${timestamp}_${randomNonce}`;
-      setIsVerified(true);
       onVerify(fallbackToken);
     }
   }, [onVerify]);
 
-  if (siteKey) {
+  if (TURNSTILE_SITE_KEY) {
     return (
       <div className={`my-2 flex justify-center ${className}`}>
         <div ref={containerRef} className="w-full max-w-[300px]" />

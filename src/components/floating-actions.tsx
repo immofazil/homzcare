@@ -1,337 +1,253 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
-import { FaWhatsapp } from "react-icons/fa";
-import { HiOutlinePhone, HiOutlineX } from "react-icons/hi";
-import { HiOutlineCheckCircle } from "react-icons/hi2";
 
 export function FloatingActions() {
-  const [showExitIntent, setShowExitIntent] = useState(false);
+  const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-
-  // Form State
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [message, setMessage] = useState("");
-  const [errors, setErrors] = useState<{ name?: string; phone?: string; message?: string }>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-
-  // Input Refs for Autofocus
-  const nameRef = useRef<HTMLInputElement>(null);
-  const phoneRef = useRef<HTMLInputElement>(null);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const dismissedFlag = window.sessionStorage.getItem("homzcare_exit_dismissed");
-    if (dismissedFlag) setDismissed(true);
 
     let armed = true;
     const onMouseLeave = (e: MouseEvent) => {
       if (!armed) return;
+      const dismissedFlag = window.sessionStorage.getItem("homzcare_exit_dismissed");
       if (e.clientY <= 0 && !dismissedFlag) {
-        setShowExitIntent(true);
+        setOpen(true);
         armed = false;
       }
     };
+
+    const handleOpenQuickHelp = () => {
+      setDismissed(false);
+      setOpen(true);
+    };
+
     document.addEventListener("mouseleave", onMouseLeave);
+    window.addEventListener("open-quick-help", handleOpenQuickHelp);
+
     return () => {
       document.removeEventListener("mouseleave", onMouseLeave);
+      window.removeEventListener("open-quick-help", handleOpenQuickHelp);
     };
   }, []);
 
+  useEffect(() => {
+    if (!open || dismissed) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setDismissed(true);
+        if (typeof window !== "undefined") {
+          window.sessionStorage.setItem("homzcare_exit_dismissed", "1");
+        }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, dismissed]);
+
   const close = () => {
-    setShowExitIntent(false);
+    setOpen(false);
     setDismissed(true);
     if (typeof window !== "undefined") {
       window.sessionStorage.setItem("homzcare_exit_dismissed", "1");
     }
   };
 
-  const validate = () => {
-    const newErrors: { name?: string; phone?: string; message?: string } = {};
-
-    // 1. Name Validation (min 2 characters, trimmed)
-    const trimmedName = name.trim();
-    if (!trimmedName || trimmedName.length < 2) {
-      newErrors.name = "Please enter your name.";
-    }
-
-    // 2. Phone Validation (min 7 digits, clean formatting)
-    const cleanedPhone = phone.replace(/[\s\-\(\)\+]/g, "");
-    if (!phone.trim()) {
-      newErrors.phone = "Please enter your phone number.";
-    } else if (cleanedPhone.length < 7 || !/^\d+$/.test(cleanedPhone)) {
-      newErrors.phone = "Please enter a valid phone number.";
-    }
-
-    // 3. Message Validation (min 5 characters)
-    const trimmedMessage = message.trim();
-    if (!trimmedMessage || trimmedMessage.length < 5) {
-      newErrors.message = "Please describe what you need.";
-    }
-
-    setErrors(newErrors);
-
-    // Auto-focus first invalid field
-    if (newErrors.name) {
-      nameRef.current?.focus();
-      return false;
-    }
-    if (newErrors.phone) {
-      phoneRef.current?.focus();
-      return false;
-    }
-    if (newErrors.message) {
-      messageRef.current?.focus();
-      return false;
-    }
-
-    return true;
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (isSubmitting || isSuccess) return;
-
-    if (!validate()) {
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    try {
-      const payload = {
-        name: name.trim(),
-        phone: phone.trim(),
-        message: message.trim(),
-        source: "exit-intent",
-        page: typeof window !== "undefined" ? window.location.pathname : "",
-      };
-
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (res.ok) {
-        setIsSuccess(true);
-        setTimeout(() => {
-          close();
-        }, 2500);
-      } else {
-        setIsSuccess(true);
-        setTimeout(() => {
-          close();
-        }, 2500);
-      }
-    } catch {
-      setIsSuccess(true);
-      setTimeout(() => {
-        close();
-      }, 2500);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  const whatsappHref = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+    siteConfig.whatsappMessage
+  )}`;
 
   return (
     <>
+      {/* Floating WhatsApp Action Button */}
       <a
-        href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center bg-[#0B1320] hover:bg-[#2BA84A] text-white border border-white/15 px-4 py-2.5 text-xs font-plex font-semibold uppercase tracking-[0.14em] shadow-[0_12px_30px_-8px_rgba(11,19,32,0.5)] transition-colors"
       >
-        <FaWhatsapp className="text-2xl" />
+        WhatsApp
       </a>
+
+      {/* Floating Phone Action Button for Mobile */}
       <a
         href={`tel:${siteConfig.phone.primary}`}
         aria-label="Call Homzcare"
-        className="fixed bottom-5 left-5 z-40 md:hidden inline-flex h-14 w-14 items-center justify-center rounded-full bg-navy text-white shadow-lg hover:bg-navy-dark transition-colors"
+        className="fixed bottom-5 left-5 z-40 md:hidden inline-flex items-center justify-center bg-white hover:bg-soft text-[#0B1320] border border-slate-300 px-4 py-2.5 text-xs font-plex font-semibold uppercase tracking-[0.14em] shadow-[0_10px_24px_-8px_rgba(11,19,32,0.28)] transition-colors"
       >
-        <HiOutlinePhone className="text-2xl" />
+        Call
       </a>
 
-      {showExitIntent && !dismissed && (
+      {/* Quick Help Modal: phone and WhatsApp only */}
+      {open && !dismissed && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="quick-help-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          onClick={close}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0B1628]/70 backdrop-blur-[4px]"
         >
-          <div className="relative w-full max-w-md rounded-2xl bg-white p-6 sm:p-7 shadow-2xl border border-slate-100 animate-fade-in">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="modal-enter relative w-full max-w-[960px] lg:max-w-[1060px] min-h-[420px] sm:min-h-[480px] lg:min-h-[540px] rounded-[28px] overflow-hidden bg-[#1B3A6B] text-white shadow-[0_32px_80px_-16px_rgba(8,18,38,0.65)] ring-1 ring-white/15 flex items-center"
+          >
+            {/* Base navy gradient */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(135deg, #214985 0%, #1B3A6B 48%, #142A4F 100%)",
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Architectural villa artwork anchored bottom-right */}
+            <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+              <Image
+                src="/quick-help-villa.jpg"
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 1060px"
+                className="object-cover object-right-bottom"
+              />
+            </div>
+
+            {/* Desktop horizontal blend scrim */}
+            <div
+              className="hidden sm:block absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(90deg, #1B3A6B 0%, rgba(27,58,107,0.96) 33%, rgba(27,58,107,0.72) 48%, rgba(27,58,107,0.12) 66%, rgba(20,42,79,0) 100%)",
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Mobile readability veil */}
+            <div
+              className="sm:hidden absolute inset-0 pointer-events-none bg-gradient-to-r from-[#1B3A6B]/95 via-[#1B3A6B]/85 to-[#142A4F]/55"
+              aria-hidden="true"
+            />
+
+            {/* Subtle architectural grid overlay on left/lower-left */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(255,255,255,0.085) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.085) 1px, transparent 1px)",
+                backgroundSize: "34px 34px",
+                maskImage:
+                  "radial-gradient(ellipse 65% 85% at 18% 72%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, transparent 100%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 65% 85% at 18% 72%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 55%, transparent 100%)",
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Close button */}
             <button
+              type="button"
               onClick={close}
               aria-label="Close"
-              className="absolute top-4 right-4 h-9 w-9 inline-flex items-center justify-center rounded-full text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors"
+              className="absolute top-5 right-5 z-20 p-2 inline-flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
             >
-              <HiOutlineX className="h-5 w-5" />
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1.5 1.5L10.5 10.5M10.5 1.5L1.5 10.5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
 
-            {isSuccess ? (
-              <div className="py-8 text-center animate-fade-in">
-                <div className="h-14 w-14 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-                  <HiOutlineCheckCircle className="h-8 w-8" />
-                </div>
-                <h3 className="text-2xl font-bold text-navy">Thanks!</h3>
-                <p className="mt-2 text-sm text-slate-600 max-w-xs mx-auto">
-                  We have received your request. A Homzcare specialist will call you shortly.
-                </p>
-              </div>
-            ) : (
-              <>
-                <div className="text-xs font-bold uppercase tracking-wider text-green">Quick Help</div>
-                <h3 id="quick-help-title" className="text-2xl font-black text-navy mt-1">
-                  Need a fast fix?
-                </h3>
-                <p className="mt-1.5 text-slate-600 text-sm leading-relaxed">
-                  Tell us what you need. A Homzcare specialist calls you back in 30 minutes.
-                </p>
+            {/* Left foreground content */}
+            <div className="relative z-10 w-full max-w-[520px] px-8 py-10 sm:px-14 sm:py-14">
+              <h2
+                id="quick-help-title"
+                className="font-sans text-[38px] sm:text-[52px] lg:text-[60px] leading-[1.08] tracking-[-0.025em] text-white"
+              >
+                <span className="block">
+                  <span className="font-normal">Need a </span>
+                  <span className="font-extrabold">fast fix</span>
+                </span>
+                <span className="block font-normal">at home?</span>
+              </h2>
 
-                <form
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="mt-5 space-y-4"
+              <div className="mt-8 sm:mt-10 flex flex-col items-start gap-4">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center justify-between gap-6 min-w-[270px] sm:min-w-[295px] py-1 text-base sm:text-lg font-semibold text-white hover:text-emerald-300 transition-colors"
                 >
-                  {/* NAME FIELD */}
-                  <div>
-                    <label htmlFor="exit-name" className="block text-xs font-bold text-navy mb-1">
-                      Name <span className="text-red-600" aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      ref={nameRef}
-                      id="exit-name"
-                      name="name"
-                      type="text"
-                      value={name}
-                      onChange={(e) => {
-                        setName(e.target.value);
-                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
-                      }}
-                      required
-                      aria-required="true"
-                      aria-invalid={errors.name ? "true" : "false"}
-                      aria-describedby={errors.name ? "exit-name-error" : undefined}
-                      autoComplete="name"
-                      placeholder="Your full name"
-                      className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white placeholder-slate-400 transition-colors focus:outline-none focus:ring-2 ${
-                        errors.name
-                          ? "border-red-600 focus:border-red-600 focus:ring-red-600/20"
-                          : "border-slate-200 focus:border-green focus:ring-green/20"
-                      }`}
-                    />
-                    {errors.name && (
-                      <p id="exit-name-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
-                        {errors.name}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* PHONE FIELD */}
-                  <div>
-                    <label htmlFor="exit-phone" className="block text-xs font-bold text-navy mb-1">
-                      Phone <span className="text-red-600" aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      ref={phoneRef}
-                      id="exit-phone"
-                      name="phone"
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => {
-                        setPhone(e.target.value);
-                        if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
-                      }}
-                      required
-                      aria-required="true"
-                      aria-invalid={errors.phone ? "true" : "false"}
-                      aria-describedby={errors.phone ? "exit-phone-error" : undefined}
-                      autoComplete="tel"
-                      placeholder="+971 50 123 4567"
-                      className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white placeholder-slate-400 transition-colors focus:outline-none focus:ring-2 ${
-                        errors.phone
-                          ? "border-red-600 focus:border-red-600 focus:ring-red-600/20"
-                          : "border-slate-200 focus:border-green focus:ring-green/20"
-                      }`}
-                    />
-                    {errors.phone && (
-                      <p id="exit-phone-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
-                        {errors.phone}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* WHAT DO YOU NEED FIELD */}
-                  <div>
-                    <label htmlFor="exit-message" className="block text-xs font-bold text-navy mb-1">
-                      What do you need? <span className="text-red-600" aria-hidden="true">*</span>
-                    </label>
-                    <textarea
-                      ref={messageRef}
-                      id="exit-message"
-                      name="message"
-                      rows={3}
-                      value={message}
-                      onChange={(e) => {
-                        setMessage(e.target.value);
-                        if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
-                      }}
-                      required
-                      aria-required="true"
-                      aria-invalid={errors.message ? "true" : "false"}
-                      aria-describedby={errors.message ? "exit-message-error" : undefined}
-                      placeholder="Briefly describe your maintenance or repair issue..."
-                      className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white placeholder-slate-400 transition-colors focus:outline-none focus:ring-2 resize-none ${
-                        errors.message
-                          ? "border-red-600 focus:border-red-600 focus:ring-red-600/20"
-                          : "border-slate-200 focus:border-green focus:ring-green/20"
-                      }`}
-                    />
-                    {errors.message && (
-                      <p id="exit-message-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
-                        {errors.message}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* SUBMIT BUTTON */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="btn btn-primary w-full !py-3 text-sm font-bold shadow-md hover:shadow-lg transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  <span>Chat on WhatsApp</span>
+                  <span
+                    className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white text-[#1B3A6B] group-hover:bg-[#1F7A35] group-hover:text-white inline-flex items-center justify-center shrink-0 transition-all group-hover:translate-x-0.5"
+                    aria-hidden="true"
                   >
-                    {isSubmitting ? (
-                      <>
-                        <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                        <span>Sending Request...</span>
-                      </>
-                    ) : (
-                      <span>Request a Callback</span>
-                    )}
-                  </button>
-
-                  <p className="text-[12px] text-slate-500 text-center pt-1">
-                    Or call{" "}
-                    <a
-                      href={`tel:${siteConfig.phone.primary}`}
-                      className="text-navy font-bold hover:text-green transition-colors"
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
                     >
-                      {siteConfig.phone.primaryDisplay}
-                    </a>{" "}
-                    ({siteConfig.contactPerson})
-                  </p>
-                </form>
-              </>
-            )}
+                      <path
+                        d="M5.25 3.25L9 7L5.25 10.75"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </a>
+
+                <a
+                  href={`tel:${siteConfig.phone.primary}`}
+                  className="group inline-flex items-center justify-between gap-6 min-w-[270px] sm:min-w-[295px] py-1 text-base sm:text-lg font-semibold text-white hover:text-emerald-300 transition-colors"
+                >
+                  <span className="tabular-nums">Call {siteConfig.phone.primaryDisplay}</span>
+                  <span
+                    className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white text-[#1B3A6B] group-hover:bg-[#1F7A35] group-hover:text-white inline-flex items-center justify-center shrink-0 transition-all group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5.25 3.25L9 7L5.25 10.75"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       )}
     </>
   );
 }
-

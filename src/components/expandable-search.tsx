@@ -7,12 +7,6 @@ import { services, areas, blogPosts, type Service, type Area, type BlogPost } fr
 import {
   HiOutlineMagnifyingGlass,
   HiOutlineXMark,
-  HiOutlineArrowRight,
-  HiOutlineSparkles,
-  HiOutlineMapPin,
-  HiOutlineDocumentText,
-  HiOutlineWrenchScrewdriver,
-  HiOutlineCheckBadge,
 } from "react-icons/hi2";
 
 type CategoryFilter = "all" | "service" | "area" | "blog";
@@ -37,7 +31,13 @@ const POPULAR_SEARCHES = [
   "Dubai Marina",
 ];
 
-export function ExpandableSearch({ className = "" }: { className?: string }) {
+export function ExpandableSearch({
+  className = "",
+  tone = "light",
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
@@ -47,17 +47,20 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const closeSearch = useCallback(() => {
+    setIsOpen(false);
+    setQuery("");
+    setSelectedIndex(-1);
+    setActiveCategory("all");
+  }, []);
+
   // Focus input when opened
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 50);
-    } else {
-      setQuery("");
-      setSelectedIndex(-1);
-      setActiveCategory("all");
-    }
+    if (!isOpen) return;
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 50);
+    return () => clearTimeout(timer);
   }, [isOpen]);
 
   // Keyboard shortcut (Cmd+K / Ctrl+K / / / Esc)
@@ -65,7 +68,11 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        setIsOpen((prev) => !prev);
+        if (isOpen) {
+          closeSearch();
+        } else {
+          setIsOpen(true);
+        }
       } else if (
         e.key === "/" &&
         !isOpen &&
@@ -76,19 +83,19 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
         setIsOpen(true);
       } else if (e.key === "Escape" && isOpen) {
         e.preventDefault();
-        setIsOpen(false);
+        closeSearch();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, closeSearch]);
 
   // Click outside to close
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
+        closeSearch();
       }
     };
 
@@ -96,7 +103,7 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
       document.addEventListener("mousedown", handleClickOutside);
     }
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen]);
+  }, [isOpen, closeSearch]);
 
   // Filtered live results
   const rawResults = useMemo<SearchResultItem[]>(() => {
@@ -141,7 +148,7 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
           id: `area-${a.slug}`,
           type: "area",
           title: a.name,
-          subtitle: `${a.landmark} · ${a.propertyTypes.join(", ")}`,
+          subtitle: `${a.landmark} - ${a.propertyTypes.join(", ")}`,
           href: "/areas-we-serve",
           badge: "Area",
         });
@@ -160,7 +167,7 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
           id: `blog-${b.slug}`,
           type: "blog",
           title: b.title,
-          subtitle: `${b.category} · ${b.readTime}`,
+          subtitle: `${b.category} - ${b.readTime}`,
           href: `/blog/${b.slug}`,
           badge: "Guide",
         });
@@ -178,11 +185,10 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
 
   const handleSelect = useCallback(
     (href: string) => {
-      setIsOpen(false);
-      setQuery("");
+      closeSearch();
       router.push(href);
     },
-    [router]
+    [router, closeSearch]
   );
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -204,29 +210,22 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
     }
   };
 
-  const getItemIcon = (type: "service" | "area" | "blog") => {
-    switch (type) {
-      case "service":
-        return <HiOutlineWrenchScrewdriver className="h-4 w-4 text-navy" />;
-      case "area":
-        return <HiOutlineMapPin className="h-4 w-4 text-green" />;
-      case "blog":
-        return <HiOutlineDocumentText className="h-4 w-4 text-sky-600" />;
-    }
-  };
-
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       {/* 1. Default State: Clean Borderless Search Icon Button */}
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => (isOpen ? closeSearch() : setIsOpen(true))}
         aria-label="Search services, areas, and topics"
         aria-expanded={isOpen}
-        title="Search (⌘K)"
+        title="Search (Ctrl+K)"
         className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200 focus:outline-none active:scale-95 select-none ${
           isOpen
-            ? "bg-navy text-white shadow-sm"
+            ? tone === "dark"
+              ? "bg-white/20 text-white shadow-sm"
+              : "bg-navy text-white shadow-sm"
+            : tone === "dark"
+            ? "text-white/90 hover:text-white hover:bg-white/10"
             : "text-ink/75 hover:text-navy hover:bg-soft"
         }`}
       >
@@ -239,7 +238,7 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
           {/* Subtle Backdrop Dim for Mobile & Focus */}
           <div
             className="fixed inset-0 z-40 bg-navy/20 backdrop-blur-xs md:hidden"
-            onClick={() => setIsOpen(false)}
+            onClick={closeSearch}
             aria-hidden="true"
           />
 
@@ -287,7 +286,7 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
                 ) : null}
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeSearch}
                   aria-label="Close search"
                   className="flex h-7 items-center gap-1 px-2.5 rounded-lg border border-line/80 bg-white text-[11px] font-semibold text-ink-mute hover:text-navy hover:border-navy/30 transition-colors shadow-2xs"
                   title="Close (Esc)"
@@ -352,8 +351,8 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
               {query.trim() === "" ? (
                 /* Empty query state: popular searches */
                 <div className="py-2">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-mute mb-2 px-2">
-                    <HiOutlineSparkles className="text-gold h-3.5 w-3.5" /> Popular Searches
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-mute mb-2 px-2">
+                    Popular Searches
                   </div>
                   <div className="flex flex-wrap gap-1.5 px-2">
                     {POPULAR_SEARCHES.map((term) => (
@@ -380,36 +379,31 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
                         type="button"
                         onClick={() => handleSelect(item.href)}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`w-full flex items-start gap-3 rounded-xl p-2.5 text-left transition-colors ${
+                        className={`w-full rounded-xl p-2.5 text-left transition-colors ${
                           selectedIndex === idx
                             ? "bg-soft-2 text-navy"
                             : "hover:bg-soft text-ink"
                         }`}
                       >
-                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white border border-line shadow-2xs">
-                          {getItemIcon(item.type)}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[14px] font-bold text-navy truncate">
+                            {item.title}
+                          </span>
+                          <span
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                              item.type === "service"
+                                ? "bg-navy/10 text-navy"
+                                : item.type === "area"
+                                ? "bg-green/10 text-green-dark"
+                                : "bg-sky-100 text-sky-700"
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[14px] font-bold text-navy truncate">
-                              {item.title}
-                            </span>
-                            <span
-                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                                item.type === "service"
-                                  ? "bg-navy/10 text-navy"
-                                  : item.type === "area"
-                                  ? "bg-green/10 text-green-dark"
-                                  : "bg-sky-100 text-sky-700"
-                              }`}
-                            >
-                              {item.badge}
-                            </span>
-                          </div>
-                          <p className="text-[12px] text-ink-soft truncate mt-0.5">
-                            {item.subtitle}
-                          </p>
-                        </div>
+                        <p className="text-[12px] text-ink-soft truncate mt-0.5">
+                          {item.subtitle}
+                        </p>
                       </button>
                     </li>
                   ))}
@@ -434,7 +428,6 @@ export function ExpandableSearch({ className = "" }: { className?: string }) {
                   className="w-full flex items-center justify-between rounded-xl bg-soft/80 px-3 py-2 text-xs font-semibold text-navy hover:bg-navy hover:text-white transition-colors"
                 >
                   <span>See all results for &ldquo;{query}&rdquo;</span>
-                  <HiOutlineArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}

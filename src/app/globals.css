@@ -1,26 +1,49 @@
 @import "tailwindcss";
-@import url("https://fonts.cdnfonts.com/css/google-sans");
 
 @theme {
   --color-navy: #1B3A6B;
   --color-navy-dark: #142A4F;
   --color-navy-light: #2A4F87;
-  --color-green: #2BA84A;
-  --color-green-dark: #228A3C;
+  --color-green: #1F7A35;
+  --color-green-dark: #18612A;
+  --color-blue: #2563EB;
+  --color-blue-dark: #1D4ED8;
   --color-soft: #F4F6F8;
   --color-soft-2: #EEF2F6;
   --color-ink: #1A1A1A;
   --color-ink-soft: #4A4A4A;
-  --color-ink-mute: #6B7280;
+  --color-ink-mute: #59606C;
   --color-gold: #D4A93A;
   --color-line: #E5E7EB;
-  --font-sans: var(--font-sans), "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Google Sans", "Product Sans", var(--font-heading), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Google Sans", "Product Sans", sans-serif;
-  --font-montserrat: var(--font-sans), "Montserrat", sans-serif;
-  --font-orbitron: "Google Sans", sans-serif;
-  --font-josefin: "Google Sans", sans-serif;
-  --font-signature: "Google Sans", sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-google-sans: var(--font-ibm-plex), "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-montserrat: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-condensed: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), "Fraunces", Georgia, serif;
+  --font-ibm-plex: var(--font-ibm-plex), "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-outfit: "Montserrat", system-ui, sans-serif;
+  --font-serif: var(--font-display), "Fraunces", Georgia, serif;
+  --font-orbitron: "Montserrat", system-ui, sans-serif;
+  --font-josefin: "Montserrat", system-ui, sans-serif;
+  --font-signature: "Montserrat", system-ui, sans-serif;
+}
+
+@utility font-display {
+  font-family: var(--font-display), "Fraunces", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+@utility font-plex {
+  font-family: var(--font-ibm-plex), "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+}
+
+@utility font-rating {
+  font-family: var(--font-rating), "Bodoni Moda", Georgia, serif;
+}
+
+@utility font-cursive {
+  font-family: var(--font-cursive), "Dancing Script", cursive;
 }
 
 @layer base {
@@ -31,7 +54,11 @@
   html, body {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background: #ffffff;
+    background-color: #ffffff;
+    background-image: url('/topography-seamless.png');
+    background-image: url('/topography-seamless.webp');
+    background-repeat: repeat;
+    background-size: 530px auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -39,6 +66,10 @@
   h1, h2, h3, h4, h5, h6, .h-title, .h-eyebrow, .h-hero-title, .h-title-hero, .font-heading {
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
+  }
+
+  .font-condensed {
+    font-family: var(--font-condensed);
   }
 
   * {
@@ -118,10 +149,22 @@
 }
 .btn-primary:hover {
   background: var(--color-green-dark);
-  box-shadow: 0 8px 22px -6px rgba(0, 229, 117, 0.55);
+  box-shadow: 0 8px 22px -6px rgba(43, 168, 74, 0.35);
 }
 .btn-primary:active {
   background: var(--color-green-dark);
+}
+
+.btn-primary-blue {
+  background: var(--color-blue);
+  color: #ffffff;
+}
+.btn-primary-blue:hover {
+  background: var(--color-blue-dark);
+  box-shadow: 0 8px 22px -6px rgba(37, 99, 235, 0.45);
+}
+.btn-primary-blue:active {
+  background: var(--color-blue-dark);
 }
 
 .btn-navy {
@@ -195,19 +238,6 @@
   .section { padding-top: 5.5rem; padding-bottom: 5.5rem; }
 }
 
-.hero-kicker {
-  font-family: var(--font-sans);
-  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.95);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  line-height: 1;
-}
-
 .h-eyebrow {
   display: block;
   font-size: clamp(1.75rem, 3.4vw, 2.5rem);
@@ -232,6 +262,14 @@
   font-size: 1rem;
   line-height: 1.6;
   max-width: 60ch;
+}
+
+.bg-topo {
+  background-color: #ffffff;
+  background-image: url('/topography-seamless.png');
+  background-image: url('/topography-seamless.webp');
+  background-repeat: repeat;
+  background-size: 530px auto;
 }
 
 .card {
@@ -270,11 +308,11 @@ label {
 .prose ol li { list-style: decimal; margin-bottom: 0.5rem; color: #334155; line-height: 1.7; font-size: 1.0625rem; }
 .prose strong { color: #0f172a; font-weight: 700; }
 .prose a { color: #0284c7; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; transition: color 0.15s; }
-.prose a:hover { color: #00E575; }
+.prose a:hover { color: var(--color-green); }
 
 /* Editorial Blog Styling */
 .blog-hero-stroke {
-  -webkit-text-stroke: 1.5px rgba(0, 229, 117, 0.9);
+  -webkit-text-stroke: 1.5px rgba(43, 168, 74, 0.9);
   color: transparent;
   display: inline;
 }
@@ -459,6 +497,28 @@ label {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Modal Entrance */
+.modal-enter {
+  animation: modal-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-enter {
+    animation: none !important;
   }
 }
 

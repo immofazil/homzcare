@@ -9,27 +9,29 @@ import { FloatingActions } from "@/components/floating-actions";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
+    default: "Homzcare Dubai - AC Maintenance, Cleaning and Smart Home Services",
+    template: "%s | Homzcare",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "Smart home installation Dubai",
-    "Smart home automation Dubai",
-    "CCTV installation Dubai",
-    "Wi-Fi installation Dubai",
-    "Mesh Wi-Fi Dubai",
-    "Home maintenance Dubai",
+    "Homzcare Dubai",
+    "HomeCare Dubai",
+    "Villa AC maintenance Dubai",
+    "AC maintenance Dubai Springs",
+    "AC maintenance Jumeirah Golf Estates",
+    "AC maintenance Dubai Hills Estate",
+    "AC maintenance Al Barsha villas",
+    "AC maintenance Palm Jumeirah villas",
+    "AC maintenance Jumeirah Beach Residence villas",
+    "Villa deep cleaning Dubai",
+    "Cleaning company Dubai Springs",
+    "Smart home automation Dubai villas",
+    "CCTV installation Dubai villas",
     "Villa maintenance Dubai",
-    "AC repair Dubai",
-    "AC service Dubai",
-    "Electrician Dubai",
-    "DEWA electrician Dubai",
-    "Plumber Dubai",
-    "Handyman Dubai",
-    "Smart lighting Dubai",
-    "Smart lock Dubai",
+    "Electrician Dubai villas",
+    "Plumber Dubai villas",
+    "Handyman Dubai villas",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -42,20 +44,20 @@ export const metadata: Metadata = {
     locale: "en_AE",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    title: "Homzcare Dubai - AC Maintenance, Cleaning and Smart Home Services",
     description: siteConfig.description,
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} - Smart Home & Maintenance in Dubai`,
+        alt: "Homzcare Dubai - AC Maintenance, Residential Cleaning and Smart Home Services",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    title: "Homzcare Dubai - AC Maintenance, Cleaning and Smart Home Services",
     description: siteConfig.description,
     images: ["/og-image.jpg"],
   },
@@ -83,32 +85,49 @@ export const metadata: Metadata = {
   },
 };
 
-import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
+import { Montserrat, Fraunces, IBM_Plex_Sans, Bodoni_Moda, Dancing_Script } from "next/font/google";
 import { RevealObserver } from "@/components/reveal-observer";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
-const googleSans = Plus_Jakarta_Sans({
+const fraunces = Fraunces({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-heading",
-  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+  weight: ["500", "600", "700"],
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-ibm-plex",
+  weight: ["400", "500", "600"],
+});
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-rating",
+  style: ["italic"],
+  weight: ["700", "800"],
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-cursive",
+  weight: ["600", "700"],
 });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${googleSans.variable}`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/google-sans" />
-      </head>
-      <body className="bg-white text-ink antialiased font-sans">
+    <html lang="en" className={`${montserrat.variable} ${fraunces.variable} ${ibmPlexSans.variable} ${bodoniModa.variable} ${dancingScript.variable}`}>
+      <body className="bg-topo text-ink antialiased font-sans">
         <RevealObserver />
         <Header />
         <main id="main">{children}</main>

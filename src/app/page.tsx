@@ -1,295 +1,289 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
-import { services, blogPosts } from "@/lib/data";
-import { iconByKey } from "@/components/icon-map";
-import { LeadForm } from "@/components/lead-form";
-import {
-  AreaLinks,
-  CTASection,
-  ProcessStep,
-  RelatedServices,
-  ServiceTile,
-  TrustStrip,
-  WhyCard,
-  OfficialTrustBanner,
-  OfficialTrustCards,
-  HeroTrustBadges,
-} from "@/components/sections";
+import { blogPosts } from "@/lib/data";
 import { ServicesAccordionSection } from "@/sections/ServicesAccordionSection";
 import { ServicesCarousel } from "@/components/ServicesCarousel";
 import { WhyHomzCare } from "@/sections/WhyHomzCare";
-import { AreasWeServeSection } from "@/sections/AreasWeServeSection";
+import { HomeContactCard } from "@/components/HomeContactCard";
+import { HowItWorksSteps } from "@/components/HowItWorksSteps";
+import { CustomerReviews } from "@/components/CustomerReviews";
+import { HiStar } from "react-icons/hi2";
 import {
-  HiOutlineShieldCheck,
-  HiOutlineClock,
-  HiOutlineCurrencyDollar,
-  HiOutlineCheckCircle,
-  HiOutlinePhone,
-  HiOutlineArrowRight,
-  HiOutlineSparkles,
-} from "react-icons/hi2";
-import { FaWhatsapp } from "react-icons/fa";
-import { JsonLd, breadcrumbSchema, faqSchema, localBusinessSchema, organizationSchema } from "@/components/json-ld";
+  JsonLd,
+  breadcrumbSchema,
+  faqSchema,
+  localBusinessSchema,
+  organizationSchema,
+} from "@/components/json-ld";
 
 export const dynamic = "force-static";
+
+const homeTitle = "Homzcare Dubai - AC Maintenance, Cleaning and Smart Home Services";
+
+export const metadata: Metadata = {
+  title: { absolute: homeTitle },
+  description: siteConfig.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: homeTitle,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }],
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
+  },
+};
 
 const heroFAQs = [
   {
     q: "Are you licensed in Dubai?",
-    a: "Yes. Homzcare is a licensed technical services company operating across Dubai, UAE.",
+    a: "Yes. Homzcare (HomeCare Dubai) is a licensed technical services company focused exclusively on private villas across Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.",
   },
   {
-    q: "Do you offer same-day service?",
-    a: "Yes. Same-day slots are available across all major Dubai communities. We confirm timing in writing before arrival.",
+    q: "Do you service apartments or only villas?",
+    a: "Homzcare focuses exclusively on private villas. We provide same-day AC maintenance, duct and coil cleaning, villa deep cleaning, and smart home upgrades in Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence (JBR), Dubai Hills Estate, Al Barsha Villas, and Palm Jumeirah.",
   },
   {
     q: "How is pricing handled?",
-    a: "We give fixed-price quotes in writing after a quick phone or site assessment. We do not start work without your approval.",
+    a: "We provide fixed written quotes after a quick phone or site assessment. Work never starts without your explicit approval.",
   },
 ];
 
+function briefSentence(text: string): string {
+  const firstPeriod = text.indexOf(".");
+  if (firstPeriod > 20 && firstPeriod < 140) {
+    return text.slice(0, firstPeriod + 1);
+  }
+  return text.length > 125 ? `${text.slice(0, 122).trimEnd()}...` : text;
+}
+
+function HeroPartialStarIcon({ fillPercent = 90 }: { fillPercent?: number }) {
+  const clipId = `hero-star-partial-${fillPercent}`;
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5 sm:h-6 sm:w-6 shrink-0"
+      aria-hidden="true"
+    >
+      <defs>
+        <clipPath id={clipId}>
+          <rect x="0" y="0" width={`${(24 * fillPercent) / 100}`} height="24" />
+        </clipPath>
+      </defs>
+      <path
+        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+        className="fill-white/20"
+      />
+      <path
+        clipPath={`url(#${clipId})`}
+        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+        className="fill-emerald-400"
+      />
+    </svg>
+  );
+}
+
 export default function HomePage() {
+  const journalPosts = blogPosts.slice(0, 3);
+
   return (
     <>
       <JsonLd
         data={[
           organizationSchema(),
-          localBusinessSchema(),
+          localBusinessSchema({ includeAggregateRating: true }),
           breadcrumbSchema([{ name: "Home", url: siteConfig.url }]),
           faqSchema(heroFAQs),
         ]}
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-navy text-white min-h-[calc(100vh-65px)] min-h-[calc(100dvh-65px)] flex items-center">
-        <div className="absolute inset-0">
+      <section className="relative bg-navy text-white py-12 sm:py-16 lg:py-16 min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] flex items-center overflow-x-clip">
+        <div className="absolute inset-0 overflow-hidden">
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage:
                 "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=80&auto=format&fit=crop')",
             }}
-            aria-hidden
+            aria-hidden="true"
           />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(120deg, rgba(15,32,67,0.94) 0%, rgba(27,58,107,0.86) 50%, rgba(16,88,48,0.72) 100%)",
-            }}
-            aria-hidden
-          />
+          <div className="absolute inset-0 bg-navy-dark/80" aria-hidden="true" />
         </div>
-        <div className="relative container-x py-16 md:py-24 text-white w-full">
-          <div className="max-w-3xl">
-            <div className="hero-kicker hero-reveal">
-              <span>Dubai</span>
-              <span className="text-emerald-400/60 font-light mx-1 select-none" aria-hidden="true">|</span>
-              <span>Licensed</span>
-              <span className="text-emerald-400/60 font-light mx-1 select-none" aria-hidden="true">|</span>
-              <span>24/7 Technical Services</span>
+        <div className="relative container-x text-white w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7">
+              <h1 className="hero-reveal text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
+                We Make Your Home{" "}
+                <span className="font-cursive font-bold text-emerald-400 text-[1.22em] leading-[0.95] tracking-normal inline-block pr-2">
+                  Smarter
+                </span>
+              </h1>
+              <p className="hero-reveal mt-5 text-base sm:text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
+                Licensed HomeCare and smart home technical services exclusively for Dubai villas. Reliable AC maintenance, villa cleaning, CCTV security, and 24/7 care in Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.
+              </p>
+              <div className="hero-reveal mt-8 flex flex-col sm:flex-row gap-3.5">
+                <Link href="/contact" className="btn btn-primary !py-3.5 !px-6 text-base shadow-md">
+                  Get a Free Quote
+                </Link>
+                <a
+                  href={`tel:${siteConfig.phone.primary}`}
+                  className="btn bg-white text-navy hover:bg-soft !py-3.5 !px-6 text-base shadow-sm"
+                >
+                  Call {siteConfig.phone.primaryDisplay}
+                </a>
+              </div>
             </div>
-            <h1 className="hero-reveal mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
-              We Make Your Home <span className="text-emerald-400 font-extrabold tracking-tight inline-block drop-shadow-sm">Smarter</span>
-            </h1>
-            <p className="hero-reveal mt-5 text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
-              Integrated smart solutions that bring comfort, security, efficiency, and control to your fingertips across Dubai. Licensed technical team on speed dial.
-            </p>
-            <div className="hero-reveal mt-8 flex flex-col sm:flex-row gap-3.5">
-              <Link href="/contact" className="btn btn-primary !py-3.5 !px-6 text-base shadow-md">
-                Get a Free Quote <HiOutlineArrowRight />
-              </Link>
+
+            <div className="lg:col-span-5 flex lg:justify-end">
               <a
-                href={`tel:${siteConfig.phone.primary}`}
-                className="btn bg-white/10 backdrop-blur text-white border border-white/30 hover:bg-white hover:text-navy !py-3.5 !px-6 text-base"
+                href="#reviews"
+                aria-label="Rated 4.9 out of 5 stars across 120 plus verified Dubai reviews"
+                className="hero-reveal group inline-flex flex-col items-start lg:items-end text-left lg:text-right -rotate-[3deg] lg:-rotate-[6deg] hover:lg:-rotate-[3deg] transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-xl px-2 py-1"
               >
-                <HiOutlinePhone /> Call Us Now: {siteConfig.phone.primaryDisplay}
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-rating italic text-[124px] sm:text-[152px] lg:text-[168px] xl:text-[184px] font-extrabold leading-[0.8] tracking-[-0.04em] text-emerald-400 tabular-nums pr-2">
+                    4.9
+                  </span>
+                  <span className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-white/80">
+                    out of 5
+                  </span>
+                </div>
+
+                <div className="mt-4 flex items-center gap-1.5" aria-hidden="true">
+                  <HiStar className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400" />
+                  <HiStar className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400" />
+                  <HiStar className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400" />
+                  <HiStar className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400" />
+                  <HeroPartialStarIcon fillPercent={90} />
+                </div>
+
+                <div className="mt-3 font-sans text-sm sm:text-base font-bold text-white tracking-tight">
+                  120+ Verified Dubai Reviews
+                </div>
               </a>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Customer Reviews */}
+      <CustomerReviews />
+
       {/* 7 Core Services Strip Carousel */}
-      <section className="bg-soft/50 border-b border-line/70">
-        <div className="container-x py-12 md:py-14">
+      <section className="bg-white">
+        <div className="container-x py-10 md:py-12">
           <ServicesCarousel />
         </div>
       </section>
 
-      {/* Why HomzCare - 5 Promises with Alternating Layout */}
+      {/* Why Homzcare */}
       <WhyHomzCare />
 
       {/* Services Accordion Gallery Section */}
       <ServicesAccordionSection />
 
-      <section className="section bg-soft border-y border-line/70 overflow-hidden">
+      {/* How It Works */}
+      <section className="py-10 sm:py-12 md:py-14 bg-[#F4F7FC]">
         <div className="container-x">
-          <div className="text-center max-w-2xl mx-auto">
-            <h1 className="reveal h-eyebrow">How It Works</h1>
-            <h2 className="reveal delay-100 h-title">From call to clean-up, in four simple steps</h2>
+          <div className="max-w-2xl mb-8">
+            <h2 className="reveal text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight">
+              How It Works
+            </h2>
+            <p className="reveal delay-100 text-sm sm:text-base text-ink-soft mt-2">
+              From call to clean-up, in four straightforward steps.
+            </p>
           </div>
-          <div className="grid md:grid-cols-4 gap-6 mt-10">
-            <div className="reveal delay-100">
-              <ProcessStep step="1" title="Tell us what you need" desc="WhatsApp, call, or submit a request. We listen first." />
-            </div>
-            <div className="reveal delay-200">
-              <ProcessStep step="2" title="We diagnose & quote" desc="Clear, fixed pricing upfront before any work starts." />
-            </div>
-            <div className="reveal delay-300">
-              <ProcessStep step="3" title="We execute cleanly" desc="Licensed technicians, proper tools, zero mess left behind." />
-            </div>
-            <div className="reveal delay-400">
-              <ProcessStep step="4" title="Sign-off & warranty" desc="You inspect, approve, and get guaranteed peace of mind." />
-            </div>
+          <div className="reveal delay-200">
+            <HowItWorksSteps />
           </div>
         </div>
       </section>
 
-      {/* Areas We Serve - Clean Editorial Directory */}
-      <AreasWeServeSection />
-
-      {/* Homzcare Technical Journal - Editorial Magazine Layout */}
-      <section className="section bg-soft overflow-hidden">
+      {/* Technical Journal (Condensed) */}
+      <section className="py-10 sm:py-12 md:py-14 bg-white">
         <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-10 md:mb-12">
-            <div className="reveal">
-              <h1 className="h-eyebrow font-heading mb-1">TECHNICAL JOURNAL</h1>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy tracking-tight font-heading">
-                Engineering Insights for Dubai Properties
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <div className="max-w-xl">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight">
+                Technical Journal
               </h2>
+              <p className="text-sm sm:text-base text-ink-soft mt-2 leading-relaxed">
+                Practical AC maintenance, property cleaning, and home security guides from our Dubai engineering team.
+              </p>
             </div>
             <Link
               href="/blog"
-              className="reveal delay-100 text-sm font-bold text-navy hover:text-green inline-flex items-center gap-1.5 font-heading"
+              className="text-sm font-bold text-navy hover:text-green transition-colors"
             >
-              <span>Explore all publications</span>
-              <HiOutlineArrowRight className="h-4 w-4" />
+              View all articles
             </Link>
           </div>
 
-          {/* Editorial Magazine Split: Lead Story (Left) + Curated List (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* LEFT: Lead Featured Article (7 Cols) */}
-            {blogPosts[0] && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {journalPosts.map((post) => (
               <Link
-                href={`/blog/${blogPosts[0].slug}`}
-                className="lg:col-span-7 group flex flex-col"
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col justify-between bg-white rounded-2xl border border-line overflow-hidden shadow-2xs hover:border-green transition-colors"
               >
-                <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden bg-navy shadow-sm group-hover:shadow-md transition-shadow mb-4">
-                  <Image
-                    src={blogPosts[0].featuredImage.url}
-                    alt={blogPosts[0].featuredImage.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 700px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-60" />
-                </div>
-
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-green font-heading mb-2">
-                  <span>{blogPosts[0].category}</span>
-                  <span className="text-line">•</span>
-                  <span className="text-ink-mute font-medium">
-                    {blogPosts[0].readTime}
-                  </span>
-                </div>
-
-                <h3 className="text-xl sm:text-2xl font-bold text-navy group-hover:text-green transition-colors leading-snug font-heading mb-2.5">
-                  {blogPosts[0].title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-ink-soft leading-relaxed font-sans line-clamp-3 mb-4">
-                  {blogPosts[0].excerpt}
-                </p>
-
-                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-green group-hover:text-navy font-heading">
-                  <span>Read Investigation</span>
-                  <HiOutlineArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-            )}
-
-            {/* RIGHT: Curated Secondary Stories (5 Cols) */}
-            <div className="lg:col-span-5 flex flex-col divide-y divide-line/60">
-              {blogPosts.slice(1, 4).map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="group py-5 first:pt-0 last:pb-0 flex gap-4 items-start"
-                >
-                  {/* Side Thumbnail */}
-                  <div className="relative w-24 sm:w-28 aspect-[4/3] rounded-xl overflow-hidden bg-navy/5 shrink-0 shadow-2xs">
+                <div>
+                  <div className="relative aspect-[16/10] w-full bg-navy/5 overflow-hidden">
                     <Image
                       src={post.featuredImage.url}
                       alt={post.featuredImage.alt}
                       fill
-                      sizes="120px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 400px"
+                      className="object-cover"
                     />
                   </div>
-
-                  {/* Story Details */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-green font-heading mb-1">
-                      <span>{post.category}</span>
-                      <span className="text-line">•</span>
-                      <span className="text-ink-mute font-medium lowercase">
-                        {post.readTime}
-                      </span>
+                  <div className="p-5 sm:p-6">
+                    <div className="text-xs font-bold uppercase tracking-wider text-green mb-2">
+                      {post.category}
                     </div>
-
-                    <h4 className="text-sm sm:text-base font-bold text-navy group-hover:text-green transition-colors leading-snug font-heading line-clamp-2 mb-1">
+                    <h3 className="text-lg font-bold text-navy group-hover:text-green transition-colors leading-snug mb-2">
                       {post.title}
-                    </h4>
-
-                    <p className="text-xs text-ink-soft font-sans line-clamp-2">
-                      {post.excerpt}
+                    </h3>
+                    <p className="text-sm text-ink-soft leading-relaxed">
+                      {briefSentence(post.excerpt)}
                     </p>
                   </div>
-                </Link>
-              ))}
-            </div>
+                </div>
+                <div className="px-5 sm:px-6 pb-5 pt-2">
+                  <span className="text-sm font-bold text-navy group-hover:text-green transition-colors">
+                    Read guide
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Contact Homzcare - Request a Callback */}
-      <section className="section bg-white overflow-hidden">
+      {/* Contact Us - Direct Actions Only */}
+      <section id="contact" className="py-10 sm:py-12 md:py-14 bg-[#EEF3F9]">
         <div className="container-x">
-          <div className="grid lg:grid-cols-2 gap-10 items-start">
-            <div>
-              <h1 className="reveal h-eyebrow">Contact HomzCare</h1>
-              <h2 className="reveal delay-100 h-title">Need expert property maintenance?</h2>
-              <p className="reveal delay-200 h-sub mt-3">
-                Contact our team today and tell us what you need. We typically respond within 30 minutes during business hours. From quick repairs to planned maintenance packages, we are here to help.
-              </p>
-              <div className="reveal delay-300 mt-6">
-                <TrustStrip />
-              </div>
-              <div className="reveal delay-400 mt-6 flex flex-col sm:flex-row gap-3">
-                <a href={`tel:${siteConfig.phone.primary}`} className="btn btn-outline">
-                  <HiOutlinePhone /> Call Us: {siteConfig.phone.primaryDisplay}
-                </a>
-                <a
-                  href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-navy"
-                >
-                  <FaWhatsapp /> WhatsApp Us
-                </a>
-              </div>
-            </div>
-            <div className="reveal delay-200">
-              <LeadForm variant="callback" source="home-bottom" />
-            </div>
+          <div className="max-w-2xl mx-auto text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight">
+              Direct Technical Care Across Dubai
+            </h2>
+            <p className="text-sm sm:text-base text-ink-soft mt-2.5 leading-relaxed">
+              Message us on WhatsApp or call our dispatch team for AC maintenance, residential cleaning, or smart home support.
+            </p>
           </div>
+
+          <HomeContactCard />
         </div>
       </section>
-
-      <CTASection />
     </>
   );
 }

@@ -5,9 +5,9 @@ import { siteConfig } from "@/lib/site-config";
 import { services } from "@/lib/data";
 import { useGlobalFormRateLimit } from "@/hooks/useGlobalFormRateLimit";
 import { CaptchaWidget } from "@/components/captcha-widget";
-import { HiOutlineCheckCircle, HiOutlineClock, HiOutlineExclamationCircle } from "react-icons/hi2";
 
 type Variant = "callback" | "quote" | "service" | "area" | "contact";
+type Accent = "green" | "blue";
 
 export function LeadForm({
   variant = "contact",
@@ -15,12 +15,19 @@ export function LeadForm({
   areaName,
   serviceSlug,
   compact = false,
+  bare = false,
+  accentColor = "green",
 }: {
   variant?: Variant;
   source?: string;
   areaName?: string;
   serviceSlug?: string;
   compact?: boolean;
+  /** Strip outer card chrome (border, bg, padding, shadow) so the form
+   *  can be embedded inside a custom frame like a "dispatch ticket". */
+  bare?: boolean;
+  /** Accent color for the submit button. Default "green". */
+  accentColor?: Accent;
 }) {
   const { canSubmit, formattedRemainingTime, startCooldown } = useGlobalFormRateLimit(180000);
 
@@ -171,28 +178,30 @@ export function LeadForm({
 
   return (
     <div
-      className={`h-full rounded-2xl border border-line bg-white p-6 sm:p-8 ${compact ? "" : "shadow-[0_8px_30px_-12px_rgba(27,58,107,0.12)]"} flex flex-col justify-between`}
+      className={
+        bare
+          ? "flex flex-col"
+          : `h-full rounded-2xl border border-line bg-white p-6 sm:p-8 ${compact ? "" : "shadow-[0_8px_30px_-12px_rgba(27,58,107,0.12)]"} flex flex-col justify-between`
+      }
     >
       <div>
-        <h3 className="text-xl sm:text-2xl font-bold text-navy">{titleMap[variant]}</h3>
-        <p className="mt-1.5 text-sm text-ink-soft">{subMap[variant]}</p>
+        {!bare && (
+          <>
+            <h3 className="text-xl sm:text-2xl font-bold text-navy">{titleMap[variant]}</h3>
+            <p className="mt-1.5 text-sm text-ink-soft">{subMap[variant]}</p>
+          </>
+        )}
 
         {/* Global Cooldown Warning Banner */}
         {!canSubmit && status !== "success" && (
-          <div className="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs flex items-center gap-2.5">
-            <HiOutlineClock className="text-amber-600 text-base shrink-0" />
-            <span>
-              <strong>Rate limit active:</strong> Please wait <strong>{formattedRemainingTime}</strong> before sending another request.
-            </span>
+          <div className="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs">
+            <strong>Rate limit active:</strong> Please wait <strong>{formattedRemainingTime}</strong> before sending another request.
           </div>
         )}
 
         {/* Success State View */}
         {status === "success" ? (
           <div className="mt-6 p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-center animate-fade-in">
-            <div className="h-12 w-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-3 shadow-inner">
-              <HiOutlineCheckCircle />
-            </div>
             <h4 className="text-lg font-bold text-navy">Request received!</h4>
             <p className="text-sm text-ink-soft mt-1.5">
               We will contact you shortly within 30 minutes during business hours.
@@ -213,11 +222,11 @@ export function LeadForm({
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate autoComplete="off">
+          <form onSubmit={handleSubmit} className={`${bare ? "mt-0" : "mt-6"} space-y-3.5`} noValidate autoComplete="off">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor={`${variant}-name`} className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">
-                  Full name <span className="text-red-500">*</span>
+                  Full name <span className="text-red-500" aria-hidden="true">*</span>
                 </label>
                 <input
                   id={`${variant}-name`}
@@ -229,6 +238,9 @@ export function LeadForm({
                   }}
                   onBlur={(e) => validateName(e.target.value)}
                   required
+                  aria-required="true"
+                  aria-invalid={nameError ? "true" : undefined}
+                  aria-describedby={nameError ? `${variant}-name-error` : undefined}
                   autoComplete="off"
                   autoCorrect="off"
                   autoCapitalize="off"
@@ -241,15 +253,15 @@ export function LeadForm({
                   } text-sm text-ink transition-all focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15`}
                 />
                 {nameError && (
-                  <p className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                    <HiOutlineExclamationCircle className="shrink-0" /> {nameError}
+                  <p id={`${variant}-name-error`} className="text-[11px] text-red-600 mt-1 font-medium" role="alert">
+                    {nameError}
                   </p>
                 )}
               </div>
 
               <div>
                 <label htmlFor={`${variant}-phone`} className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">
-                  Phone <span className="text-red-500">*</span>
+                  Phone <span className="text-red-500" aria-hidden="true">*</span>
                 </label>
                 <input
                   id={`${variant}-phone`}
@@ -260,6 +272,9 @@ export function LeadForm({
                     setPhoneVal(e.target.value);
                     if (phoneError) validatePhone(e.target.value);
                   }}
+                  aria-required="true"
+                  aria-invalid={phoneError ? "true" : undefined}
+                  aria-describedby={phoneError ? `${variant}-phone-error` : undefined}
                   onBlur={(e) => validatePhone(e.target.value)}
                   required
                   autoComplete="off"
@@ -274,8 +289,8 @@ export function LeadForm({
                   } text-sm text-ink transition-all focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15`}
                 />
                 {phoneError && (
-                  <p className="text-[11px] text-red-600 mt-1 flex items-center gap-1 font-medium">
-                    <HiOutlineExclamationCircle className="shrink-0" /> {phoneError}
+                  <p id={`${variant}-phone-error`} className="text-[11px] text-red-600 mt-1 font-medium" role="alert">
+                    {phoneError}
                   </p>
                 )}
               </div>
@@ -302,7 +317,7 @@ export function LeadForm({
 
             <div>
               <label htmlFor={`${variant}-service`} className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">
-                Service needed <span className="text-red-500">*</span>
+                Service needed <span className="text-red-500" aria-hidden="true">*</span>
               </label>
               <select
                 id={`${variant}-service`}
@@ -313,6 +328,9 @@ export function LeadForm({
                   if (serviceError) validateService(e.target.value);
                 }}
                 required
+                aria-required="true"
+                aria-invalid={serviceError ? "true" : undefined}
+                aria-describedby={serviceError ? `${variant}-service-error` : undefined}
                 className={`w-full h-11 px-3.5 py-2.5 rounded-lg border bg-white text-sm transition-all focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15 cursor-pointer ${
                   serviceError ? "border-red-500 ring-1 ring-red-500/30" : "border-line"
                 } ${!serviceVal ? "text-gray-400" : "text-ink font-medium"}`}
@@ -328,8 +346,8 @@ export function LeadForm({
                 <option value="other" className="text-ink">Something else</option>
               </select>
               {serviceError && (
-                <p className="mt-1 text-xs text-red-500 font-medium flex items-center gap-1">
-                  <HiOutlineExclamationCircle className="h-3.5 w-3.5 shrink-0" /> {serviceError}
+                <p id={`${variant}-service-error`} className="mt-1 text-xs text-red-500 font-medium" role="alert">
+                  {serviceError}
                 </p>
               )}
             </div>
@@ -388,7 +406,7 @@ export function LeadForm({
               <button
                 type="submit"
                 disabled={!canSubmit || status === "submitting"}
-                className={`btn btn-primary w-full !py-3.5 text-base font-bold shadow-md hover:shadow-lg transition-all cursor-pointer ${
+                className={`btn ${accentColor === "blue" ? "btn-primary-blue" : "btn-primary"} w-full !py-3.5 text-base font-bold shadow-md hover:shadow-lg transition-all cursor-pointer ${
                   !canSubmit ? "!bg-slate-400 !border-slate-400 cursor-not-allowed text-white" : ""
                 }`}
               >
@@ -405,12 +423,11 @@ export function LeadForm({
               By submitting, you agree to be contacted by phone or WhatsApp. We do not share your details.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-              <span className="px-2.5 py-1 bg-soft text-ink-mute rounded-full text-[11px] font-semibold border border-line/60">Licensed</span>
-              <span className="px-2.5 py-1 bg-soft text-ink-mute rounded-full text-[11px] font-semibold border border-line/60">Insured</span>
-              <span className="px-2.5 py-1 bg-soft text-ink-mute rounded-full text-[11px] font-semibold border border-line/60">24/7 Support</span>
-              <span className="px-2.5 py-1 bg-soft text-ink-mute rounded-full text-[11px] font-semibold border border-line/60">Same-Day Service</span>
-            </div>
+            {!bare && (
+              <p className="text-xs font-medium text-ink-soft text-center pt-1">
+                Licensed and insured Dubai technicians with 24/7 support and same-day dispatch.
+              </p>
+            )}
 
             {status === "error" && (
               <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-600 text-center">

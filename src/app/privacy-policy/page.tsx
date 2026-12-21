@@ -3,9 +3,24 @@ import { siteConfig } from "@/lib/site-config";
 import { JsonLd, breadcrumbSchema, localBusinessSchema } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Homzcare Dubai",
-  description: "Homzcare privacy policy. How we collect, use, and protect your personal information.",
+  title: "Privacy Policy",
+  description:
+    "Homzcare (HomeCare Dubai) privacy policy explaining how we collect, use, and protect personal data for AC maintenance, residential cleaning, and smart home services in Dubai.",
   alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    title: "Privacy Policy",
+    description:
+      "How Homzcare Smart Home Technical Services collects, uses, and protects your personal information in Dubai, UAE.",
+    url: `${siteConfig.url}/privacy-policy`,
+    siteName: siteConfig.name,
+    images: [{ url: `${siteConfig.url}/og-image.jpg`, width: 1200, height: 630, alt: "Homzcare Privacy Policy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy",
+    description: "How Homzcare collects, uses, and protects your personal information in Dubai, UAE.",
+    images: [`${siteConfig.url}/og-image.jpg`],
+  },
 };
 
 export default function PrivacyPage() {
@@ -21,20 +36,19 @@ export default function PrivacyPage() {
         ]}
       />
 
-      <section className="bg-soft border-b border-line">
+      <section className="bg-transparent border-b border-line">
         <div className="container-x py-12 md:py-16">
-          <h1 className="h-eyebrow">Legal</h1>
-          <h2 className="h-title">Privacy Policy</h2>
+          <h1 className="h-title">Privacy Policy</h1>
           <p className="text-sm text-ink-mute mt-2">Last updated: 1 January 2025</p>
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="container-x max-w-3xl prose">
+      <section className="section bg-transparent">
+        <div className="container-x max-w-3xl prose bg-white/95 p-6 sm:p-10 rounded-3xl border border-line shadow-xs">
           <p>
             This Privacy Policy explains how Homzcare Smart Home Technical Services (&ldquo;Homzcare&rdquo;,
-            &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses, and protects your information when you visit
-            www.homzcare.ae, contact us, or use our services in Dubai, UAE.
+            &ldquo;HomeCare Dubai&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses, and protects your information when you visit
+            www.homzcare.ae, contact us, or book AC maintenance, residential cleaning, or smart home services across Palm Jumeirah, Dubai Springs, and Dubai, UAE.
           </p>
 
           <h2>1. Information we collect</h2>
@@ -86,7 +100,8 @@ export default function PrivacyPage() {
           <p>
             Homzcare Smart Home Technical Services<br />
             {siteConfig.address.full}<br />
-            {siteConfig.email} &middot; {siteConfig.phone.primaryDisplay}
+            {siteConfig.email}<br />
+            {siteConfig.phone.primaryDisplay}
           </p>
         </div>
       </section>

@@ -19,15 +19,12 @@ export function Skeleton({ className = "", dark = false, ...props }: SkeletonPro
  */
 export function HeroSkeleton() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white min-h-[calc(100vh-65px)] min-h-[calc(100dvh-65px)] flex items-center">
-      <div className="absolute inset-0 bg-gradient-to-tr from-slate-950 via-navy to-slate-900" />
-      <div className="relative container-x py-12 md:py-16 text-white w-full">
+    <section className="relative overflow-hidden bg-navy text-white py-12 sm:py-16 lg:py-20 min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] flex items-center">
+      <div className="absolute inset-0 bg-navy-dark/80" />
+      <div className="relative container-x text-white w-full">
         <div className="max-w-3xl space-y-6">
-          {/* Kicker */}
-          <Skeleton dark className="h-7 w-64 rounded-full" />
-
           {/* H1 Title Lines */}
-          <div className="space-y-3 pt-2">
+          <div className="space-y-3">
             <Skeleton dark className="h-12 sm:h-14 lg:h-16 w-11/12 rounded-2xl" />
             <Skeleton dark className="h-12 sm:h-14 lg:h-16 w-3/4 rounded-2xl" />
           </div>
@@ -74,7 +71,7 @@ export function ServiceCardSkeleton() {
  */
 export function BlogCardSkeleton() {
   return (
-    <div className="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs flex flex-col h-full">
+    <div className="bg-white rounded-none overflow-hidden border border-slate-200/80 shadow-xs flex flex-col h-full">
       <Skeleton className="aspect-[16/10] w-full rounded-none" />
       <div className="p-6 space-y-3.5 flex-1 flex flex-col">
         <Skeleton className="h-4 w-28 rounded-full" />

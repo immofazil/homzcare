@@ -54,7 +54,9 @@ export function useGlobalFormRateLimit(cooldownMs: number = DEFAULT_COOLDOWN_MS)
   }, [cooldownMs, updateState]);
 
   useEffect(() => {
-    updateState();
+    const initTimer = setTimeout(() => {
+      updateState();
+    }, 0);
 
     // Listen for storage changes across different tabs/windows
     const handleStorage = (e: StorageEvent) => {
@@ -71,6 +73,7 @@ export function useGlobalFormRateLimit(cooldownMs: number = DEFAULT_COOLDOWN_MS)
     }, 1000);
 
     return () => {
+      clearTimeout(initTimer);
       window.removeEventListener("storage", handleStorage);
       clearInterval(timer);
     };

@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
       "react-icons/fa6",
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/areas",
+        destination: "/areas-we-serve",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -2,51 +2,65 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { blogPosts } from "@/lib/data";
 import { JsonLd, breadcrumbSchema, localBusinessSchema } from "@/components/json-ld";
+import { BlogHero } from "@/components/blog/BlogHero";
 import { BlogClient } from "./blog-client";
 
 export const metadata: Metadata = {
-  title: "Homzcare Journal | Smart Home & Engineering Guides for Dubai",
+  title: "Blog - Smart Home, AC Maintenance and Cleaning Guides",
   description:
-    "Engineering insights and technical guides for Dubai homeowners: CCTV security standards, smart home automation ROI, Wi-Fi mesh optimization, and HVAC preventative maintenance.",
+    "Explore Homzcare's blog: practical guides for AC maintenance and duct cleaning, residential deep cleaning, smart home automation, and SIRA CCTV security across Palm Jumeirah, Dubai Springs, and Dubai.",
   alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Blog - Smart Home, AC Maintenance and Cleaning Guides",
+    description:
+      "Practical guides for AC maintenance, residential deep cleaning, smart home automation, and SIRA CCTV security across Palm Jumeirah, Dubai Springs, and Dubai.",
+    url: `${siteConfig.url}/blog`,
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: `${siteConfig.url}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Homzcare Blog - Dubai Home Maintenance & Engineering Guides",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog - Smart Home, AC Maintenance and Cleaning Guides",
+    description:
+      "Practical guides for AC maintenance, residential cleaning, smart home, and CCTV in Dubai.",
+    images: [`${siteConfig.url}/og-image.jpg`],
+  },
 };
 
-export default function BlogIndex() {
+export default function BlogPage() {
   return (
     <>
+      {/* JSON-LD Structured Data */}
       <JsonLd
         data={[
           localBusinessSchema(),
           breadcrumbSchema([
             { name: "Home", url: siteConfig.url },
-            { name: "Journal", url: `${siteConfig.url}/blog` },
+            { name: "Blog", url: `${siteConfig.url}/blog` },
           ]),
         ]}
       />
 
-      {/* Editorial Journal Header */}
-      <section className="bg-soft border-b border-line/60 py-14 md:py-20 overflow-hidden">
-        <div className="container-x max-w-4xl">
-          <div className="reveal">
-            <h1 className="h-eyebrow font-heading mb-2">HOMZCARE TECHNICAL JOURNAL</h1>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-navy font-heading">
-              Engineering Insights & Property Architecture
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-ink-soft leading-relaxed font-sans max-w-2xl">
-              Practical guides and technical investigations by certified Dubai engineers covering
-              SIRA-compliant CCTV, smart home automation, Tri-Band Wi-Fi backhauls, and preventative
-              climate management.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* 1. Full-Width Top Hero Section */}
+      <BlogHero
+        title="Blog"
+        subtitle="Practical blueprints for AC maintenance, residential deep cleaning, smart home automation, and villa care across Palm Jumeirah, Dubai Springs, and Dubai."
+        bgImageUrl="/blog-hero.jpg"
+        bgImageAlt="Luxury modern Dubai villa at twilight with warm smart lighting and reflection pool"
+        fontStyle="serif"
+      />
 
-      {/* Main Editorial Publication */}
-      <section className="section bg-white overflow-hidden">
-        <div className="container-x">
-          <BlogClient posts={blogPosts} />
-        </div>
-      </section>
+      {/* 2. Main Content Surface: Filters, 3-Column Card Grid, Pagination & Newsletter */}
+      <div className="container-x py-12 sm:py-16 md:py-20">
+        <BlogClient posts={blogPosts} />
+      </div>
     </>
   );
 }

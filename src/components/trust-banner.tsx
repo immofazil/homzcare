@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 export function ShieldIcon({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <svg
@@ -146,7 +144,7 @@ export const OFFICIAL_BADGES = [
 export function OfficialTrustBanner({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#074EA2] via-[#007DC5] to-[#00A651] p-5 sm:p-7 text-white shadow-xl ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-navy p-5 sm:p-7 text-white shadow-sm border border-navy-light/30 ${className}`}
     >
       <div className="flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/25">
         {OFFICIAL_BADGES.map((b) => (
@@ -184,7 +182,7 @@ export function OfficialTrustCards({ className = "" }: { className?: string }) {
           className="card group flex flex-col p-6 rounded-2xl bg-white border border-line/80 hover:border-green hover:shadow-lg transition-all duration-200"
         >
           <div className="flex items-center gap-4 mb-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-navy/5 via-navy/10 to-green/10 text-navy group-hover:scale-105 transition-transform duration-200">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-soft border border-line text-navy">
               {b.iconLight}
             </div>
             <div>
@@ -211,7 +209,7 @@ export function OfficialTrustCards({ className = "" }: { className?: string }) {
 export function HeroTrustBadges({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-md border border-white/25 px-5 py-3.5 sm:py-4 shadow-lg ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-navy-dark/90 border border-white/15 px-5 py-3.5 sm:py-4 shadow-sm ${className}`}
     >
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-3 divide-y sm:divide-y-0 sm:divide-x divide-white/20">
         {OFFICIAL_BADGES.map((b) => (

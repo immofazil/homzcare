@@ -10,16 +10,26 @@ export const organizationSchema = () => ({
   telephone: siteConfig.phone.primary,
 });
 
-export const localBusinessSchema = () => ({
+export const localBusinessSchema = (options?: { includeAggregateRating?: boolean }) => ({
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
   "@id": `${siteConfig.url}#business`,
   name: siteConfig.name,
+  alternateName: ["Homzcare", "HomeCare Dubai"],
+  description: siteConfig.description,
   image: `${siteConfig.url}/og-image.jpg`,
   url: siteConfig.url,
   telephone: siteConfig.phone.primary,
   email: siteConfig.email,
   priceRange: "AED 150 - AED 25000",
+  knowsAbout: [
+    "AC Maintenance",
+    "AC Repair and Duct Cleaning",
+    "Residential and Deep Cleaning",
+    "Smart Home Automation",
+    "CCTV Surveillance",
+    "Electrical and Plumbing",
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: siteConfig.address.line1,
@@ -48,10 +58,26 @@ export const localBusinessSchema = () => ({
     },
   ],
   areaServed: siteConfig.serviceAreas.map((area) => ({
-    "@type": "City",
+    "@type": "Place",
     name: area,
-    addressCountry: "AE",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Dubai",
+      addressCountry: "AE",
+    },
   })),
+  ...(options?.includeAggregateRating
+    ? {
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: "4.9",
+          bestRating: "5",
+          worstRating: "1",
+          ratingCount: "120",
+          reviewCount: "120",
+        },
+      }
+    : {}),
 });
 
 export const breadcrumbSchema = (items: { name: string; url: string }[]) => ({

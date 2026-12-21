@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const blogEntries = blogPosts.map((p) => ({
     url: `${siteConfig.url}/blog/${p.slug}`,
-    lastModified: new Date(p.publishDate),
+    lastModified: new Date(p.modifiedDate || p.publishDate),
     changeFrequency: "yearly" as const,
     priority: 0.6,
   }));

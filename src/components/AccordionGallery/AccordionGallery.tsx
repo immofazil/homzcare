@@ -104,7 +104,6 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
   const mediaRefs = useRef<(HTMLElement | null)[]>([]);
-  const barRefs = useRef<(HTMLElement | null)[]>([]);
   const textRefs = useRef<(HTMLElement | null)[]>([]);
   const descRefs = useRef<(HTMLElement | null)[]>([]);
   const linkRefs = useRef<(HTMLElement | null)[]>([]);
@@ -138,7 +137,6 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
         if (!panel) return;
         const isActive = i === active;
         const media = mediaRefs.current[i];
-        const bar = barRefs.current[i];
         const text = textRefs.current[i];
         const desc = descRefs.current[i];
         const link = linkRefs.current[i];
@@ -168,8 +166,8 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
           );
         }
 
-        if (showLabels && bar && text) {
-          const textElements = [bar, text, desc, link].filter(Boolean);
+        if (showLabels && text) {
+          const textElements = [text, desc, link].filter(Boolean);
           if (isActive) {
             tl.to(
               textElements,
@@ -323,12 +321,6 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
             </span>
             {showLabels && (
               <span className="ag-panel__label" aria-hidden="true">
-                <span
-                  className="ag-panel__bar"
-                  ref={(el: HTMLElement | null) => {
-                    barRefs.current[i] = el;
-                  }}
-                />
                 <span className="ag-panel__content">
                   <span
                     className="ag-panel__text"
