@@ -1,5 +1,5 @@
-import { handleLeadSubmission } from "@/app/api/leads/route";
 import { NextResponse } from "next/server";
+import { handleLeadSubmission } from "@/lib/leads-handler";
 
 export const runtime = "nodejs";
 

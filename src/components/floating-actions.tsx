@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
+import { FaWhatsapp } from "react-icons/fa6";
+import { HiOutlinePhone } from "react-icons/hi2";
 
 export function FloatingActions() {
   const [open, setOpen] = useState(false);
@@ -64,25 +66,26 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* Floating WhatsApp Action Button */}
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center bg-[#0B1320] hover:bg-[#2BA84A] text-white border border-white/15 px-4 py-2.5 text-xs font-plex font-semibold uppercase tracking-[0.14em] shadow-[0_12px_30px_-8px_rgba(11,19,32,0.5)] transition-colors"
-      >
-        WhatsApp
-      </a>
+      {/* Floating Call & WhatsApp Icon Buttons (Bottom Right) */}
+      <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+        <a
+          href={`tel:${siteConfig.phone.primary}`}
+          aria-label="Call Homzcare"
+          className="inline-flex h-13 w-13 items-center justify-center rounded-full bg-navy text-white border border-white/20 shadow-[0_10px_26px_-6px_rgba(11,19,32,0.5)] hover:bg-navy-dark hover:scale-105 transition-all"
+        >
+          <HiOutlinePhone className="h-6 w-6" aria-hidden="true" />
+        </a>
 
-      {/* Floating Phone Action Button for Mobile */}
-      <a
-        href={`tel:${siteConfig.phone.primary}`}
-        aria-label="Call Homzcare"
-        className="fixed bottom-5 left-5 z-40 md:hidden inline-flex items-center justify-center bg-white hover:bg-soft text-[#0B1320] border border-slate-300 px-4 py-2.5 text-xs font-plex font-semibold uppercase tracking-[0.14em] shadow-[0_10px_24px_-8px_rgba(11,19,32,0.28)] transition-colors"
-      >
-        Call
-      </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_26px_-6px_rgba(11,19,32,0.5)] hover:bg-[#1FB858] hover:scale-105 transition-all"
+        >
+          <FaWhatsapp className="h-7 w-7" aria-hidden="true" />
+        </a>
+      </div>
 
       {/* Quick Help Modal: phone and WhatsApp only */}
       {open && !dismissed && (
