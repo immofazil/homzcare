@@ -1,112 +1,270 @@
-import React from "react";
-import Link from "next/link";
-import { HiOutlineArrowRight } from "react-icons/hi2";
+"use client";
 
-export interface ComparisonRow {
+import React from "react";
+import Image from "next/image";
+import { HiStar } from "react-icons/hi2";
+
+function GoogleGIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+      />
+    </svg>
+  );
+}
+
+function PartialStarIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <clipPath id="why-star-49-clip">
+          <rect x="0" y="0" width="18.2" height="24" />
+        </clipPath>
+      </defs>
+      <path
+        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+        className="fill-white/30"
+      />
+      <path
+        clipPath="url(#why-star-49-clip)"
+        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+        className="fill-emerald-400"
+      />
+    </svg>
+  );
+}
+
+export interface ComparisonItem {
+  id: number;
   topic: string;
   usual: string;
   homzcare: string;
+  proof: string;
 }
 
-export const comparisons: ComparisonRow[] = [
+export const comparisons: ComparisonItem[] = [
   {
+    id: 1,
     topic: "Arrival",
-    usual: "\u201CSometime between 9 and 5.\u201D",
+    usual: "Sometime between 9 and 5.",
     homzcare: "A set arrival window and a WhatsApp update before our van pulls up.",
+    proof: "Live updates",
   },
   {
+    id: 2,
     topic: "Price",
-    usual: "\u201CWe will tell you once we open it up.\u201D",
+    usual: "We will tell you once we open it up.",
     homzcare: "An itemized written quote approved by you before any work begins.",
+    proof: "Fixed upfront",
   },
   {
+    id: 3,
     topic: "Who shows up",
-    usual: "\u201CWhoever is free that day.\u201D",
+    usual: "Whoever is free that day.",
     homzcare: "DEWA and SIRA licensed technicians who protect your floors and furniture first.",
+    proof: "Licensed crew",
   },
   {
+    id: 4,
     topic: "After the job",
-    usual: "\u201CCall us if it happens again.\u201D",
+    usual: "Call us if it happens again.",
     homzcare: "A 14-day workmanship warranty, with free return visits if anything needs adjusting.",
+    proof: "14-day warranty",
   },
   {
+    id: 5,
     topic: "Emergencies",
-    usual: "\u201CEarliest slot is tomorrow morning.\u201D",
+    usual: "Earliest slot is tomorrow morning.",
     homzcare: "A senior technician dispatched in 30 to 45 minutes, day or night.",
+    proof: "24/7 dispatch",
   },
 ];
 
 export function WhyHomzCare({ className = "" }: { className?: string }) {
-  const lastIdx = comparisons.length - 1;
-
   return (
     <section
-      className={`py-10 sm:py-12 md:py-14 bg-[#EEF3F9] ${className}`}
+      className={`overflow-x-clip ${className}`}
       aria-labelledby="why-homzcare-heading"
     >
-      <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div className="max-w-xl">
+      {/* Upper White Poster Zone */}
+      <div className="bg-white pt-10 sm:pt-14 md:pt-16 pb-10 sm:pb-12">
+        <div className="container-x max-w-5xl">
+          {/* Giant Selectable WHY US? Text + Selectable Ghost Echo Rows + Flanking Copy & Photo */}
+          <div className="relative pb-2 sm:pb-6">
             <h2
               id="why-homzcare-heading"
-              className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight leading-[1.12]"
+              className="relative z-20 text-center text-[clamp(3.3rem,11.8vw,8.4rem)] font-black uppercase tracking-[-0.045em] leading-[0.84] text-[#10254D]"
             >
-              Why Homeowners Choose Homzcare
+              Why Us?
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-ink-soft leading-relaxed">
-              Most villa owners in Dubai have heard these lines before. Here is what we do instead.
-            </p>
+
+            {/* Selectable Decorative Echo Rows */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:flex flex-col items-center -mt-1 md:-mt-2 relative z-10"
+            >
+              <span className="text-[clamp(3.3rem,11.8vw,8.4rem)] font-black uppercase tracking-[-0.045em] leading-[0.86] text-[#10254D]/[0.08]">
+                Why Us?
+              </span>
+              <span className="text-[clamp(3.3rem,11.8vw,8.4rem)] font-black uppercase tracking-[-0.045em] leading-[0.86] text-[#10254D]/[0.04]">
+                Why Us?
+              </span>
+            </div>
+
+            {/* Left Flanking Statement */}
+            <div className="mt-6 sm:mt-0 sm:absolute sm:left-0 sm:top-[36%] z-20 max-w-[215px]">
+              <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.03em] leading-[1.35] text-[#10254D]">
+                We combine
+                <br />
+                precision, care,
+                <br />
+                and results
+              </p>
+            </div>
+
+            {/* Right Overlapping Photo Tile + Caption */}
+            <div className="mt-6 sm:mt-0 sm:absolute sm:-right-4 md:-right-10 lg:-right-16 sm:top-[16%] z-20 flex flex-row sm:flex-col items-center sm:items-end gap-4 sm:gap-2.5">
+              <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden shadow-[0_18px_40px_-18px_rgba(16,37,77,0.42)] bg-white shrink-0">
+                <Image
+                  src="/why/poster-inspect.jpg"
+                  alt="Site engineer inspecting a modern villa exterior"
+                  fill
+                  sizes="240px"
+                  className="object-cover object-right"
+                />
+              </div>
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.03em] leading-[1.3] text-[#10254D] sm:text-right max-w-[165px]">
+                Fixed quote
+                <br />
+                before work
+                <br />
+                begins
+              </p>
+            </div>
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-navy hover:text-green transition-colors"
-          >
-            <span>Get a free written quote</span>
-            <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
+      </div>
 
-        {/* Full-width comparison aligned flush with header and CTA */}
-        <div>
-          {/* Desktop column headers on the exact same vertical baseline */}
-          <div className="hidden md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-            <div className="pt-7 pb-3 pr-8 text-sm font-bold text-ink-mute">
-              The usual call-out
+      {/* Thin Pale Blue Transition Strip */}
+      <div className="h-3.5 sm:h-4 bg-[#E6EFFA]" aria-hidden="true" />
+
+      {/* Lower Soft Ice-Blue Poster Grid Band */}
+      <div className="relative bg-[#C2DCF5] pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-14 md:pb-16">
+        <div className="container-x max-w-5xl relative">
+          {/* 3 x 2 Asymmetric Poster Grid (with Seam-Bridging Photo at Top-Left) */}
+          <div className="relative max-w-[820px] mx-auto">
+            {/* Seam-Bridging Photo Tile (Overlapping White Zone, Strip, and ONLY the empty corner of Card 1) */}
+            <div className="hidden md:block absolute -top-[194px] -left-[162px] lg:-top-[238px] lg:-left-[210px] z-30 w-52 h-52 lg:w-64 lg:h-64 rounded-2xl overflow-hidden shadow-[0_20px_44px_-18px_rgba(16,37,77,0.45)] bg-white">
+              <Image
+                src="/why/poster-plan.jpg"
+                alt="Villa floor plan, keys, level, and hard hat prepared before maintenance work"
+                fill
+                sizes="256px"
+                className="object-cover"
+              />
             </div>
-            <div className="bg-white rounded-t-2xl px-8 lg:px-10 pt-7 pb-3 text-sm font-bold text-green shadow-[0_-4px_24px_-16px_rgba(27,58,107,0.12)]">
-              With Homzcare
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+              {/* Slot 1: Crisp Off-White Editorial Tile */}
+              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-white border border-[#10254D]/10">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+                  On-time arrival and live alerts
+                </h3>
+                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                  A set arrival window and a WhatsApp update before our van pulls up.
+                </p>
+              </article>
+
+              {/* Slot 2: Soft Cool-Tint Tile */}
+              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#F4F7FC] border border-[#10254D]/10">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+                  Fixed written quote
+                </h3>
+                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                  Itemized price approved by you before any work begins.
+                </p>
+              </article>
+
+              {/* Slot 3: Crisp Off-White Editorial Tile */}
+              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-white border border-[#10254D]/10">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+                  Licensed villa technicians
+                </h3>
+                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                  DEWA and SIRA certified crew who protect your floors first.
+                </p>
+              </article>
+
+              {/* Slot 4: Soft Cool-Tint Tile */}
+              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#F4F7FC] border border-[#10254D]/10">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+                  14-day workmanship warranty
+                </h3>
+                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                  Free return visits if anything needs adjusting.
+                </p>
+              </article>
+
+              {/* Slot 5: Single Deep Navy Google Reviews Anchor Tile */}
+              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#10254D] text-white">
+                <div className="inline-flex items-center gap-2 self-start">
+                  <GoogleGIcon className="h-4 w-4 shrink-0" />
+                  <span className="font-plex text-xs font-medium tracking-[0.02em] text-white/90">
+                    Google Reviews
+                  </span>
+                </div>
+
+                <div className="my-auto py-3">
+                  <div className="flex items-baseline gap-2">
+                    <p className="font-plex text-[48px] sm:text-[54px] font-semibold tracking-[-0.03em] text-white tabular-nums leading-none">
+                      4.9
+                    </p>
+                    <span className="font-plex text-xs font-medium uppercase tracking-[0.06em] text-white/70">
+                      out of 5
+                    </span>
+                  </div>
+                  <div
+                    className="mt-2.5 flex items-center gap-1"
+                    role="img"
+                    aria-label="4.9 out of 5 stars on Google"
+                  >
+                    {[0, 1, 2, 3].map((i) => (
+                      <HiStar key={i} className="h-5 w-5 text-emerald-400" aria-hidden="true" />
+                    ))}
+                    <PartialStarIcon className="h-5 w-5" />
+                  </div>
+                </div>
+
+                <p className="font-plex text-[13.5px] sm:text-[14px] leading-[1.45] text-white/80 font-normal">
+                  From 120+ verified villa reviews
+                </p>
+              </article>
+
+              {/* Slot 6: Soft Cool-Tint Tile */}
+              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#F4F7FC] border border-[#10254D]/10">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+                  24/7 emergency dispatch
+                </h3>
+                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                  Senior technician dispatched in 30 to 45 minutes.
+                </p>
+              </article>
             </div>
           </div>
-
-          {/* Comparison rows */}
-          <ul className="list-none p-0 m-0 space-y-4 md:space-y-0">
-            {comparisons.map((row, idx) => (
-              <li
-                key={row.topic}
-                className="grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-stretch"
-              >
-                <div className="pb-2 md:py-4.5 md:pr-8 flex flex-col justify-center">
-                  <h3 className="text-base sm:text-lg font-bold text-navy tracking-tight">
-                    {row.topic}
-                  </h3>
-                  <p className="mt-1 text-sm sm:text-[15px] italic text-ink-mute leading-relaxed">
-                    {row.usual}
-                  </p>
-                </div>
-                <div
-                  className={`bg-white rounded-xl md:rounded-none px-5 py-4 md:px-8 lg:px-10 md:py-4.5 flex items-center shadow-[0_12px_28px_-20px_rgba(27,58,107,0.16)] md:shadow-none ${
-                    idx === lastIdx
-                      ? "md:rounded-b-2xl md:pb-7 md:shadow-[0_16px_32px_-20px_rgba(27,58,107,0.16)]"
-                      : ""
-                  }`}
-                >
-                  <p className="text-[15px] sm:text-base font-semibold text-navy leading-relaxed">
-                    {row.homzcare}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

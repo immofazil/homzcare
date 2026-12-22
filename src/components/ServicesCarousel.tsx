@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
@@ -191,37 +192,53 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
                       handleCardClick(s, idx);
                     }
                   }}
-                  className={`group relative flex flex-col items-center justify-center text-center p-6 rounded-2xl border-0 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-navy focus-visible:outline-none min-h-[120px] sm:min-h-[132px] ${
+                  className={`group relative overflow-hidden flex flex-col items-center justify-end text-center p-6 rounded-2xl border-0 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-navy focus-visible:outline-none min-h-[210px] sm:min-h-[235px] bg-[#0D203F] ${
                     isSelected
-                      ? "bg-white ring-2 ring-navy shadow-[0_16px_36px_-10px_rgba(27,58,107,0.22)] -translate-y-1.5 z-10 cursor-pointer"
-                      : "bg-transparent hover:bg-white hover:-translate-y-1.5 hover:shadow-[0_14px_32px_-10px_rgba(27,58,107,0.16)] hover:ring-2 hover:ring-navy/35 cursor-pointer"
+                      ? "ring-2 ring-navy shadow-[0_18px_40px_-12px_rgba(16,37,77,0.4)] -translate-y-1 z-10 cursor-pointer"
+                      : "hover:-translate-y-1 hover:shadow-[0_16px_36px_-12px_rgba(16,37,77,0.34)] cursor-pointer"
                   }`}
                 >
-                  {/* Centered Service Title */}
-                  <h3
-                    className={`text-[16px] sm:text-[18px] font-extrabold leading-snug transition-colors line-clamp-2 px-1 ${
-                      isSelected ? "text-navy" : "text-ink group-hover:text-navy"
-                    }`}
-                  >
-                    {s.shortName}
-                  </h3>
+                  {/* Full-Bleed Service Background Image */}
+                  <Image
+                    src={`/services/${s.slug}/use-case-1.jpg`}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 88vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
 
-                  {/* Bottom Interactive Link - Sitting tightly below the title */}
-                  <div className="mt-2.5 flex justify-center">
-                    {isSelected ? (
-                      <Link
-                        href={`/services/${s.slug}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-green uppercase tracking-wider hover:underline"
-                      >
-                        <span>Explore service</span>
-                        <HiOutlineArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    ) : (
-                      <span className="text-xs font-semibold text-ink-mute group-hover:text-navy transition-colors">
-                        View details
-                      </span>
-                    )}
+                  {/* Dark Navy Scrim for High Contrast Readability */}
+                  <div
+                    aria-hidden="true"
+                    className={`absolute inset-0 transition-colors duration-300 ${
+                      isSelected
+                        ? "bg-gradient-to-t from-[#091830]/92 via-[#091830]/55 to-[#091830]/25"
+                        : "bg-gradient-to-t from-[#091830]/88 via-[#091830]/42 to-[#091830]/18 group-hover:from-[#091830]/92 group-hover:via-[#091830]/50"
+                    }`}
+                  />
+
+                  {/* Foreground Content */}
+                  <div className="relative z-10 flex flex-col items-center">
+                    <h3 className="text-[17px] sm:text-[18px] font-extrabold leading-snug text-white line-clamp-2 px-1">
+                      {s.shortName}
+                    </h3>
+
+                    <div className="mt-2 flex justify-center">
+                      {isSelected ? (
+                        <Link
+                          href={`/services/${s.slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-400 uppercase tracking-wider hover:text-emerald-300"
+                        >
+                          <span>Explore service</span>
+                          <HiOutlineArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      ) : (
+                        <span className="text-xs font-semibold text-white/80 group-hover:text-white transition-colors">
+                          View details
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

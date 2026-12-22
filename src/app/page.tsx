@@ -148,7 +148,7 @@ export default function HomePage() {
               <a
                 href="#reviews"
                 aria-label="Rated 4.9 out of 5 stars across 120 plus verified Dubai reviews"
-                className="hero-reveal group inline-flex flex-col items-start lg:items-end text-left lg:text-right -rotate-[3deg] lg:-rotate-[6deg] hover:lg:-rotate-[3deg] transition-transform duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-xl px-2 py-1"
+                className="hero-reveal inline-flex flex-col items-start lg:items-end text-left lg:text-right -rotate-[3deg] lg:-rotate-[6deg] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-xl px-2 py-1"
               >
                 <div className="flex items-baseline gap-2.5">
                   <span className="font-rating italic text-[124px] sm:text-[152px] lg:text-[168px] xl:text-[184px] font-extrabold leading-[0.8] tracking-[-0.04em] text-emerald-400 tabular-nums pr-2">
@@ -192,20 +192,46 @@ export default function HomePage() {
       {/* Services Accordion Gallery Section */}
       <ServicesAccordionSection />
 
-      {/* How It Works */}
-      <section className="py-10 sm:py-12 md:py-14 bg-[#F4F7FC]">
+      {/* What Happens When You Book */}
+      <section
+        aria-labelledby="how-it-works-heading"
+        className="py-14 sm:py-16 md:py-20 bg-[#10254D] text-white"
+      >
         <div className="container-x">
-          <div className="max-w-2xl mb-8">
-            <h2 className="reveal text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight">
-              How It Works
-            </h2>
-            <p className="reveal delay-100 text-sm sm:text-base text-ink-soft mt-2">
-              From call to clean-up, in four straightforward steps.
-            </p>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
+            <div className="max-w-2xl">
+              <h2
+                id="how-it-works-heading"
+                className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-white"
+              >
+                What happens when you book
+              </h2>
+              <p className="font-plex text-[15px] sm:text-base font-normal text-white/75 mt-3 leading-[1.6] max-w-xl">
+                No call-center scripts or open-ended hourly billing. You deal directly with our Dubai dispatch desk and the technician at your gate.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <a
+                href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+                  siteConfig.whatsappMessage
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#1F7A35] text-white text-sm font-medium cursor-pointer transition-colors hover:bg-[#18612A] active:bg-[#145223] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              >
+                WhatsApp our dispatch desk
+              </a>
+              <a
+                href={`tel:${siteConfig.phone.primary}`}
+                className="inline-flex items-center min-h-[44px] px-1 text-sm font-medium text-white underline underline-offset-4 decoration-white/35 cursor-pointer transition-colors hover:text-emerald-400 hover:decoration-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 rounded-lg"
+              >
+                Or call {siteConfig.phone.primaryDisplay}
+              </a>
+            </div>
           </div>
-          <div className="reveal delay-200">
-            <HowItWorksSteps />
-          </div>
+
+          <HowItWorksSteps />
         </div>
       </section>
 

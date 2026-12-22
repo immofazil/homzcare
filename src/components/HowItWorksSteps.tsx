@@ -1,50 +1,54 @@
 import React from "react";
 
-interface StepItem {
-  number: string;
+interface VisitStep {
+  num: string;
   title: string;
-  desc: string;
+  detail: string;
 }
 
-const steps: StepItem[] = [
+const visitSteps: VisitStep[] = [
   {
-    number: "1",
-    title: "Tell us what you need",
-    desc: "Message us on WhatsApp or call our dispatch desk directly.",
+    num: "01",
+    title: "Send a photo or call",
+    detail:
+      "Share a photo on WhatsApp or call our Dubai desk. We lock in an arrival window and message you before the van pulls up.",
   },
   {
-    number: "2",
-    title: "We diagnose and quote",
-    desc: "Get a fixed written price before any work begins.",
+    num: "02",
+    title: "Written price on site",
+    detail:
+      "Our technician inspects the fault at your villa and writes down exact labor and parts costs in AED before touching any tools.",
   },
   {
-    number: "3",
-    title: "We execute cleanly",
-    desc: "Licensed technicians finish the job with zero mess left behind.",
+    num: "03",
+    title: "Covered floors, clean finish",
+    detail:
+      "DEWA and SIRA licensed crew protect your floors and furniture first, finish the job, and clear every tool before handover.",
   },
   {
-    number: "4",
-    title: "Sign-off and warranty",
-    desc: "Final walkthrough backed by our 14-day workmanship guarantee.",
+    num: "04",
+    title: "Joint test and warranty",
+    detail:
+      "Test the cooling, wiring, cameras, or cleaning with our lead technician. Return visits are free for 14 days if anything needs adjusting.",
   },
 ];
 
 export function HowItWorksSteps() {
   return (
-    <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 list-none p-0 m-0">
-      {steps.map((step) => (
-        <li key={step.number} className="flex flex-col items-start">
-          <span
-            className="font-heading text-4xl sm:text-5xl font-black text-green leading-none tracking-tight tabular-nums"
-            aria-hidden="true"
-          >
-            {step.number}
+    <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 list-none p-0 m-0">
+      {visitSteps.map((step) => (
+        <li
+          key={step.num}
+          className="flex flex-col items-start border-t border-white/20 pt-6"
+        >
+          <span className="font-plex text-sm font-medium text-emerald-400 tabular-nums leading-none mb-3">
+            {step.num}
           </span>
-          <h3 className="mt-3 text-lg sm:text-[19px] font-bold text-navy leading-snug tracking-tight">
+          <h3 className="text-[18px] font-semibold text-white leading-snug tracking-normal">
             {step.title}
           </h3>
-          <p className="mt-1.5 text-sm text-ink-soft leading-relaxed">
-            {step.desc}
+          <p className="mt-2 font-plex text-[15px] font-normal text-white/75 leading-[1.6] max-w-[34ch] text-pretty">
+            {step.detail}
           </p>
         </li>
       ))}
