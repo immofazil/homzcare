@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { Montserrat, Fraunces, IBM_Plex_Sans, Bodoni_Moda, Dancing_Script } from "next/font/google";
+import { Montserrat, Fraunces, IBM_Plex_Sans, Bodoni_Moda, Dancing_Script, Playfair_Display, Inter, Cormorant_Garamond } from "next/font/google";
 import { RevealObserver } from "@/components/reveal-observer";
 
 const montserrat = Montserrat({
@@ -124,9 +124,31 @@ const dancingScript = Dancing_Script({
   weight: ["600", "700"],
 });
 
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-playfair",
+  weight: ["400", "500", "600"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-garamond",
+  style: ["italic"],
+  weight: ["300", "400"],
+});
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${fraunces.variable} ${ibmPlexSans.variable} ${bodoniModa.variable} ${dancingScript.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${fraunces.variable} ${ibmPlexSans.variable} ${bodoniModa.variable} ${dancingScript.variable} ${playfairDisplay.variable} ${inter.variable} ${cormorantGaramond.variable}`}>
       <body className="bg-topo text-ink antialiased font-sans">
         <RevealObserver />
         <Header />

@@ -71,7 +71,7 @@ export function CustomerReviews() {
           {REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="relative bg-[#F9F9F6] rounded-xl border border-[#10254D]/[0.09] px-7 pt-16 pb-7 text-left flex flex-col justify-between shadow-[0_2px_10px_-4px_rgba(16,37,77,0.08)]"
+              className="relative bg-white rounded-xl border border-[#10254D]/[0.09] px-7 pt-16 pb-7 text-left flex flex-col justify-between shadow-[0_2px_10px_-4px_rgba(16,37,77,0.08)]"
             >
               {/* Centered Overlapping Profile Avatar */}
               <div className="absolute -top-12 left-1/2 -translate-x-1/2 h-24 w-24 rounded-full overflow-hidden ring-[6px] ring-[#DCE8F6] bg-[#C9DCF3]">

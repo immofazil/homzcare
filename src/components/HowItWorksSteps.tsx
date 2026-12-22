@@ -21,7 +21,7 @@ const visitSteps: VisitStep[] = [
   },
   {
     num: "03",
-    title: "Covered floors, clean finish",
+    title: "Clean, covered work",
     detail:
       "DEWA and SIRA licensed crew protect your floors and furniture first, finish the job, and clear every tool before handover.",
   },
@@ -37,17 +37,30 @@ export function HowItWorksSteps() {
   return (
     <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 list-none p-0 m-0">
       {visitSteps.map((step) => (
-        <li
-          key={step.num}
-          className="flex flex-col items-start border-t border-white/20 pt-6"
-        >
-          <span className="font-plex text-sm font-medium text-emerald-400 tabular-nums leading-none mb-3">
-            {step.num}
-          </span>
-          <h3 className="text-[18px] font-semibold text-white leading-snug tracking-normal">
+        <li key={step.num} className="flex flex-col items-start">
+          {/* Crisp Hexagonal Numeral Badge */}
+          <div className="relative h-20 w-[72px] mb-5 flex items-center justify-center shrink-0">
+            <svg
+              viewBox="0 0 72 80"
+              className="absolute inset-0 h-full w-full"
+              aria-hidden="true"
+            >
+              <polygon
+                points="36,2 70,21 70,59 36,78 2,59 2,21"
+                fill="#15315E"
+                stroke="#34D399"
+                strokeWidth="2"
+              />
+            </svg>
+            <span className="relative z-10 font-heading text-[26px] font-extrabold text-emerald-400 tabular-nums leading-none tracking-tight">
+              {step.num}
+            </span>
+          </div>
+
+          <h3 className="text-[20px] sm:text-[21px] font-semibold text-white leading-snug tracking-normal">
             {step.title}
           </h3>
-          <p className="mt-2 font-plex text-[15px] font-normal text-white/75 leading-[1.6] max-w-[34ch] text-pretty">
+          <p className="mt-2.5 font-plex text-[16px] font-normal text-white leading-[1.62] max-w-[34ch] text-pretty">
             {step.detail}
           </p>
         </li>

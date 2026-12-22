@@ -9,7 +9,7 @@ import { WhyHomzCare } from "@/sections/WhyHomzCare";
 import { HomeContactCard } from "@/components/HomeContactCard";
 import { HowItWorksSteps } from "@/components/HowItWorksSteps";
 import { CustomerReviews } from "@/components/CustomerReviews";
-import { HiStar } from "react-icons/hi2";
+import { HiStar, HiOutlineArrowRight } from "react-icons/hi2";
 import {
   JsonLd,
   breadcrumbSchema,
@@ -71,7 +71,7 @@ function HeroPartialStarIcon({ fillPercent = 90 }: { fillPercent?: number }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-5 w-5 sm:h-6 sm:w-6 shrink-0"
+      className="h-5 w-5 shrink-0"
       aria-hidden="true"
     >
       <defs>
@@ -93,7 +93,7 @@ function HeroPartialStarIcon({ fillPercent = 90 }: { fillPercent?: number }) {
 }
 
 export default function HomePage() {
-  const journalPosts = blogPosts.slice(0, 3);
+  const journalPosts = blogPosts.slice(0, 6);
 
   return (
     <>
@@ -122,13 +122,13 @@ export default function HomePage() {
         <div className="relative container-x text-white w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7">
-              <h1 className="hero-reveal text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
+              <h1 className="hero-reveal font-inter text-[44px] sm:text-6xl lg:text-[68px] font-bold leading-[1.04] tracking-[-0.035em]">
                 We Make Your Home{" "}
-                <span className="font-cursive font-bold text-emerald-400 text-[1.22em] leading-[0.95] tracking-normal inline-block pr-2">
-                  Smarter
+                <span className="font-garamond italic font-light text-[1.14em] leading-[0.9] tracking-[-0.015em] text-emerald-300 inline-block pr-1">
+                  Smarter.
                 </span>
               </h1>
-              <p className="hero-reveal mt-5 text-base sm:text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
+              <p className="hero-reveal font-inter mt-5 text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed">
                 Licensed HomeCare and smart home technical services exclusively for Dubai villas. Reliable AC maintenance, villa cleaning, CCTV security, and 24/7 care in Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.
               </p>
               <div className="hero-reveal mt-8 flex flex-col sm:flex-row gap-3.5">
@@ -148,27 +148,30 @@ export default function HomePage() {
               <a
                 href="#reviews"
                 aria-label="Rated 4.9 out of 5 stars across 120 plus verified Dubai reviews"
-                className="hero-reveal inline-flex flex-col items-start lg:items-end text-left lg:text-right -rotate-[3deg] lg:-rotate-[6deg] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-xl px-2 py-1"
+                className="hero-reveal group inline-flex flex-col items-start lg:items-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-xl px-2 py-1"
               >
-                <div className="flex items-baseline gap-2.5">
-                  <span className="font-rating italic text-[124px] sm:text-[152px] lg:text-[168px] xl:text-[184px] font-extrabold leading-[0.8] tracking-[-0.04em] text-emerald-400 tabular-nums pr-2">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-inter font-semibold text-[96px] sm:text-[120px] lg:text-[136px] leading-[0.82] tracking-[-0.04em] text-white tabular-nums">
                     4.9
                   </span>
-                  <span className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-white/80">
+                  <span className="font-garamond italic font-light text-3xl sm:text-[38px] leading-none text-emerald-300">
                     out of 5
                   </span>
                 </div>
 
-                <div className="mt-4 flex items-center gap-1.5" aria-hidden="true">
-                  <HiStar className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400" />
-                  <HiStar className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400" />
-                  <HiStar className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400" />
-                  <HiStar className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-400" />
-                  <HeroPartialStarIcon fillPercent={90} />
-                </div>
+                <div className="mt-5 h-px w-full bg-white/20" aria-hidden="true" />
 
-                <div className="mt-3 font-sans text-sm sm:text-base font-bold text-white tracking-tight">
-                  120+ Verified Dubai Reviews
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    <HiStar className="h-5 w-5 text-emerald-400" />
+                    <HiStar className="h-5 w-5 text-emerald-400" />
+                    <HiStar className="h-5 w-5 text-emerald-400" />
+                    <HiStar className="h-5 w-5 text-emerald-400" />
+                    <HeroPartialStarIcon fillPercent={90} />
+                  </div>
+                  <span className="font-inter text-sm font-medium text-white/85 group-hover:text-white transition-colors">
+                    120+ verified Dubai reviews
+                  </span>
                 </div>
               </a>
             </div>
@@ -198,116 +201,94 @@ export default function HomePage() {
         className="py-14 sm:py-16 md:py-20 bg-[#10254D] text-white"
       >
         <div className="container-x">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
-            <div className="max-w-2xl">
-              <h2
-                id="how-it-works-heading"
-                className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-white"
-              >
-                What happens when you book
-              </h2>
-              <p className="font-plex text-[15px] sm:text-base font-normal text-white/75 mt-3 leading-[1.6] max-w-xl">
-                No call-center scripts or open-ended hourly billing. You deal directly with our Dubai dispatch desk and the technician at your gate.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
-              <a
-                href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-                  siteConfig.whatsappMessage
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-[#1F7A35] text-white text-sm font-medium cursor-pointer transition-colors hover:bg-[#18612A] active:bg-[#145223] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-              >
-                WhatsApp our dispatch desk
-              </a>
-              <a
-                href={`tel:${siteConfig.phone.primary}`}
-                className="inline-flex items-center min-h-[44px] px-1 text-sm font-medium text-white underline underline-offset-4 decoration-white/35 cursor-pointer transition-colors hover:text-emerald-400 hover:decoration-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 rounded-lg"
-              >
-                Or call {siteConfig.phone.primaryDisplay}
-              </a>
-            </div>
+          <div className="max-w-2xl mb-12 sm:mb-14">
+            <h2
+              id="how-it-works-heading"
+              className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-white"
+            >
+              What happens when you book
+            </h2>
           </div>
 
           <HowItWorksSteps />
         </div>
       </section>
 
-      {/* Technical Journal (Condensed) */}
-      <section className="py-10 sm:py-12 md:py-14 bg-white">
+      {/* Contact Us - Direct Actions Only */}
+      <section id="contact" aria-labelledby="contact-heading" className="bg-white">
+        <HomeContactCard />
+      </section>
+
+      {/* Technical Journal (2 + 4 Editorial Grid) */}
+      <section className="py-14 sm:py-16 md:py-20 bg-white">
         <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
-            <div className="max-w-xl">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight">
-                Technical Journal
-              </h2>
-              <p className="text-sm sm:text-base text-ink-soft mt-2 leading-relaxed">
-                Practical AC maintenance, property cleaning, and home security guides from our Dubai engineering team.
-              </p>
-            </div>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-7">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#10254D] tracking-[-0.02em]">
+              Technical Journal
+            </h2>
             <Link
               href="/blog"
-              className="text-sm font-bold text-navy hover:text-green transition-colors"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3A6B] hover:text-[#10254D] underline underline-offset-4 decoration-[#1B3A6B]/30 hover:decoration-[#10254D] transition-colors"
             >
-              View all articles
+              <span>All articles</span>
+              <HiOutlineArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {journalPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group flex flex-col justify-between bg-white rounded-2xl border border-line overflow-hidden shadow-2xs hover:border-green transition-colors"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] w-full bg-navy/5 overflow-hidden">
-                    <Image
-                      src={post.featuredImage.url}
-                      alt={post.featuredImage.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 400px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-5 sm:p-6">
-                    <div className="text-xs font-bold uppercase tracking-wider text-green mb-2">
-                      {post.category}
+          {journalPosts.length > 0 && (
+            <div className="space-y-8">
+              {/* Top Row: 2 Large Featured Articles */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {journalPosts.slice(0, 2).map((post) => (
+                  <Link
+                    key={post.slug}
+                    href={`/blog/${post.slug}`}
+                    className="group block"
+                  >
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#F4F7FC]">
+                      <Image
+                        src={post.featuredImage.url}
+                        alt={post.featuredImage.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 620px"
+                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                      />
                     </div>
-                    <h3 className="text-lg font-bold text-navy group-hover:text-green transition-colors leading-snug mb-2">
+                    <h3 className="mt-3.5 text-xl sm:text-[22px] font-bold text-[#10254D] group-hover:text-[#1B3A6B] transition-colors leading-[1.28] tracking-[-0.015em]">
                       {post.title}
                     </h3>
-                    <p className="text-sm text-ink-soft leading-relaxed">
-                      {briefSentence(post.excerpt)}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-5 sm:px-6 pb-5 pt-2">
-                  <span className="text-sm font-bold text-navy group-hover:text-green transition-colors">
-                    Read guide
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+                  </Link>
+                ))}
+              </div>
 
-      {/* Contact Us - Direct Actions Only */}
-      <section id="contact" className="py-10 sm:py-12 md:py-14 bg-[#EEF3F9]">
-        <div className="container-x">
-          <div className="max-w-2xl mx-auto text-center mb-8">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight">
-              Direct Technical Care Across Dubai
-            </h2>
-            <p className="text-sm sm:text-base text-ink-soft mt-2.5 leading-relaxed">
-              Message us on WhatsApp or call our dispatch team for AC maintenance, residential cleaning, or smart home support.
-            </p>
-          </div>
-
-          <HomeContactCard />
+              {/* Bottom Row: 4 Compact Articles */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {journalPosts.slice(2, 6).map((post) => (
+                  <Link
+                    key={post.slug}
+                    href={`/blog/${post.slug}`}
+                    className="group block"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#F4F7FC]">
+                      <Image
+                        src={post.featuredImage.url}
+                        alt={post.featuredImage.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <h3 className="mt-3 text-[16px] sm:text-[17px] font-bold text-[#10254D] group-hover:text-[#1B3A6B] transition-colors leading-[1.3]">
+                      {post.title}
+                    </h3>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </>

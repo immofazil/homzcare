@@ -179,51 +179,51 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-              {/* Slot 1: Crisp Off-White Editorial Tile */}
-              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-white border border-[#10254D]/10">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+              {/* Slot 1: Navy */}
+              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-white text-balance md:min-h-[52px]">
                   On-time arrival and live alerts
                 </h3>
-                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-white">
                   A set arrival window and a WhatsApp update before our van pulls up.
                 </p>
               </article>
 
-              {/* Slot 2: Soft Cool-Tint Tile */}
-              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#F4F7FC] border border-[#10254D]/10">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+              {/* Slot 2: White */}
+              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#1B3A6B] text-balance md:min-h-[52px]">
                   Fixed written quote
                 </h3>
-                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
-                  Itemized price approved by you before any work begins.
+                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-[#111827]">
+                  Itemized labor and parts price approved by you before any work begins.
                 </p>
               </article>
 
-              {/* Slot 3: Crisp Off-White Editorial Tile */}
-              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-white border border-[#10254D]/10">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+              {/* Slot 3: Navy */}
+              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-white text-balance md:min-h-[52px]">
                   Licensed villa technicians
                 </h3>
-                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-white">
                   DEWA and SIRA certified crew who protect your floors first.
                 </p>
               </article>
 
-              {/* Slot 4: Soft Cool-Tint Tile */}
-              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#F4F7FC] border border-[#10254D]/10">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+              {/* Slot 4: White */}
+              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#1B3A6B] text-balance md:min-h-[52px]">
                   14-day workmanship warranty
                 </h3>
-                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-[#111827]">
                   Free return visits if anything needs adjusting.
                 </p>
               </article>
 
-              {/* Slot 5: Single Deep Navy Google Reviews Anchor Tile */}
+              {/* Slot 5: Navy Google Reviews */}
               <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#10254D] text-white">
                 <div className="inline-flex items-center gap-2 self-start">
                   <GoogleGIcon className="h-4 w-4 shrink-0" />
-                  <span className="font-plex text-xs font-medium tracking-[0.02em] text-white/90">
+                  <span className="font-plex text-xs font-medium tracking-[0.02em] text-white">
                     Google Reviews
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
                     <p className="font-plex text-[48px] sm:text-[54px] font-semibold tracking-[-0.03em] text-white tabular-nums leading-none">
                       4.9
                     </p>
-                    <span className="font-plex text-xs font-medium uppercase tracking-[0.06em] text-white/70">
+                    <span className="font-plex text-xs font-medium uppercase tracking-[0.06em] text-white">
                       out of 5
                     </span>
                   </div>
@@ -249,17 +249,17 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
                   </div>
                 </div>
 
-                <p className="font-plex text-[13.5px] sm:text-[14px] leading-[1.45] text-white/80 font-normal">
+                <p className="font-playfair text-[17px] leading-[1.45] text-white font-normal">
                   From 120+ verified villa reviews
                 </p>
               </article>
 
-              {/* Slot 6: Soft Cool-Tint Tile */}
-              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#F4F7FC] border border-[#10254D]/10">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#111827] text-balance">
+              {/* Slot 6: White */}
+              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10">
+                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#1B3A6B] text-balance md:min-h-[52px]">
                   24/7 emergency dispatch
                 </h3>
-                <p className="font-plex text-[14px] leading-[1.58] text-[#475569]">
+                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-[#111827]">
                   Senior technician dispatched in 30 to 45 minutes.
                 </p>
               </article>

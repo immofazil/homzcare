@@ -42,6 +42,18 @@
   font-family: var(--font-rating), "Bodoni Moda", Georgia, serif;
 }
 
+@utility font-playfair {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+@utility font-inter {
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@utility font-garamond {
+  font-family: var(--font-garamond), "Cormorant Garamond", "EB Garamond", Georgia, serif;
+}
+
 @utility font-cursive {
   font-family: var(--font-cursive), "Dancing Script", cursive;
 }
