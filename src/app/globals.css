@@ -15,27 +15,27 @@
   --color-ink-mute: #59606C;
   --color-gold: #D4A93A;
   --color-line: #E5E7EB;
-  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-google-sans: var(--font-ibm-plex), "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-montserrat: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-condensed: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-display), "Fraunces", Georgia, serif;
-  --font-ibm-plex: var(--font-ibm-plex), "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-outfit: "Montserrat", system-ui, sans-serif;
-  --font-serif: var(--font-display), "Fraunces", Georgia, serif;
-  --font-orbitron: "Montserrat", system-ui, sans-serif;
-  --font-josefin: "Montserrat", system-ui, sans-serif;
-  --font-signature: "Montserrat", system-ui, sans-serif;
+  --font-sans: var(--font-raleway), "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-bitter), "Bitter", Georgia, serif;
+  --font-google-sans: var(--font-raleway), "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-montserrat: var(--font-montserrat), "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-condensed: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-bitter), "Bitter", Georgia, serif;
+  --font-ibm-plex: var(--font-raleway), "Raleway", system-ui, -apple-system, sans-serif;
+  --font-outfit: var(--font-raleway), "Raleway", system-ui, sans-serif;
+  --font-serif: var(--font-bitter), "Bitter", Georgia, serif;
+  --font-orbitron: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  --font-josefin: var(--font-raleway), "Raleway", system-ui, sans-serif;
+  --font-signature: var(--font-raleway), "Raleway", system-ui, sans-serif;
 }
 
 @utility font-display {
-  font-family: var(--font-display), "Fraunces", Georgia, serif;
+  font-family: var(--font-bitter), "Bitter", Georgia, serif;
   letter-spacing: -0.02em;
 }
 
 @utility font-plex {
-  font-family: var(--font-ibm-plex), "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-raleway), "Raleway", system-ui, -apple-system, sans-serif;
 }
 
 @utility font-rating {
@@ -58,9 +58,53 @@
   font-family: var(--font-cursive), "Dancing Script", cursive;
 }
 
+@utility font-bitter {
+  font-family: var(--font-bitter), "Bitter", Georgia, serif;
+}
+
+@utility font-raleway {
+  font-family: var(--font-raleway), "Raleway", system-ui, -apple-system, sans-serif;
+}
+
+@utility font-newsreader {
+  font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
+}
+
+@utility font-epilogue {
+  font-family: var(--font-epilogue), "Epilogue", system-ui, -apple-system, sans-serif;
+}
+
+@utility font-abril-fatface {
+  font-family: var(--font-abril-fatface), "Abril Fatface", Georgia, serif;
+}
+
+@utility font-lato {
+  font-family: var(--font-lato), "Lato", system-ui, -apple-system, sans-serif;
+}
+
+@utility font-archivo-narrow {
+  font-family: var(--font-archivo-narrow), "Archivo Narrow", system-ui, -apple-system, sans-serif;
+}
+
+@utility font-tenor-sans {
+  font-family: var(--font-tenor-sans), "Tenor Sans", system-ui, -apple-system, sans-serif;
+}
+
+@utility font-bubblegum-sans {
+  font-family: var(--font-bubblegum-sans), "Bubblegum Sans", system-ui, sans-serif;
+}
+
+@utility font-montserrat {
+  font-family: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
+}
+
 @layer base {
   :root {
     color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   html, body {
@@ -365,42 +409,13 @@ label {
    ENTRANCE SCROLL ANIMATION SYSTEM (One-time, No Fade-Out)
    ========================================================================== */
 
+/* Reveal elements stay visible by default; RevealObserver animates entrances
+   via the Web Animations API without mutating DOM attributes during hydration. */
 .reveal,
 .reveal-left,
 .reveal-right,
 .reveal-scale {
-  opacity: 0;
-  transition-property: opacity, transform;
-  transition-duration: 0.65s;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-/* Global Bottom-to-Top */
-.reveal {
-  transform: translateY(22px);
-}
-
-/* Side-by-side Text/Image opposite sliding */
-.reveal-left {
-  transform: translateX(-28px);
-}
-
-.reveal-right {
-  transform: translateX(28px);
-}
-
-.reveal-scale {
-  transform: scale(0.96) translateY(14px);
-}
-
-/* Active In-View State (One-Time Trigger) */
-.reveal.is-visible,
-.reveal-left.is-visible,
-.reveal-right.is-visible,
-.reveal-scale.is-visible {
   opacity: 1;
-  transform: translate(0, 0) scale(1);
 }
 
 /* Stagger Delays */
@@ -498,8 +513,15 @@ label {
 
 /* Instant Hero Entrance (Always visible above the fold) */
 .hero-reveal {
-  animation: hero-entrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-entrance 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.anim-delay-75  { animation-delay: 75ms; }
+.anim-delay-100 { animation-delay: 100ms; }
+.anim-delay-150 { animation-delay: 150ms; }
+.anim-delay-200 { animation-delay: 200ms; }
+.anim-delay-250 { animation-delay: 250ms; }
+.anim-delay-300 { animation-delay: 300ms; }
+.anim-delay-400 { animation-delay: 400ms; }
 
 @keyframes hero-entrance {
   from {
@@ -528,9 +550,92 @@ label {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .modal-enter {
-    animation: none !important;
+/* ==========================================================================
+   60FPS INFINITE REVIEWS MARQUEE CAROUSEL
+   ========================================================================== */
+
+@keyframes reviews-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
+.reviews-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.reviews-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: reviews-marquee 38s linear infinite;
+  transform: translate3d(0, 0, 0);
+}
+
+.reviews-marquee-viewport:hover .reviews-marquee-track,
+.reviews-marquee-viewport:focus-within .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Smooth float animation for subtle living accents */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+/* Refined nav link hover underline */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #4ade80;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .modal-enter,
+  .hero-reveal,
+  .float-gentle {
+    animation: none !important;
+  }
+  .reviews-marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .reviews-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

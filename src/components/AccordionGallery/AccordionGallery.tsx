@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import { gsap } from "gsap";
+import Image from "next/image";
 import { HiOutlineArrowRight } from "react-icons/hi2";
 import "./AccordionGallery.css";
 
@@ -59,11 +60,13 @@ export function AccordionGallerySkeleton({
   return (
     <div
       className="ag-skeleton-gallery"
-      style={{
-        "--ag-gap": `${gap}px`,
-        "--ag-radius": `${radius}px`,
-        height: `${height}px`,
-      } as React.CSSProperties}
+      style={
+        {
+          "--ag-gap": `${gap}px`,
+          "--ag-radius": `${radius}px`,
+          height: `${height}px`,
+        } as React.CSSProperties
+      }
       aria-hidden="true"
     >
       {Array.from({ length: count }).map((_, i) => (
@@ -108,17 +111,11 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
   const descRefs = useRef<(HTMLElement | null)[]>([]);
   const linkRefs = useRef<(HTMLElement | null)[]>([]);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
-  const firstRunRef = useRef(true);
   const mediaSizeRef = useRef(320);
 
   const vertical = orientation === "vertical";
   const count = items.length;
   const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), count - 1));
-
-  const prefersReduced =
-    typeof window !== "undefined" && window.matchMedia
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false;
 
   const applyLayout = useCallback(
     (animate: boolean) => {
@@ -130,8 +127,8 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
       const mediaSize = mediaSizeRef.current;
 
       tlRef.current?.kill();
-      const dur = animate && !prefersReduced ? duration : 0;
-      const tl = gsap.timeline();
+      const dur = animate ? duration : 0;
+      const tl = gsap.timeline({ defaults: { overwrite: "auto" } });
 
       panels.forEach((panel, i) => {
         if (!panel) return;
@@ -144,7 +141,17 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
         const rot = isActive ? 0 : i < active ? tilt : -tilt;
         const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
 
-        tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
+        tl.to(
+          panel,
+          {
+            flexGrow: isActive ? grow : 1,
+            "--ag-dim": isActive ? 0 : 0.35,
+            ...rotProp,
+            duration: dur,
+            ease,
+          },
+          0
+        );
 
         if (media) {
           const drift = Math.max(-1.5, Math.min(1.5, active - i));
@@ -158,7 +165,6 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
               x: vertical ? 0 : isActive ? 0 : shift,
               y: vertical ? (isActive ? 0 : shift) : 0,
               "--ag-gray": gray,
-              "--ag-dim": isActive ? 0 : 0.35,
               duration: dur,
               ease,
             },
@@ -176,7 +182,7 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
                 x: 0,
                 duration: dur,
                 ease,
-                stagger: prefersReduced ? 0 : stagger,
+                stagger: animate ? stagger : 0,
               },
               0
             );
@@ -200,9 +206,16 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
       grayscale,
       showLabels,
       stagger,
-      prefersReduced,
     ]
   );
+
+  // Measure container size without tearing down ResizeObserver on every hover
+  const applyLayoutRef = useRef(applyLayout);
+  useEffect(() => {
+    applyLayoutRef.current = applyLayout;
+  }, [applyLayout]);
+
+  const hasMeasuredRef = useRef(false);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -215,18 +228,23 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
       const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
       mediaSizeRef.current = size;
       el.style.setProperty("--ag-media-size", `${size}px`);
-      applyLayout(!firstRunRef.current);
+      if (!hasMeasuredRef.current) {
+        hasMeasuredRef.current = true;
+        applyLayoutRef.current(false);
+      } else {
+        applyLayoutRef.current(true);
+      }
     };
 
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [applyLayout, gap, count, expandRatio, vertical]);
+  }, [gap, count, expandRatio, vertical]);
 
   useEffect(() => {
-    applyLayout(!firstRunRef.current);
-    firstRunRef.current = false;
+    if (!hasMeasuredRef.current) return;
+    applyLayout(true);
   }, [applyLayout]);
 
   useEffect(
@@ -291,6 +309,9 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
             href={item.link || undefined}
             onClick={(e) => handleClick(i, e)}
             onMouseEnter={() => handleEnter(i)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") handleEnter(i);
+            }}
             onFocus={() => setActive(i)}
             onKeyDown={(e) => handleKeyDown(i, e)}
             role="listitem"
@@ -311,10 +332,15 @@ export const AccordionGallery: React.FC<AccordionGalleryProps> = ({
                   mediaRefs.current[i] = el;
                 }}
               >
-                <img
+                <Image
                   src={item.image}
                   alt={item.alt || item.label || ""}
-                  draggable="false"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  className="object-cover"
+                  loading={i === defaultIndex ? undefined : "eager"}
+                  priority={i === defaultIndex}
+                  draggable={false}
                 />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />

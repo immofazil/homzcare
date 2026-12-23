@@ -51,14 +51,14 @@ export function ProcessStep({ step, title, desc }: { step: string; title: string
 export function CTASection() {
   return (
     <section className="bg-navy text-white overflow-hidden border-t border-white/10">
-      <div className="container-x py-14 md:py-18 text-center">
-        <h2 className="reveal delay-100 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight font-heading">
+      <div className="reveal container-x py-14 md:py-18 text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight font-heading">
           Do you need expert property maintenance services?
         </h2>
-        <p className="reveal delay-200 mt-3.5 text-white/80 max-w-2xl mx-auto text-base sm:text-lg font-sans leading-relaxed">
+        <p className="mt-3.5 text-white/80 max-w-2xl mx-auto text-base sm:text-lg font-sans leading-relaxed">
           Your dream home, our expert touch. Call or WhatsApp Mr. Rizwan Nasir today for fast dispatch.
         </p>
-        <div className="reveal delay-300 mt-8 flex flex-col sm:flex-row gap-3.5 justify-center items-center">
+        <div className="mt-8 flex flex-col sm:flex-row gap-3.5 justify-center items-center">
           <a
             href={`tel:${siteConfig.phone.primary}`}
             className="btn btn-primary font-heading font-bold !py-3.5 !px-7 text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center"

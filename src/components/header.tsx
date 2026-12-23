@@ -56,9 +56,10 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`py-2 px-3 text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`nav-link-underline py-2 px-3 text-[14px] xl:text-[15px] font-semibold transition-colors whitespace-nowrap ${
                     active ? "text-[#4ADE80]" : "text-white/90 hover:text-white"
                   }`}
+                  data-active={active ? "true" : undefined}
                 >
                   {item.label}
                 </Link>
@@ -85,7 +86,7 @@ export function Header() {
                 priority
               />
               <span className="leading-tight">
-                <span className="block text-[18px] font-extrabold tracking-wide text-navy uppercase font-sans">
+                <span className="block text-[18px] font-extrabold tracking-wide text-navy uppercase font-montserrat">
                   Homzcare
                 </span>
               </span>
@@ -142,7 +143,7 @@ export function Header() {
             priority
           />
           <span className="leading-tight">
-            <span className="block text-[16px] font-extrabold tracking-wide text-navy uppercase font-sans">
+            <span className="block text-[16px] font-extrabold tracking-wide text-navy uppercase font-montserrat">
               Homzcare
             </span>
           </span>
@@ -164,7 +165,7 @@ export function Header() {
 
       {/* Mobile Navigation Drawer */}
       {open && (
-        <div className="lg:hidden border-t border-white/15 bg-[#10254D] shadow-xl">
+        <div className="lg:hidden border-t border-white/15 bg-[#10254D] shadow-xl modal-enter">
           <div className="container-x py-4 flex flex-col gap-3">
             <div className="flex flex-col gap-1">
               {allNavItems.map((item) => {

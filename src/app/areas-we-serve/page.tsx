@@ -114,10 +114,10 @@ export default function AreasPage() {
         </div>
 
         <div className="relative z-10 container-x text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black font-heading text-white tracking-tight leading-tight mb-3">
+          <h1 className="hero-reveal text-4xl sm:text-5xl md:text-6xl font-black font-heading text-white tracking-tight leading-tight mb-3">
             Villa Areas We Serve in Dubai
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-slate-200 font-sans leading-relaxed max-w-2xl mx-auto">
+          <p className="hero-reveal anim-delay-150 text-base sm:text-lg md:text-xl text-slate-200 font-sans leading-relaxed max-w-2xl mx-auto">
             Dedicated exclusively to private villas across Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.
           </p>
         </div>
@@ -126,9 +126,9 @@ export default function AreasPage() {
       {/* 2) Villa Communities Grid */}
       <section className="py-10 sm:py-12 md:py-14 bg-[#F4F7FC]">
         <div className="container-x">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="reveal text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-navy tracking-tight leading-tight mb-3">
-              Exclusive Coverage for <span className="text-[#F16738] block sm:inline">Dubai Villas</span>
+              Exclusive Coverage for <span className="text-[#1557A0] block sm:inline">Dubai Villas</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed max-w-2xl mx-auto">
               We focus strictly on villas so our technicians carry the right equipment for multi-zone AC systems, private gardens, water tanks, and full-villa security. We do not service apartments.
@@ -136,8 +136,10 @@ export default function AreasPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {DUBAI_VILLA_AREAS.map((area) => (
-              <AreaCard key={area.name} area={area} />
+            {DUBAI_VILLA_AREAS.map((area, idx) => (
+              <div key={area.name} className={`reveal ${idx % 2 === 1 ? "delay-100" : ""}`}>
+                <AreaCard area={area} />
+              </div>
             ))}
           </div>
         </div>
@@ -145,7 +147,7 @@ export default function AreasPage() {
 
       {/* 3) Contact CTA Strip */}
       <section className="bg-white py-10 sm:py-12 md:py-14">
-        <div className="container-x text-center max-w-2xl mx-auto">
+        <div className="reveal container-x text-center max-w-2xl mx-auto">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-heading text-navy tracking-tight mb-3">
             Own a villa in one of these communities?
           </h2>
@@ -155,16 +157,16 @@ export default function AreasPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="btn btn-primary text-xs sm:text-sm font-bold font-heading uppercase tracking-wider px-8 py-3.5 rounded-none shadow-md hover:shadow-lg transition-all w-full sm:w-auto"
+              className="btn btn-primary text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-3.5 rounded-[10px] shadow-md hover:shadow-lg transition-all w-full sm:w-auto"
             >
               Contact Homzcare
             </Link>
             <Link
               href="/services"
-              className="btn btn-outline text-xs sm:text-sm font-bold font-heading uppercase tracking-wider px-8 py-3.5 border border-navy/40 text-navy hover:bg-navy hover:text-white transition-all rounded-none w-full sm:w-auto inline-flex items-center justify-center gap-2"
+              className="group btn btn-outline text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-3.5 border border-navy/40 text-navy hover:bg-navy hover:text-white transition-all rounded-[10px] w-full sm:w-auto inline-flex items-center justify-center gap-2"
             >
               <span>View all services</span>
-              <HiOutlineArrowRight className="w-4 h-4" />
+              <HiOutlineArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

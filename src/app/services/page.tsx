@@ -114,10 +114,10 @@ export default function ServicesPage() {
         </div>
 
         <div className="relative z-10 container-x text-center max-w-2xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl md:text-[54px] font-black font-heading text-white tracking-tight leading-tight">
+          <h1 className="hero-reveal text-4xl sm:text-5xl md:text-[54px] font-black font-heading text-white tracking-tight leading-tight">
             Services
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-slate-100/95 font-sans leading-relaxed">
+          <p className="hero-reveal anim-delay-150 mt-3 text-base sm:text-lg text-slate-100/95 font-sans leading-relaxed">
             Smart home and property maintenance services exclusively for Dubai villas.
           </p>
         </div>
@@ -127,18 +127,18 @@ export default function ServicesPage() {
       <section className="py-16 sm:py-24 bg-white border-b border-line/60">
         <div className="container-x">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <div className="reveal-left lg:col-span-6 space-y-5">
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black font-heading text-navy tracking-tight leading-[1.12]">
                 Integrated services for smarter, safer homes.
               </h2>
               <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed">
-                HomzCare delivers licensed smart home automation, CCTV surveillance, access control, low-voltage networking, AC servicing, villa cleaning, and ongoing maintenance exclusively for private villas in Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence, Dubai Hills Estate, Al Barsha, and Palm Jumeirah. Every assignment is carried out by certified technicians with transparent written estimates, confirmed arrival windows, and thorough testing.
+                Homzcare delivers licensed smart home automation, CCTV surveillance, access control, low-voltage networking, AC servicing, villa cleaning, and ongoing maintenance exclusively for private villas in Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence, Dubai Hills Estate, Al Barsha, and Palm Jumeirah. Every assignment is carried out by certified technicians with transparent written estimates, confirmed arrival windows, and thorough testing.
               </p>
 
               <ul className="space-y-3 pt-1">
                 <li className="flex items-center gap-3">
                   <span
-                    className="w-5 h-5 rounded-full bg-[#EC572E] flex items-center justify-center text-white shrink-0"
+                    className="w-5 h-5 rounded-full bg-[#1F7A35] flex items-center justify-center text-white shrink-0"
                     aria-hidden="true"
                   >
                     <HiCheck className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -149,7 +149,7 @@ export default function ServicesPage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <span
-                    className="w-5 h-5 rounded-full bg-[#EC572E] flex items-center justify-center text-white shrink-0"
+                    className="w-5 h-5 rounded-full bg-[#1F7A35] flex items-center justify-center text-white shrink-0"
                     aria-hidden="true"
                   >
                     <HiCheck className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -160,7 +160,7 @@ export default function ServicesPage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <span
-                    className="w-5 h-5 rounded-full bg-[#EC572E] flex items-center justify-center text-white shrink-0"
+                    className="w-5 h-5 rounded-full bg-[#1F7A35] flex items-center justify-center text-white shrink-0"
                     aria-hidden="true"
                   >
                     <HiCheck className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -171,7 +171,7 @@ export default function ServicesPage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <span
-                    className="w-5 h-5 rounded-full bg-[#EC572E] flex items-center justify-center text-white shrink-0"
+                    className="w-5 h-5 rounded-full bg-[#1F7A35] flex items-center justify-center text-white shrink-0"
                     aria-hidden="true"
                   >
                     <HiCheck className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -185,13 +185,13 @@ export default function ServicesPage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 pt-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center bg-[#EC572E] hover:bg-[#d94d26] text-white text-xs sm:text-sm font-bold font-heading uppercase tracking-wider px-7 py-3.5 rounded-none transition-colors shadow-sm"
+                  className="btn btn-primary inline-flex items-center justify-center text-xs sm:text-sm font-bold uppercase tracking-wider px-7 py-3.5 rounded-[10px] shadow-sm"
                 >
                   Get a Free Quote
                 </Link>
                 <a
                   href={`tel:${siteConfig.phone.primary}`}
-                  className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-bold font-heading uppercase tracking-wider text-navy hover:text-[#EC572E] transition-colors py-2 tabular-nums"
+                  className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-navy hover:text-[#1F7A35] transition-colors py-2 tabular-nums"
                 >
                   <HiOutlinePhone className="w-4 h-4" aria-hidden="true" />
                   <span>Call now ({siteConfig.phone.primaryDisplay})</span>
@@ -199,7 +199,7 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 flex items-center justify-center">
+            <div className="reveal-right delay-100 lg:col-span-6 flex items-center justify-center">
               <div
                 className="relative w-full max-w-[460px] aspect-square overflow-hidden bg-slate-100"
                 style={{
@@ -229,7 +229,7 @@ export default function ServicesPage() {
       {/* 3) 3 + 3 + 1 Pop-Out Colored Service Cards */}
       <section className="py-16 sm:py-24 bg-[#F8FAFC]">
         <div className="container-x">
-          <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+          <div className="reveal text-center max-w-3xl mx-auto mb-16 sm:mb-20">
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black font-heading text-navy tracking-tight leading-[1.15]">
               Core Specialized Services You Can Trust
             </h2>
@@ -239,21 +239,23 @@ export default function ServicesPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-20 max-w-6xl mx-auto">
-            {SERVICES_CARDS.map((service, index) => (
+            {SERVICES_CARDS.map((service, index) => {
+              const delays = ["delay-75", "delay-150", "delay-200", "delay-75", "delay-150", "delay-200", "delay-150"];
+              return (
               <article
                 key={service.slug}
-                className={`group relative flex flex-col pt-8 ${
+                className={`reveal ${delays[index] ?? ""} group relative flex flex-col pt-8 ${
                   index === 6 ? "md:col-span-2 lg:col-span-1 lg:col-start-2" : ""
                 }`}
               >
                 <div
-                  className="relative flex flex-col justify-between h-full px-6 pb-8 pt-0 text-center text-white transition-transform duration-300 group-hover:-translate-y-1.5"
+                  className="relative flex flex-col justify-between h-full rounded-2xl px-6 pb-8 pt-0 text-center text-white transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-xl"
                   style={{ backgroundColor: service.bg }}
                 >
                   {/* Pop-out photo extending above top edge of colored card */}
                   <Link
                     href={`/services/${service.slug}`}
-                    className="relative block -mt-12 mx-auto w-[92%] aspect-[4/3] overflow-hidden bg-slate-100 shadow-lg"
+                    className="relative block -mt-12 mx-auto w-[92%] aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 shadow-lg"
                   >
                     <Image
                       src={service.image}
@@ -278,14 +280,15 @@ export default function ServicesPage() {
                   <div className="mt-6">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center justify-center bg-[#10254D] hover:bg-[#0B1936] text-white text-[11px] font-bold font-heading uppercase tracking-wider px-7 py-3 rounded-none transition-colors shadow-xs"
+                      className="inline-flex items-center justify-center bg-[#10254D] hover:bg-[#0B1936] text-white text-[11px] font-bold uppercase tracking-wider px-7 py-3 rounded-[10px] transition-all duration-200 hover:-translate-y-0.5 shadow-xs"
                     >
                       Learn More
                     </Link>
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

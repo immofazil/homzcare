@@ -85,49 +85,20 @@ export const metadata: Metadata = {
   },
 };
 
-import { Montserrat, Fraunces, IBM_Plex_Sans, Bodoni_Moda, Dancing_Script, Playfair_Display, Inter, Cormorant_Garamond } from "next/font/google";
+import { Montserrat, IBM_Plex_Sans, Inter, Cormorant_Garamond, Bitter, Raleway, Newsreader, Epilogue, Abril_Fatface, Lato, Archivo_Narrow, Tenor_Sans, Bubblegum_Sans } from "next/font/google";
 import { RevealObserver } from "@/components/reveal-observer";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-sans",
+  variable: "--font-montserrat",
   weight: ["300", "400", "500", "600", "700", "800", "900"],
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display",
-  weight: ["500", "600", "700"],
 });
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-ibm-plex",
-  weight: ["400", "500", "600"],
-});
-
-const bodoniModa = Bodoni_Moda({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-rating",
-  style: ["italic"],
-  weight: ["700", "800"],
-});
-
-const dancingScript = Dancing_Script({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-cursive",
-  weight: ["600", "700"],
-});
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-playfair",
   weight: ["400", "500", "600"],
 });
 
@@ -146,9 +117,72 @@ const cormorantGaramond = Cormorant_Garamond({
   weight: ["300", "400"],
 });
 
+const bitter = Bitter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-bitter",
+  weight: ["500", "600", "700"],
+});
+
+const raleway = Raleway({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-raleway",
+  weight: ["400", "500", "600", "700"],
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-newsreader",
+  weight: ["400", "500", "600", "700"],
+});
+
+const epilogue = Epilogue({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-epilogue",
+  weight: ["400", "500", "600", "700"],
+});
+
+const abrilFatface = Abril_Fatface({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-abril-fatface",
+  weight: ["400"],
+});
+
+const lato = Lato({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-lato",
+  weight: ["400", "700"],
+});
+
+const archivoNarrow = Archivo_Narrow({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-archivo-narrow",
+  weight: ["400", "500", "600", "700"],
+});
+
+const tenorSans = Tenor_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-tenor-sans",
+  weight: ["400"],
+});
+
+const bubblegumSans = Bubblegum_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-bubblegum-sans",
+  weight: ["400"],
+});
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${fraunces.variable} ${ibmPlexSans.variable} ${bodoniModa.variable} ${dancingScript.variable} ${playfairDisplay.variable} ${inter.variable} ${cormorantGaramond.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${ibmPlexSans.variable} ${inter.variable} ${cormorantGaramond.variable} ${bitter.variable} ${raleway.variable} ${newsreader.variable} ${epilogue.variable} ${abrilFatface.variable} ${lato.variable} ${archivoNarrow.variable} ${tenorSans.variable} ${bubblegumSans.variable}`}>
       <body className="bg-topo text-ink antialiased font-sans">
         <RevealObserver />
         <Header />

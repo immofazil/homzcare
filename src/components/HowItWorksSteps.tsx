@@ -34,33 +34,36 @@ const visitSteps: VisitStep[] = [
 ];
 
 export function HowItWorksSteps() {
+  const delays = ["delay-75", "delay-150", "delay-200", "delay-300"];
+
   return (
     <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 list-none p-0 m-0">
-      {visitSteps.map((step) => (
-        <li key={step.num} className="flex flex-col items-start">
+      {visitSteps.map((step, idx) => (
+        <li
+          key={step.num}
+          className={`reveal ${delays[idx] ?? ""} group flex flex-col items-start`}
+        >
           {/* Crisp Hexagonal Numeral Badge */}
-          <div className="relative h-20 w-[72px] mb-5 flex items-center justify-center shrink-0">
+          <div className="relative h-20 w-[72px] mb-5 flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-1">
             <svg
               viewBox="0 0 72 80"
-              className="absolute inset-0 h-full w-full"
+              className="absolute inset-0 h-full w-full drop-shadow-sm"
               aria-hidden="true"
             >
               <polygon
                 points="36,2 70,21 70,59 36,78 2,59 2,21"
-                fill="#15315E"
-                stroke="#34D399"
-                strokeWidth="2"
+                fill="#10254D"
               />
             </svg>
-            <span className="relative z-10 font-heading text-[26px] font-extrabold text-emerald-400 tabular-nums leading-none tracking-tight">
+            <span className="relative z-10 font-heading text-[26px] font-extrabold text-white tabular-nums leading-none tracking-tight">
               {step.num}
             </span>
           </div>
 
-          <h3 className="text-[20px] sm:text-[21px] font-semibold text-white leading-snug tracking-normal">
+          <h3 className="text-[20px] sm:text-[21px] font-semibold text-[#10254D] leading-snug tracking-normal">
             {step.title}
           </h3>
-          <p className="mt-2.5 font-plex text-[16px] font-normal text-white leading-[1.62] max-w-[34ch] text-pretty">
+          <p className="mt-2.5 font-raleway text-[16px] font-normal text-[#1E293B] leading-[1.62] max-w-[34ch] text-pretty">
             {step.detail}
           </p>
         </li>

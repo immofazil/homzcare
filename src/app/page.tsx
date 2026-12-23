@@ -66,8 +66,11 @@ function briefSentence(text: string): string {
   return text.length > 125 ? `${text.slice(0, 122).trimEnd()}...` : text;
 }
 
-function HeroPartialStarIcon({ fillPercent = 90 }: { fillPercent?: number }) {
+function HeroPartialStarIcon({ fillPercent = 80 }: { fillPercent?: number }) {
   const clipId = `hero-star-partial-${fillPercent}`;
+  const starLeft = 2.25;
+  const starWidth = 19.5;
+  const clipWidth = starLeft + (starWidth * fillPercent) / 100;
   return (
     <svg
       viewBox="0 0 24 24"
@@ -76,7 +79,7 @@ function HeroPartialStarIcon({ fillPercent = 90 }: { fillPercent?: number }) {
     >
       <defs>
         <clipPath id={clipId}>
-          <rect x="0" y="0" width={`${(24 * fillPercent) / 100}`} height="24" />
+          <rect x="0" y="0" width={clipWidth} height="24" />
         </clipPath>
       </defs>
       <path
@@ -128,10 +131,10 @@ export default function HomePage() {
                   Smarter.
                 </span>
               </h1>
-              <p className="hero-reveal font-inter mt-5 text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed">
+              <p className="hero-reveal anim-delay-100 font-inter mt-5 text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed">
                 Licensed HomeCare and smart home technical services exclusively for Dubai villas. Reliable AC maintenance, villa cleaning, CCTV security, and 24/7 care in Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.
               </p>
-              <div className="hero-reveal mt-8 flex flex-col sm:flex-row gap-3.5">
+              <div className="hero-reveal anim-delay-200 mt-8 flex flex-col sm:flex-row gap-3.5">
                 <Link href="/contact" className="btn btn-primary !py-3.5 !px-6 text-base shadow-md">
                   Get a Free Quote
                 </Link>
@@ -148,7 +151,7 @@ export default function HomePage() {
               <a
                 href="#reviews"
                 aria-label="Rated 4.9 out of 5 stars across 120 plus verified Dubai reviews"
-                className="hero-reveal group inline-flex flex-col items-start lg:items-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-xl px-2 py-1"
+                className="hero-reveal anim-delay-300 group inline-flex flex-col items-start lg:items-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-xl px-2 py-1 transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <div className="flex items-baseline gap-3">
                   <span className="font-inter font-semibold text-[96px] sm:text-[120px] lg:text-[136px] leading-[0.82] tracking-[-0.04em] text-white tabular-nums">
@@ -159,15 +162,13 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <div className="mt-5 h-px w-full bg-white/20" aria-hidden="true" />
-
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
                   <div className="flex items-center gap-1" aria-hidden="true">
                     <HiStar className="h-5 w-5 text-emerald-400" />
                     <HiStar className="h-5 w-5 text-emerald-400" />
                     <HiStar className="h-5 w-5 text-emerald-400" />
                     <HiStar className="h-5 w-5 text-emerald-400" />
-                    <HeroPartialStarIcon fillPercent={90} />
+                    <HeroPartialStarIcon fillPercent={80} />
                   </div>
                   <span className="font-inter text-sm font-medium text-white/85 group-hover:text-white transition-colors">
                     120+ verified Dubai reviews
@@ -198,13 +199,13 @@ export default function HomePage() {
       {/* What Happens When You Book */}
       <section
         aria-labelledby="how-it-works-heading"
-        className="py-14 sm:py-16 md:py-20 bg-[#10254D] text-white"
+        className="py-14 sm:py-16 md:py-20 bg-[#C2DCF5] text-[#10254D]"
       >
         <div className="container-x">
-          <div className="max-w-2xl mb-12 sm:mb-14">
+          <div className="reveal max-w-2xl mb-12 sm:mb-14">
             <h2
               id="how-it-works-heading"
-              className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-white"
+              className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-[#10254D]"
             >
               What happens when you book
             </h2>
@@ -222,7 +223,7 @@ export default function HomePage() {
       {/* Technical Journal (2 + 4 Editorial Grid) */}
       <section className="py-14 sm:py-16 md:py-20 bg-white">
         <div className="container-x">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-7">
+          <div className="reveal flex flex-wrap items-baseline justify-between gap-4 mb-7">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#10254D] tracking-[-0.02em]">
               Technical Journal
             </h2>
@@ -242,19 +243,19 @@ export default function HomePage() {
             <div className="space-y-8">
               {/* Top Row: 2 Large Featured Articles */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {journalPosts.slice(0, 2).map((post) => (
+                {journalPosts.slice(0, 2).map((post, idx) => (
                   <Link
                     key={post.slug}
                     href={`/blog/${post.slug}`}
-                    className="group block"
+                    className={`reveal ${idx === 1 ? "delay-100" : ""} group block`}
                   >
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#F4F7FC]">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#F4F7FC] shadow-xs transition-shadow duration-300 group-hover:shadow-md">
                       <Image
                         src={post.featuredImage.url}
                         alt={post.featuredImage.alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 620px"
-                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
                     <h3 className="mt-3.5 text-xl sm:text-[22px] font-bold text-[#10254D] group-hover:text-[#1B3A6B] transition-colors leading-[1.28] tracking-[-0.015em]">
@@ -266,26 +267,29 @@ export default function HomePage() {
 
               {/* Bottom Row: 4 Compact Articles */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {journalPosts.slice(2, 6).map((post) => (
-                  <Link
-                    key={post.slug}
-                    href={`/blog/${post.slug}`}
-                    className="group block"
-                  >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#F4F7FC]">
-                      <Image
-                        src={post.featuredImage.url}
-                        alt={post.featuredImage.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
-                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <h3 className="mt-3 text-[16px] sm:text-[17px] font-bold text-[#10254D] group-hover:text-[#1B3A6B] transition-colors leading-[1.3]">
-                      {post.title}
-                    </h3>
-                  </Link>
-                ))}
+                {journalPosts.slice(2, 6).map((post, idx) => {
+                  const delays = ["delay-75", "delay-150", "delay-200", "delay-300"];
+                  return (
+                    <Link
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      className={`reveal ${delays[idx] ?? ""} group block`}
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#F4F7FC] shadow-xs transition-shadow duration-300 group-hover:shadow-md">
+                        <Image
+                          src={post.featuredImage.url}
+                          alt={post.featuredImage.alt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        />
+                      </div>
+                      <h3 className="mt-3 text-[16px] sm:text-[17px] font-bold text-[#10254D] group-hover:text-[#1B3A6B] transition-colors leading-[1.3]">
+                        {post.title}
+                      </h3>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}

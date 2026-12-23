@@ -112,7 +112,7 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
       aria-label="Our 7 Core Specialized Services Carousel"
     >
       {/* Header with Title & All Services Link */}
-      <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div className="reveal flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight">
             Our 7 Core Specialized Services
@@ -122,15 +122,15 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
         {/* All services Link */}
         <Link
           href="/services"
-          className="text-sm font-bold text-navy hover:text-green inline-flex items-center gap-1.5 transition-colors"
+          className="group text-sm font-bold text-navy hover:text-green inline-flex items-center gap-1.5 transition-colors"
         >
           <span>All services</span>
-          <HiOutlineArrowRight className="h-4 w-4" aria-hidden="true" />
+          <HiOutlineArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
       </div>
 
       {/* Carousel Track Container with Left & Right Side Arrows */}
-      <div className="relative">
+      <div className="reveal-scale delay-100 relative">
         {/* Left Arrow Button (Left of the first visible card) */}
         <button
           type="button"

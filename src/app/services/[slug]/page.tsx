@@ -92,10 +92,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     ...s.faqs,
     {
       q: "What warranty and after-sales support is provided?",
-      a: "All equipment and workmanship are backed by HomzCare's 12-month direct warranty. We provide on-site technical support, routine calibration checks, and 24/7 emergency phone assistance across Dubai.",
+      a: "All equipment and workmanship are backed by Homzcare's 12-month direct warranty. We provide on-site technical support, routine calibration checks, and 24/7 emergency phone assistance across Dubai.",
     },
     {
-      q: "How quickly can HomzCare dispatch an engineering team?",
+      q: "How quickly can Homzcare dispatch an engineering team?",
       a: "For scheduled projects, we provide confirmed arrival windows within 24 to 48 hours. Emergency maintenance and repair teams are stationed across Dubai with arrival windows typically within 30 to 45 minutes.",
     },
   ];
@@ -148,7 +148,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
                 <a
                   href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-                    `Hello HomzCare, I would like to request technical details for ${s.shortName} in Dubai.`
+                    `Hello Homzcare, I would like to request technical details for ${s.shortName} in Dubai.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -481,7 +481,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                     {photo.title}
                   </span>
                   <span className="block text-[11px] text-slate-300 font-plex mt-0.5">
-                    HomzCare Engineering
+                    Homzcare Engineering
                   </span>
                 </div>
               </div>
@@ -522,7 +522,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                   </a>
                   <a
                     href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-                      `Hello HomzCare, I have a technical question regarding ${s.shortName} in Dubai.`
+                      `Hello Homzcare, I have a technical question regarding ${s.shortName} in Dubai.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

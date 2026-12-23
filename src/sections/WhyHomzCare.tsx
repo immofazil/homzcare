@@ -107,7 +107,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
           <div className="relative pb-2 sm:pb-6">
             <h2
               id="why-homzcare-heading"
-              className="relative z-20 text-center text-[clamp(3.3rem,11.8vw,8.4rem)] font-black uppercase tracking-[-0.045em] leading-[0.84] text-[#10254D]"
+              className="reveal relative z-20 text-center text-[clamp(3.3rem,11.8vw,8.4rem)] font-black uppercase tracking-[-0.045em] leading-[0.84] text-[#10254D]"
             >
               Why Us?
             </h2>
@@ -115,7 +115,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
             {/* Selectable Decorative Echo Rows */}
             <div
               aria-hidden="true"
-              className="hidden sm:flex flex-col items-center -mt-1 md:-mt-2 relative z-10"
+              className="reveal delay-100 hidden sm:flex flex-col items-center -mt-1 md:-mt-2 relative z-10"
             >
               <span className="text-[clamp(3.3rem,11.8vw,8.4rem)] font-black uppercase tracking-[-0.045em] leading-[0.86] text-[#10254D]/[0.08]">
                 Why Us?
@@ -126,7 +126,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
             </div>
 
             {/* Left Flanking Statement */}
-            <div className="mt-6 sm:mt-0 sm:absolute sm:left-0 sm:top-[36%] z-20 max-w-[215px]">
+            <div className="reveal-left delay-150 mt-6 sm:mt-0 sm:absolute sm:left-0 sm:top-[36%] z-20 max-w-[215px]">
               <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.03em] leading-[1.35] text-[#10254D]">
                 We combine
                 <br />
@@ -137,8 +137,8 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
             </div>
 
             {/* Right Overlapping Photo Tile + Caption */}
-            <div className="mt-6 sm:mt-0 sm:absolute sm:-right-4 md:-right-10 lg:-right-16 sm:top-[16%] z-20 flex flex-row sm:flex-col items-center sm:items-end gap-4 sm:gap-2.5">
-              <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden shadow-[0_18px_40px_-18px_rgba(16,37,77,0.42)] bg-white shrink-0">
+            <div className="reveal-right delay-150 mt-6 sm:mt-0 sm:absolute sm:-right-4 md:-right-10 lg:-right-16 sm:top-[16%] z-20 flex flex-row sm:flex-col items-center sm:items-end gap-4 sm:gap-2.5">
+              <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden shadow-[0_18px_40px_-18px_rgba(16,37,77,0.42)] bg-white shrink-0 transition-transform duration-300 hover:-translate-y-1">
                 <Image
                   src="/why/poster-inspect.jpg"
                   alt="Site engineer inspecting a modern villa exterior"
@@ -168,7 +168,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
           {/* 3 x 2 Asymmetric Poster Grid (with Seam-Bridging Photo at Top-Left) */}
           <div className="relative max-w-[820px] mx-auto">
             {/* Seam-Bridging Photo Tile (Overlapping White Zone, Strip, and ONLY the empty corner of Card 1) */}
-            <div className="hidden md:block absolute -top-[194px] -left-[162px] lg:-top-[238px] lg:-left-[210px] z-30 w-52 h-52 lg:w-64 lg:h-64 rounded-2xl overflow-hidden shadow-[0_20px_44px_-18px_rgba(16,37,77,0.45)] bg-white">
+            <div className="reveal-scale hidden md:block absolute -top-[194px] -left-[162px] lg:-top-[238px] lg:-left-[210px] z-30 w-52 h-52 lg:w-64 lg:h-64 rounded-2xl overflow-hidden shadow-[0_20px_44px_-18px_rgba(16,37,77,0.45)] bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src="/why/poster-plan.jpg"
                 alt="Villa floor plan, keys, level, and hard hat prepared before maintenance work"
@@ -180,60 +180,60 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
               {/* Slot 1: Navy */}
-              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-white text-balance md:min-h-[52px]">
+              <article className="reveal delay-75 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
+                <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-white text-balance md:min-h-[54px]">
                   On-time arrival and live alerts
                 </h3>
-                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-white">
+                <p className="mt-4 font-raleway text-[14.5px] leading-[1.6] text-white/85 font-normal">
                   A set arrival window and a WhatsApp update before our van pulls up.
                 </p>
               </article>
 
               {/* Slot 2: White */}
-              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#1B3A6B] text-balance md:min-h-[52px]">
+              <article className="reveal delay-150 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
+                <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-[#10254D] text-balance md:min-h-[54px]">
                   Fixed written quote
                 </h3>
-                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-[#111827]">
+                <p className="mt-4 font-raleway text-[14.5px] leading-[1.6] text-[#334155] font-normal">
                   Itemized labor and parts price approved by you before any work begins.
                 </p>
               </article>
 
               {/* Slot 3: Navy */}
-              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-white text-balance md:min-h-[52px]">
+              <article className="reveal delay-200 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
+                <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-white text-balance md:min-h-[54px]">
                   Licensed villa technicians
                 </h3>
-                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-white">
+                <p className="mt-4 font-raleway text-[14.5px] leading-[1.6] text-white/85 font-normal">
                   DEWA and SIRA certified crew who protect your floors first.
                 </p>
               </article>
 
               {/* Slot 4: White */}
-              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#1B3A6B] text-balance md:min-h-[52px]">
+              <article className="reveal delay-150 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
+                <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-[#10254D] text-balance md:min-h-[54px]">
                   14-day workmanship warranty
                 </h3>
-                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-[#111827]">
+                <p className="mt-4 font-raleway text-[14.5px] leading-[1.6] text-[#334155] font-normal">
                   Free return visits if anything needs adjusting.
                 </p>
               </article>
 
               {/* Slot 5: Navy Google Reviews */}
-              <article className="rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#10254D] text-white">
+              <article className="reveal delay-250 rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
                 <div className="inline-flex items-center gap-2 self-start">
                   <GoogleGIcon className="h-4 w-4 shrink-0" />
-                  <span className="font-plex text-xs font-medium tracking-[0.02em] text-white">
+                  <span className="font-raleway text-[11px] font-bold uppercase tracking-[0.08em] text-white/90">
                     Google Reviews
                   </span>
                 </div>
 
                 <div className="my-auto py-3">
                   <div className="flex items-baseline gap-2">
-                    <p className="font-plex text-[48px] sm:text-[54px] font-semibold tracking-[-0.03em] text-white tabular-nums leading-none">
+                    <p className="font-bitter text-[48px] sm:text-[54px] font-bold tracking-tight text-white tabular-nums leading-none">
                       4.9
                     </p>
-                    <span className="font-plex text-xs font-medium uppercase tracking-[0.06em] text-white">
+                    <span className="font-raleway text-[11px] font-normal uppercase tracking-[0.08em] text-white/80">
                       out of 5
                     </span>
                   </div>
@@ -249,17 +249,17 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
                   </div>
                 </div>
 
-                <p className="font-playfair text-[17px] leading-[1.45] text-white font-normal">
+                <p className="font-raleway text-[14.5px] leading-[1.5] text-white/85 font-normal">
                   From 120+ verified villa reviews
                 </p>
               </article>
 
               {/* Slot 6: White */}
-              <article className="rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10">
-                <h3 className="font-plex text-[19px] sm:text-[20px] font-semibold tracking-normal leading-[1.28] text-[#1B3A6B] text-balance md:min-h-[52px]">
+              <article className="reveal delay-300 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
+                <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-[#10254D] text-balance md:min-h-[54px]">
                   24/7 emergency dispatch
                 </h3>
-                <p className="mt-5 font-playfair text-[17px] leading-[1.5] text-[#111827]">
+                <p className="mt-4 font-raleway text-[14.5px] leading-[1.6] text-[#334155] font-normal">
                   Senior technician dispatched in 30 to 45 minutes.
                 </p>
               </article>

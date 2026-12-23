@@ -4,61 +4,39 @@ import Image from "next/image";
 interface BlogHeroProps {
   title?: string;
   subtitle?: string;
-  bgImageUrl?: string;
-  bgImageAlt?: string;
-  fontStyle?: "serif" | "modern";
 }
 
 export function BlogHero({
-  title = "Blog",
-  subtitle = "Practical blueprints for AC maintenance, residential deep cleaning, smart home automation, and villa care across Palm Jumeirah, Dubai Springs, and Dubai.",
-  bgImageUrl = "/blog-hero.jpg",
-  bgImageAlt = "Luxury modern Dubai villa at twilight with warm smart lighting and reflection pool",
-  fontStyle = "serif",
+  title = "Insights for modern Dubai villa care",
+  subtitle = "Explore guides, technical checklists, and updates designed to help Dubai homeowners manage comfort, security, and maintenance with clarity and confidence.",
 }: BlogHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#07152B] text-white py-12 sm:py-16 lg:py-20 min-h-[320px] sm:min-h-[360px] flex items-center">
-      {/* High-Resolution Background Image with Cinematic Twilight Lighting */}
+    <section className="relative overflow-hidden bg-navy text-white py-14 sm:py-18 lg:py-22 min-h-[290px] sm:min-h-[340px] flex items-center">
+      {/* Background Image with Dark Navy Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src={bgImageUrl}
-          alt={bgImageAlt}
+          src="/blog-hero.jpg"
+          alt="Luxury modern Dubai villa at twilight serviced by Homzcare"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center scale-[1.03]"
         />
-        {/* Directional gradient overlay: Deep contrast on left for typography, transparent on right to reveal glowing villa */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#061224]/96 via-[#0A1E3A]/82 to-[#0E274D]/35"
-          aria-hidden="true"
-        />
-        {/* Subtle vertical vignette */}
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#061224]/70"
+          className="absolute inset-0 bg-gradient-to-b from-[#0C1F3E]/82 via-[#10254D]/80 to-[#091832]/92"
           aria-hidden="true"
         />
       </div>
 
-      {/* Hero Content (Clean Center-Left Alignment) */}
-      <div className="relative z-10 container-x">
-        <div className="max-w-3xl">
-          {/* Bespoke Editorial Title (H1) */}
-          <h1
-            className={`text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white leading-[1.05] tracking-tight mb-4 drop-shadow-md ${
-              fontStyle === "serif"
-                ? "font-serif italic font-bold"
-                : "font-outfit font-black tracking-[-0.03em]"
-            }`}
-          >
-            {title}
-          </h1>
+      {/* Centered Hero Content */}
+      <div className="relative z-10 container-x text-center max-w-3xl mx-auto">
+        <h1 className="hero-reveal text-4xl sm:text-5xl md:text-[54px] font-bold font-heading text-white tracking-tight leading-tight text-balance">
+          {title}
+        </h1>
 
-          {/* Catchy Editorial Subtitle */}
-          <p className="text-base sm:text-lg md:text-xl text-slate-200/95 font-sans font-normal leading-relaxed max-w-2xl drop-shadow-xs">
-            {subtitle}
-          </p>
-        </div>
+        <p className="hero-reveal anim-delay-150 mt-4 text-base sm:text-lg text-slate-100/95 font-sans leading-relaxed max-w-2xl mx-auto">
+          {subtitle}
+        </p>
       </div>
     </section>
   );

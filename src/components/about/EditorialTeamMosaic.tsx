@@ -1,106 +1,91 @@
-"use client";
-
 import Image from "next/image";
 
 interface TeamMember {
+  id: string;
   name: string;
   role: string;
-  division: string;
-  location: string;
   image: string;
 }
 
-const teamMembers: TeamMember[] = [
+const TEAM_MEMBERS: TeamMember[] = [
   {
+    id: "rizwan",
     name: "Mr. Rizwan Nasir",
     role: "Managing Director",
-    division: "Homzcare Technical Services",
-    location: "Dubai, United Arab Emirates",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop",
   },
   {
+    id: "tariq",
     name: "Tariq Al Hashimi",
     role: "Technical Operations Lead",
-    division: "AC & MEP Engineering Division",
-    location: "Palm Jumeirah & Marina Dispatch",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80&auto=format&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80&auto=format&fit=crop",
   },
   {
+    id: "amina",
     name: "Amina Al Mansoor",
     role: "Senior Automation Engineer",
-    division: "Smart Home Controls & Systems",
-    location: "Dubai, United Arab Emirates",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop",
   },
   {
+    id: "karim",
     name: "Karim Haddad",
     role: "SIRA Security Specialist",
-    division: "Surveillance & Access Control",
-    location: "Dubai, United Arab Emirates",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80&auto=format&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80&auto=format&fit=crop",
   },
   {
+    id: "lina",
     name: "Lina Farooq",
-    role: "Maintenance & Cleaning Coordinator",
-    division: "Residential Care & Rapid Dispatch",
-    location: "Dubai Springs & Villa Communities",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80&auto=format&fit=crop",
+    role: "Care & Dispatch Coordinator",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80&auto=format&fit=crop",
   },
 ];
 
-function TeamCard({ member }: { member: TeamMember }) {
-  return (
-    <article className="group bg-white border border-line/90 shadow-xs hover:shadow-md transition-shadow duration-300 overflow-hidden flex flex-col sm:flex-row">
-      <div className="relative w-full sm:w-40 md:w-44 aspect-[4/3] sm:aspect-auto sm:min-h-[168px] bg-slate-100 shrink-0 overflow-hidden">
-        <Image
-          src={member.image}
-          alt={`${member.name}, ${member.role}`}
-          fill
-          sizes="(max-width: 640px) 100vw, 180px"
-          className="object-cover object-center"
-        />
-      </div>
-
-      <div className="flex-1 min-w-0 p-5 sm:p-6 flex flex-col justify-center bg-white">
-        <p className="text-xs font-bold uppercase tracking-wider text-green font-heading mb-1">
-          {member.role}
-        </p>
-        <h3 className="text-lg sm:text-xl font-bold font-heading text-navy leading-snug">
-          {member.name}
-        </h3>
-        <p className="text-xs sm:text-sm font-medium text-slate-600 mt-1.5 font-sans">
-          {member.division}
-        </p>
-        <p className="text-xs text-slate-500 mt-0.5 font-sans">
-          {member.location}
-        </p>
-      </div>
-    </article>
-  );
-}
-
 export function EditorialTeamMosaic() {
   return (
-    <section className="py-16 sm:py-24 bg-[#F8FAFC] border-t border-line/70">
-      <div className="container-x">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading text-navy tracking-tight leading-tight">
-              A team built for quality work and clean handovers.
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 font-sans leading-relaxed">
-              Led by Managing Director Mr. Rizwan Nasir, our certified engineers, HVAC technicians, and cleaning specialists deliver accountable service across Dubai.
-            </p>
-          </div>
-          <div className="text-xs font-bold uppercase tracking-wider text-navy font-heading shrink-0">
-            Licensed Technical Operations in Dubai
-          </div>
+    <section
+      aria-label="Our Team"
+      className="relative bg-[#D4E6FA] pt-8 sm:pt-12 pb-20 sm:pb-28 overflow-hidden"
+    >
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-5 sm:px-8">
+        <div className="reveal text-center max-w-xl mx-auto mb-12 sm:mb-16">
+          <h2 className="font-bitter text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-[#10254D] tracking-tight leading-[1.08]">
+            Our Team
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {teamMembers.map((member) => (
-            <TeamCard key={member.name} member={member} />
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-5 xl:gap-7">
+          {TEAM_MEMBERS.map((member, idx) => {
+            const delays = ["delay-75", "delay-100", "delay-150", "delay-200", "delay-300"];
+            return (
+              <div
+                key={member.id}
+                className={`reveal ${delays[idx] ?? ""} group flex flex-col items-center text-center min-w-0`}
+              >
+                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden shadow-[0_14px_30px_-14px_rgba(16,37,77,0.35)] shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
+                  <Image
+                    src={member.image}
+                    alt={`${member.name}, ${member.role}`}
+                    fill
+                    sizes="144px"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+
+                <h3 className="mt-5 font-bitter text-2xl lg:text-[18px] xl:text-[21px] font-bold text-[#10254D] leading-tight tracking-tight lg:whitespace-nowrap">
+                  {member.name}
+                </h3>
+
+                <p className="mt-1.5 font-raleway text-sm sm:text-[15.5px] font-medium text-[#1E3354]">
+                  {member.role}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -6,14 +6,14 @@ import { BlogHero } from "@/components/blog/BlogHero";
 import { BlogClient } from "./blog-client";
 
 export const metadata: Metadata = {
-  title: "Blog - Smart Home, AC Maintenance and Cleaning Guides",
+  title: "Blog - Smart Home, AC Maintenance and Villa Care Guides",
   description:
-    "Explore Homzcare's blog: practical guides for AC maintenance and duct cleaning, residential deep cleaning, smart home automation, and SIRA CCTV security across Palm Jumeirah, Dubai Springs, and Dubai.",
+    "Explore Homzcare's editorial guides on AC maintenance, water tank disinfection, DEWA electrical safety, smart home automation, villa painting, and SIRA CCTV security in Dubai.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog - Smart Home, AC Maintenance and Cleaning Guides",
+    title: "Blog - Smart Home, AC Maintenance and Villa Care Guides",
     description:
-      "Practical guides for AC maintenance, residential deep cleaning, smart home automation, and SIRA CCTV security across Palm Jumeirah, Dubai Springs, and Dubai.",
+      "Practical guides for AC maintenance, water tank cleaning, electrical safety, smart home automation, and SIRA CCTV security across Dubai.",
     url: `${siteConfig.url}/blog`,
     siteName: siteConfig.name,
     images: [
@@ -27,16 +27,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog - Smart Home, AC Maintenance and Cleaning Guides",
+    title: "Blog - Smart Home, AC Maintenance and Villa Care Guides",
     description:
-      "Practical guides for AC maintenance, residential cleaning, smart home, and CCTV in Dubai.",
+      "Practical guides for AC maintenance, water tank cleaning, electrical safety, smart home, and CCTV in Dubai.",
     images: [`${siteConfig.url}/og-image.jpg`],
   },
 };
 
 export default function BlogPage() {
   return (
-    <>
+    <div className="bg-white min-h-screen">
       {/* JSON-LD Structured Data */}
       <JsonLd
         data={[
@@ -48,19 +48,16 @@ export default function BlogPage() {
         ]}
       />
 
-      {/* 1. Full-Width Top Hero Section */}
+      {/* 1. Luminous Pastel Grid Editorial Hero */}
       <BlogHero
-        title="Blog"
-        subtitle="Practical blueprints for AC maintenance, residential deep cleaning, smart home automation, and villa care across Palm Jumeirah, Dubai Springs, and Dubai."
-        bgImageUrl="/blog-hero.jpg"
-        bgImageAlt="Luxury modern Dubai villa at twilight with warm smart lighting and reflection pool"
-        fontStyle="serif"
+        title="Insights for modern Dubai villa care"
+        subtitle="Explore guides, technical checklists, and updates designed to help Dubai homeowners manage comfort, security, and maintenance with clarity and confidence."
       />
 
-      {/* 2. Main Content Surface: Filters, 3-Column Card Grid, Pagination & Newsletter */}
-      <div className="container-x py-12 sm:py-16 md:py-20">
+      {/* 2. Pure White Editorial Article Showcase */}
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-8 pt-8 pb-20 sm:pt-12 sm:pb-28">
         <BlogClient posts={blogPosts} />
       </div>
-    </>
+    </div>
   );
 }

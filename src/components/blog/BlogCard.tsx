@@ -1,87 +1,128 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { HiOutlineArrowRight } from "react-icons/hi2";
 import { type BlogPost } from "@/lib/data";
 
-interface BlogCardProps {
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/**
+ * Deterministic YYYY-MM-DD -> "Month Day, Year" formatter
+ * Prevents SSR / client hydration mismatches across timezones & locales.
+ */
+export function formatEditorialDate(isoDate: string): string {
+  const parts = isoDate.split("-");
+  if (parts.length !== 3) return isoDate;
+  const year = Number(parts[0]);
+  const monthIdx = Number(parts[1]) - 1;
+  const day = Number(parts[2]);
+  if (!Number.isFinite(year) || monthIdx < 0 || monthIdx > 11 || !Number.isFinite(day)) {
+    return isoDate;
+  }
+  return `${MONTHS[monthIdx]} ${day}, ${year}`;
+}
+
+export interface BlogCardProps {
   post: BlogPost;
+  variant?: "featured" | "standard" | "horizontal";
+  aspect?: "16/10" | "4/3";
   priority?: boolean;
 }
 
-export function BlogCard({ post, priority = false }: BlogCardProps) {
-  const formattedDate = new Date(post.publishDate).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-
-  return (
-    <article className="group flex flex-col justify-between h-full bg-white rounded-none border border-line/80 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden focus-within:ring-2 focus-within:ring-navy focus-within:ring-offset-2">
-      <div>
-        {/* Featured Image at Top (16:9) with subtle zoom on hover */}
+export function BlogCard({
+  post,
+  variant = "standard",
+  aspect = "16/10",
+  priority = false,
+}: BlogCardProps) {
+  if (variant === "horizontal") {
+    return (
+      <article className="group">
         <Link
           href={`/blog/${post.slug}`}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="block relative aspect-[16/9] w-full overflow-hidden bg-slate-100"
+          className="flex items-center gap-4 sm:gap-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10254D] focus-visible:ring-offset-4 rounded-xl"
+        >
+          <div className="relative w-[124px] sm:w-[168px] shrink-0 aspect-[16/10] rounded-xl overflow-hidden bg-[#F1F5F9]">
+            <Image
+              src={post.featuredImage.url}
+              alt={post.featuredImage.alt || post.title}
+              fill
+              sizes="(max-width: 640px) 124px, 168px"
+              priority={priority}
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <h3 className="text-[15px] sm:text-[17px] font-bold font-heading text-[#10254D] leading-[1.3] tracking-[-0.01em] line-clamp-2 group-hover:text-[#1F7A35] transition-colors">
+              {post.title}
+            </h3>
+
+            <p className="mt-2 text-[12px] text-[#64748B] font-sans leading-none">
+              {post.readTime}
+            </p>
+          </div>
+        </Link>
+      </article>
+    );
+  }
+
+  const aspectClass = aspect === "4/3" ? "aspect-[4/3]" : "aspect-[16/10]";
+  const isFeatured = variant === "featured";
+
+  return (
+    <article className="group flex flex-col">
+      <Link
+        href={`/blog/${post.slug}`}
+        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10254D] focus-visible:ring-offset-4 rounded-xl"
+      >
+        {/* Crisp Borderless Rounded Thumbnail */}
+        <div
+          className={`relative w-full ${aspectClass} rounded-xl overflow-hidden bg-[#F1F5F9]`}
         >
           <Image
             src={post.featuredImage.url}
             alt={post.featuredImage.alt || post.title}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes={
+              isFeatured
+                ? "(max-width: 1024px) 100vw, 50vw"
+                : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            }
             priority={priority}
-            className="object-cover object-center"
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
-        </Link>
+        </div>
 
-        {/* Card Body */}
-        <div className="p-5 sm:p-6 pb-0">
-          {/* Subtle Meta Row: Date and Category */}
-          <div className="flex items-center justify-between gap-2 text-xs text-slate-500 font-sans mb-3 flex-wrap">
-            <time dateTime={post.publishDate} className="text-slate-500 font-medium">
-              {formattedDate}
-            </time>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold text-[11px] font-heading">
-              {post.category}
-            </span>
-          </div>
+        {/* Clean Editorial Title & Read Time */}
+        <div className="mt-3.5 sm:mt-4">
+          <h3
+            className={`font-bold font-heading text-[#10254D] group-hover:text-[#1F7A35] transition-colors ${
+              isFeatured
+                ? "text-[20px] sm:text-[22px] leading-[1.28] tracking-[-0.015em]"
+                : "text-[16px] sm:text-[17px] leading-[1.32] tracking-[-0.01em] line-clamp-2"
+            }`}
+          >
+            {post.title}
+          </h3>
 
-          {/* Blog Title (2 Lines Max) */}
-          <h2 className="text-lg sm:text-xl font-bold text-navy font-heading leading-snug line-clamp-2 group-hover:text-blue transition-colors mb-2.5">
-            <Link
-              href={`/blog/${post.slug}`}
-              className="focus:outline-none focus-visible:underline"
-            >
-              {post.title}
-            </Link>
-          </h2>
-
-          {/* Short Excerpt (2-3 Lines Max) */}
-          <p className="text-sm text-slate-600 font-sans leading-relaxed line-clamp-3 mb-5">
-            {post.excerpt}
+          <p className="mt-2 text-[12px] text-[#64748B] font-sans leading-none">
+            {post.readTime}
           </p>
         </div>
-      </div>
-
-      {/* Card Footer: Read More */}
-      <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 mt-auto">
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-end">
-          {/* Read More Link */}
-          <Link
-            href={`/blog/${post.slug}`}
-            aria-label={`Read full article: ${post.title}`}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-navy group-hover:text-green transition-colors font-heading shrink-0"
-          >
-            <span>Read more</span>
-            <HiOutlineArrowRight
-              className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform duration-200"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-      </div>
+      </Link>
     </article>
   );
 }

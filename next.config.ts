@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: [
+    "ais-dev-xcrovhlzjvuown2vkgv6m7-297566987209.europe-west2.run.app",
+    "ais-pre-xcrovhlzjvuown2vkgv6m7-297566987209.europe-west2.run.app",
+    "*.run.app",
+  ],
   images: {
     remotePatterns: [
       {

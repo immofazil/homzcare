@@ -1,18 +1,23 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/lib/data";
 import { CTASection } from "@/components/sections";
 
 export function Footer() {
+  const pathname = usePathname();
+
   return (
     <footer className="bg-navy text-white overflow-hidden">
-      {/* Universal CTA Banner on every footer */}
-      <CTASection />
+      {/* CTA Banner shown only on the main homepage */}
+      {pathname === "/" && <CTASection />}
 
       {/* Main Footer Directory */}
       <div className="container-x py-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-        <div className="reveal">
+        <div>
           <Link href="/" className="flex items-center gap-3 group" aria-label="Homzcare home">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm shrink-0 transition-transform group-hover:scale-105">
               <Image
@@ -24,7 +29,7 @@ export function Footer() {
               />
             </div>
             <div>
-              <div className="text-[17px] font-extrabold tracking-wide uppercase font-heading text-white">Homzcare</div>
+              <div className="text-[17px] font-extrabold tracking-wide uppercase font-montserrat text-white">Homzcare</div>
               <div className="text-[11px] text-white/70 -mt-0.5 font-sans">Your home, our care.</div>
             </div>
           </Link>
@@ -33,7 +38,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="reveal delay-100">
+        <div>
           <h3 className="text-[15px] font-bold mb-4 font-heading text-white tracking-tight">Services</h3>
           <ul className="space-y-2.5 text-sm text-white/80 font-sans">
             {services.slice(0, 8).map((s) => (
@@ -49,7 +54,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="reveal delay-200">
+        <div>
           <h3 className="text-[15px] font-bold mb-4 font-heading text-white tracking-tight">Quick Links</h3>
           <ul className="space-y-2.5 text-sm text-white/80 font-sans">
             <li><Link href="/about" className="hover:text-green transition-colors">About Homzcare</Link></li>
@@ -62,7 +67,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="reveal delay-300">
+        <div>
           <h3 className="text-[15px] font-bold mb-4 font-heading text-white tracking-tight">Contact</h3>
           <ul className="space-y-3 text-sm text-white/80 font-sans">
             <li className="text-white/90 text-sm font-semibold font-heading">
