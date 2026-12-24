@@ -62,7 +62,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-[#08152C] text-white min-h-[380px] sm:min-h-[450px] lg:min-h-[500px] flex items-center justify-center">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/blog-hero.jpg"
+            src="/generated/hero-blog.jpg"
             alt="Luxury private Dubai villa serviced by Homzcare Technical Services"
             fill
             priority
@@ -139,7 +139,7 @@ export default function AboutPage() {
                 />
                 <div className="relative z-10 w-full h-full overflow-hidden rounded-[52%_48%_46%_54%/50%_46%_54%_50%]">
                   <Image
-                    src="/services/ac.jpg"
+                    src="/generated/svc-ac.jpg"
                     alt="Homzcare technician diagnosing an air conditioning circuit board with digital pressure gauges"
                     fill
                     sizes="(max-width: 640px) 90vw, 400px"

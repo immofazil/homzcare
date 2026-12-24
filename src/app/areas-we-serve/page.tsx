@@ -31,57 +31,83 @@ export const metadata: Metadata = {
 const DUBAI_VILLA_AREAS: AreaItemData[] = [
   {
     name: "Dubai Springs",
-    descriptor: "Family villas only",
-    description:
-      "Dedicated AC maintenance, coil and duct cleaning, villa deep cleaning, water tank sanitization, and smart home upgrades near Springs Souk.",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop",
+    image: "/generated/hero-home.jpg",
     alt: "Dubai Springs family villas and landscaped community",
   },
   {
     name: "Jumeirah Golf Estates",
-    descriptor: "Golf estate villas only",
-    description:
-      "Full-villa AC servicing, perimeter CCTV security, deep cleaning, electrical safety checks, and scheduled Annual Maintenance Contracts across the golf estates.",
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80&auto=format&fit=crop",
+    image: "/generated/hero-services.jpg",
     alt: "Jumeirah Golf Estates private luxury villas",
   },
   {
     name: "Jumeirah Beach Residence (JBR)",
-    descriptor: "Coastal villas only",
-    description:
-      "Anti-corrosion AC servicing built for sea humidity, keyless smart locks, villa deep cleaning, and weatherproof outdoor electrical support.",
-    image:
-      "https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=1200&q=80&auto=format&fit=crop",
+    image: "/generated/hero-areas.jpg",
     alt: "Jumeirah Beach Residence coastal district in Dubai",
   },
   {
     name: "Dubai Hills Estate",
-    descriptor: "Modern luxury villas only",
-    description:
-      "Perimeter SIRA-aligned security cameras, smart irrigation and lighting controls, AC maintenance, and annual villa maintenance care.",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop",
+    image: "/generated/hero-blog.jpg",
     alt: "Dubai Hills Estate contemporary luxury villa architecture",
   },
   {
     name: "Al Barsha Villas",
-    descriptor: "Independent Al Barsha villas only",
-    description:
-      "Multi-zone AC duct sanitization, DEWA-compliant power balancing, water tank cleaning, and emergency maintenance strictly for independent Al Barsha villas.",
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80&auto=format&fit=crop",
-    alt: "Al Barsha independent family villa and landscaped entrance",
+    image: "/generated/svc-home-automation.jpg",
+    alt: "Al Barsha independent family villa and sunlit living space",
   },
   {
     name: "Palm Jumeirah",
-    descriptor: "Signature beachfront villas only",
-    description:
-      "Beachfront frond villa automation, AC maintenance and duct cleaning, villa deep cleaning, and whole-villa CCTV installations.",
-    image:
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80&auto=format&fit=crop",
+    image: "/generated/hero-areas.jpg",
     alt: "Palm Jumeirah luxury beachfront villa and private waterfront",
+  },
+  {
+    name: "Dubai Science Park",
+    image: "/generated/hero-services.jpg",
+    alt: "Dubai Science Park residential villas and modern neighborhood",
+  },
+  {
+    name: "Emirates Hills",
+    image: "/generated/hero-home.jpg",
+    alt: "Emirates Hills luxury private villa estate in Dubai",
+  },
+  {
+    name: "The Meadows",
+    image: "/generated/hero-blog.jpg",
+    alt: "The Meadows lakeside family villas in Dubai",
+  },
+  {
+    name: "The Lakes",
+    image: "/generated/svc-smart-lighting.jpg",
+    alt: "The Lakes private residential villa community in Dubai",
+  },
+  {
+    name: "Jumeirah Park",
+    image: "/generated/hero-services.jpg",
+    alt: "Jumeirah Park detached family villas in Dubai",
+  },
+  {
+    name: "Jumeirah Islands",
+    image: "/generated/hero-areas.jpg",
+    alt: "Jumeirah Islands waterfront villa cluster in Dubai",
+  },
+  {
+    name: "Arabian Ranches",
+    image: "/generated/hero-home.jpg",
+    alt: "Arabian Ranches private family villa in Dubai",
+  },
+  {
+    name: "Umm Suqeim",
+    image: "/generated/svc-audio-video.jpg",
+    alt: "Umm Suqeim coastal villa interior in Dubai",
+  },
+  {
+    name: "Jumeirah",
+    image: "/generated/svc-cctv.jpg",
+    alt: "Jumeirah residential villa entrance in Dubai",
+  },
+  {
+    name: "Al Wasl",
+    image: "/generated/hero-blog.jpg",
+    alt: "Al Wasl private villa neighborhood in Dubai",
   },
 ];
 
@@ -103,7 +129,7 @@ export default function AreasPage() {
       <section className="relative overflow-hidden bg-navy text-white py-12 sm:py-16 lg:py-20 min-h-[320px] sm:min-h-[360px] flex items-center">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&q=80&auto=format&fit=crop"
+            src="/generated/hero-areas.jpg"
             alt="Private luxury villas in Dubai served by Homzcare"
             fill
             priority
@@ -135,9 +161,9 @@ export default function AreasPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {DUBAI_VILLA_AREAS.map((area, idx) => (
-              <div key={area.name} className={`reveal ${idx % 2 === 1 ? "delay-100" : ""}`}>
+              <div key={area.name} className={`reveal ${idx % 4 === 1 ? "delay-75" : idx % 4 === 2 ? "delay-100" : idx % 4 === 3 ? "delay-150" : ""}`}>
                 <AreaCard area={area} />
               </div>
             ))}

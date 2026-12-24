@@ -33,7 +33,7 @@ const SERVICES_CARDS = [
     slug: "cctv-surveillance",
     description: "Cameras, NVR setup, remote viewing, and system maintenance.",
     bg: "#2E8CE6",
-    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=800&q=80&auto=format&fit=crop",
+    image: "/generated/svc-cctv.jpg",
     alt: "CCTV security cameras installation in Dubai",
   },
   {
@@ -41,48 +41,48 @@ const SERVICES_CARDS = [
     slug: "smart-lighting",
     description: "Dimming, scenes, schedules, and intelligent control.",
     bg: "#EC572E",
-    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80&auto=format&fit=crop",
-    alt: "Architectural smart lighting lamp and fixture",
+    image: "/generated/svc-smart-lighting.jpg",
+    alt: "Architectural smart lighting and dimmer control in a Dubai villa",
   },
   {
     title: "Access Control",
     slug: "access-control",
     description: "Smart locks, RFID, biometric access, and door entry systems.",
     bg: "#33B20C",
-    image: "https://images.unsplash.com/photo-1558002038-1055907df827?w=800&q=80&auto=format&fit=crop",
-    alt: "Smart lock and mobile access control system",
+    image: "/generated/svc-access-control.jpg",
+    alt: "Biometric smart lock mounted on a Dubai villa entrance door",
   },
   {
     title: "Home Automation",
     slug: "home-automation",
     description: "Integrated control for lighting, climate, curtains, and security.",
     bg: "#E87E24",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80&auto=format&fit=crop",
-    alt: "Modern living room integrated with smart home automation",
+    image: "/generated/svc-home-automation.jpg",
+    alt: "Modern Dubai villa living room integrated with smart home automation",
   },
   {
     title: "AC & Energy Management",
     slug: "ac-energy-management",
     description: "Thermostats, servicing support, and efficiency optimization.",
     bg: "#33B20C",
-    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80&auto=format&fit=crop",
-    alt: "Technician servicing air conditioning and electrical panel",
+    image: "/generated/svc-ac.jpg",
+    alt: "Licensed technician servicing an air conditioning unit in Dubai",
   },
   {
     title: "Audio & Video Solutions",
     slug: "audio-video-solutions",
     description: "Multi-room audio, home cinema, and structured wiring.",
     bg: "#2E8CE6",
-    image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&q=80&auto=format&fit=crop",
-    alt: "Home cinema audio and video entertainment wall",
+    image: "/generated/svc-audio-video.jpg",
+    alt: "Minimalist Dubai villa media room with flush OLED TV and ceiling speakers",
   },
   {
     title: "Maintenance & Support",
     slug: "maintenance-support",
     description: "Planned maintenance, priority callouts, and reliable follow-ups.",
     bg: "#E95432",
-    image: "https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=800&q=80&auto=format&fit=crop",
-    alt: "Precision screwdriver kit and maintenance tools",
+    image: "/why/emergency.jpg",
+    alt: "Homzcare maintenance technician arriving at a Dubai villa",
   },
 ];
 
@@ -103,7 +103,7 @@ export default function ServicesPage() {
       <section className="relative overflow-hidden bg-navy text-white py-14 sm:py-18 lg:py-22 min-h-[290px] sm:min-h-[340px] flex items-center">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80&auto=format&fit=crop"
+            src="/generated/hero-services.jpg"
             alt="Modern Dubai residence exterior maintained by Homzcare"
             fill
             priority
@@ -214,7 +214,7 @@ export default function ServicesPage() {
                 }}
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&q=80&auto=format&fit=crop"
+                  src="/generated/svc-ac.jpg"
                   alt="Homzcare technician inspecting an electrical panel in Dubai"
                   fill
                   sizes="(max-width: 1024px) 100vw, 460px"
@@ -249,20 +249,20 @@ export default function ServicesPage() {
                 }`}
               >
                 <div
-                  className="relative flex flex-col justify-between h-full rounded-2xl px-6 pb-8 pt-0 text-center text-white transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-xl"
+                  className="relative flex flex-col justify-between h-full rounded-none px-6 pb-8 pt-0 text-center text-white"
                   style={{ backgroundColor: service.bg }}
                 >
                   {/* Pop-out photo extending above top edge of colored card */}
                   <Link
                     href={`/services/${service.slug}`}
-                    className="relative block -mt-12 mx-auto w-[92%] aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 shadow-lg"
+                    className="relative block -mt-12 mx-auto w-[92%] aspect-[4/3] overflow-hidden rounded-none bg-slate-100 shadow-lg"
                   >
                     <Image
                       src={service.image}
                       alt={service.alt}
                       fill
                       sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 320px"
-                      className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover object-center"
                     />
                   </Link>
 
@@ -280,7 +280,7 @@ export default function ServicesPage() {
                   <div className="mt-6">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center justify-center bg-[#10254D] hover:bg-[#0B1936] text-white text-[11px] font-bold uppercase tracking-wider px-7 py-3 rounded-[10px] transition-all duration-200 hover:-translate-y-0.5 shadow-xs"
+                      className="inline-flex items-center justify-center bg-[#10254D] hover:bg-[#0B1936] text-white text-[11px] font-bold uppercase tracking-wider px-7 py-3 rounded-[10px] transition-colors duration-200 shadow-xs"
                     >
                       Learn More
                     </Link>

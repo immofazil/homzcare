@@ -61,7 +61,7 @@ export function BlogCard({
               fill
               sizes="(max-width: 640px) 124px, 168px"
               priority={priority}
-              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              className="object-cover object-center"
             />
           </div>
 
@@ -102,7 +102,7 @@ export function BlogCard({
                 : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             }
             priority={priority}
-            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className="object-cover object-center"
           />
         </div>
 

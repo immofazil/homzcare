@@ -113,7 +113,7 @@ export function FloatingActions() {
             {/* Architectural villa artwork anchored bottom-right */}
             <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
               <Image
-                src="/quick-help-villa.jpg"
+                src="/generated/quick-help-villa.jpg"
                 alt=""
                 fill
                 priority

@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 import { blogPosts } from "@/lib/data";
-import { ServicesAccordionSection } from "@/sections/ServicesAccordionSection";
 import { ServicesCarousel } from "@/components/ServicesCarousel";
 import { WhyHomzCare } from "@/sections/WhyHomzCare";
 import { HomeContactCard } from "@/components/HomeContactCard";
@@ -115,8 +114,7 @@ export default function HomePage() {
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=80&auto=format&fit=crop')",
+              backgroundImage: "url('/generated/hero-home.jpg')",
             }}
             aria-hidden="true"
           />
@@ -192,9 +190,6 @@ export default function HomePage() {
 
       {/* Why Homzcare */}
       <WhyHomzCare />
-
-      {/* Services Accordion Gallery Section */}
-      <ServicesAccordionSection />
 
       {/* What Happens When You Book */}
       <section

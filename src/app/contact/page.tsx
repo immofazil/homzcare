@@ -88,7 +88,7 @@ export default function ContactPage() {
       <section className="relative overflow-hidden bg-navy text-white py-14 sm:py-18 lg:py-22 min-h-[290px] sm:min-h-[340px] flex items-center">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/blog-hero.jpg"
+            src="/generated/hero-blog.jpg"
             alt="Luxury modern Dubai villa serviced by Homzcare"
             fill
             priority

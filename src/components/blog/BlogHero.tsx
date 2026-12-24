@@ -15,7 +15,7 @@ export function BlogHero({
       {/* Background Image with Dark Navy Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/blog-hero.jpg"
+          src="/generated/hero-blog.jpg"
           alt="Luxury modern Dubai villa at twilight serviced by Homzcare"
           fill
           priority

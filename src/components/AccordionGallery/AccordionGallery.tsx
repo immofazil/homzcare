@@ -39,8 +39,8 @@ export interface AccordionGalleryProps {
 }
 
 const DEFAULT_ITEMS: AccordionGalleryItem[] = [
-  { image: "/services/smart-home.jpg", label: "Smart Home", link: "/services/home-automation" },
-  { image: "/services/ac.jpg", label: "Air Conditioning", link: "/services/ac-energy-management" },
+  { image: "/generated/svc-home-automation.jpg", label: "Smart Home", link: "/services/home-automation" },
+  { image: "/generated/svc-ac.jpg", label: "Air Conditioning", link: "/services/ac-energy-management" },
   { image: "/services/plumbing.jpg", label: "Plumbing", link: "/services/maintenance-support" },
   { image: "/services/electrical.jpg", label: "Electrical", link: "/services/maintenance-support" },
   { image: "/services/handyman.jpg", label: "Handyman", link: "/services/maintenance-support" },

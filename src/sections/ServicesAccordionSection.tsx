@@ -13,7 +13,7 @@ export const propertyMaintenanceItems: AccordionItem[] = [
     alt: "Handyman services in Dubai",
   },
   {
-    image: "/services/smart-home.jpg",
+    image: "/generated/svc-home-automation.jpg",
     label: "Smart Home Services",
     link: "/services/home-automation",
     alt: "Smart home automation services in Dubai",
@@ -25,7 +25,7 @@ export const propertyMaintenanceItems: AccordionItem[] = [
     alt: "Painting services in Dubai",
   },
   {
-    image: "/services/ac.jpg",
+    image: "/generated/svc-ac.jpg",
     label: "Air Conditioning (AC) Services",
     link: "/services/ac-energy-management",
     alt: "Air conditioning AC repair services in Dubai",

@@ -7,6 +7,16 @@ import { useRouter } from "next/navigation";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
 import { services, type Service } from "@/lib/data";
+
+const SERVICE_CARD_IMAGES: Record<string, string> = {
+  "cctv-surveillance": "/generated/svc-cctv.jpg",
+  "smart-lighting": "/generated/svc-smart-lighting.jpg",
+  "access-control": "/generated/svc-access-control.jpg",
+  "home-automation": "/generated/svc-home-automation.jpg",
+  "ac-energy-management": "/generated/svc-ac.jpg",
+  "audio-video-solutions": "/generated/svc-audio-video.jpg",
+  "maintenance-support": "/why/emergency.jpg",
+};
 import {
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
@@ -200,7 +210,7 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
                 >
                   {/* Full-Bleed Service Background Image */}
                   <Image
-                    src={`/services/${s.slug}/use-case-1.jpg`}
+                    src={SERVICE_CARD_IMAGES[s.slug] ?? "/generated/hero-services.jpg"}
                     alt=""
                     fill
                     sizes="(max-width: 640px) 88vw, (max-width: 1024px) 50vw, 25vw"

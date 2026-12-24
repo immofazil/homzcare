@@ -1,587 +1,418 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HiArrowRight, HiCheck, HiOutlinePhone } from "react-icons/hi2";
 import { siteConfig } from "@/lib/site-config";
-import { services, serviceBySlug } from "@/lib/data";
-import { LeadForm } from "@/components/lead-form";
-import { JsonLd, breadcrumbSchema, faqSchema, localBusinessSchema, serviceSchema } from "@/components/json-ld";
-import { getServiceMezanConfig } from "@/components/service-detail/service-config";
+import { serviceBySlug } from "@/lib/data";
+import {
+  JsonLd,
+  breadcrumbSchema,
+  faqSchema,
+  localBusinessSchema,
+  serviceSchema,
+} from "@/components/json-ld";
+import { HomeContactCard } from "@/components/HomeContactCard";
 import { ServiceFaqAccordion } from "@/components/service-detail/ServiceFaqAccordion";
-import { MosaicHeroImage } from "@/components/service-detail/MosaicHeroImage";
-import { IncludedRadialMap } from "@/components/service-detail/IncludedRadialMap";
-import { getServiceProvisionsConfig } from "@/components/service-detail/provisions-config";
+import { ServiceProcessFlow } from "@/components/service-detail/ServiceProcessFlow";
+import { TornPaperPhoto } from "@/components/service-detail/TornPaperPhoto";
+import {
+  ALL_SERVICE_SLUGS,
+  getServicePageData,
+} from "@/components/service-detail/service-pages-data";
 
 type Params = { slug: string };
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  return ALL_SERVICE_SLUGS.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata(
-  { params }: { params: Promise<Params> },
-): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
   const { slug } = await params;
-  const s = serviceBySlug(slug);
-  if (!s) return { title: "Service Not Found" };
+  const data = getServicePageData(slug);
+  if (!data) return { title: "Service Not Found" };
+
   return {
-    title: s.name,
-    description: `${s.tagline} Licensed, insured engineers across Palm Jumeirah, Dubai Springs, and all Dubai communities. ${s.description}`,
-    alternates: { canonical: `/services/${s.slug}` },
+    title: data.metaTitle,
+    description: data.metaDescription,
+    alternates: { canonical: `/services/${data.slug}` },
     openGraph: {
-      title: s.name,
-      description: s.description,
-      url: `${siteConfig.url}/services/${s.slug}`,
+      title: `${data.shortName} in Dubai | Homzcare`,
+      description: data.ogDescription,
+      url: `${siteConfig.url}/services/${data.slug}`,
       siteName: siteConfig.name,
-      images: [{ url: `${siteConfig.url}/og-image.jpg`, width: 1200, height: 630, alt: s.name }],
+      images: [
+        {
+          url: `${siteConfig.url}/og-image.jpg`,
+          width: 1200,
+          height: 630,
+          alt: `${data.shortName} for Dubai Villas | Homzcare`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: s.name,
-      description: s.description,
+      title: `${data.shortName} in Dubai | Homzcare`,
+      description: data.ogDescription,
       images: [`${siteConfig.url}/og-image.jpg`],
     },
   };
 }
 
-function formatProvision(item: string): { title: string; desc: string } {
-  if (item.includes(": ")) {
-    const [title, ...rest] = item.split(": ");
-    return { title: title.trim(), desc: rest.join(": ").trim() };
-  }
-  const parenMatch = item.match(/^(.*?)\s*\((.*?)\)$/);
-  if (parenMatch) {
-    return { title: parenMatch[1].trim(), desc: parenMatch[2].trim() };
-  }
-  if (item.includes(" with ")) {
-    const [title, ...rest] = item.split(" with ");
-    const desc = rest.join(" with ").trim();
-    return { title: title.trim(), desc: desc.charAt(0).toUpperCase() + desc.slice(1) };
-  }
-  if (item.includes(", and ")) {
-    const [title, ...rest] = item.split(", and ");
-    const desc = rest.join(", and ").trim();
-    return { title: title.trim(), desc: desc.charAt(0).toUpperCase() + desc.slice(1) };
-  }
-  if (item.includes(" and ") && item.length > 35) {
-    const parts = item.split(" and ");
-    if (parts.length === 2 && parts[0].length >= 10 && parts[1].length >= 10) {
-      return {
-        title: parts[0].trim(),
-        desc: parts[1].trim().charAt(0).toUpperCase() + parts[1].trim().slice(1),
-      };
-    }
-  }
-  return {
-    title: item,
-    desc: "Standard scope provision verified prior to final handover.",
-  };
-}
-
-export default async function ServicePage({ params }: { params: Promise<Params> }) {
+export default async function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
   const { slug } = await params;
-  const s = serviceBySlug(slug);
-  if (!s) notFound();
+  const data = getServicePageData(slug);
+  const catalogService = serviceBySlug(slug);
+  if (!data) notFound();
 
-  const mezan = getServiceMezanConfig(s.slug);
-  const provisionsConfig = getServiceProvisionsConfig(s.slug);
-  const pageUrl = `${siteConfig.url}/services/${s.slug}`;
+  const pageUrl = `${siteConfig.url}/services/${data.slug}`;
 
-  // Complete extended FAQs with genuine technical answers
-  const extendedFaqs = [
-    ...s.faqs,
-    {
-      q: "What warranty and after-sales support is provided?",
-      a: "All equipment and workmanship are backed by Homzcare's 12-month direct warranty. We provide on-site technical support, routine calibration checks, and 24/7 emergency phone assistance across Dubai.",
-    },
-    {
-      q: "How quickly can Homzcare dispatch an engineering team?",
-      a: "For scheduled projects, we provide confirmed arrival windows within 24 to 48 hours. Emergency maintenance and repair teams are stationed across Dubai with arrival windows typically within 30 to 45 minutes.",
-    },
-  ];
+  const relatedServices = (catalogService?.related ?? [])
+    .map((relSlug) => getServicePageData(relSlug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    .slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 font-montserrat selection:bg-[#0B1320] selection:text-white">
-      {/* Structured Data */}
+    <div className="min-h-screen bg-white text-[#10254D] font-sans">
       <JsonLd
         data={[
           localBusinessSchema(),
-          serviceSchema(s.name, s.description, pageUrl),
-          faqSchema(extendedFaqs),
+          serviceSchema(data.schemaName, data.schemaDescription, pageUrl),
+          faqSchema(data.faqs),
           breadcrumbSchema([
             { name: "Home", url: siteConfig.url },
             { name: "Services", url: `${siteConfig.url}/services` },
-            { name: s.shortName, url: pageUrl },
+            { name: data.shortName, url: pageUrl },
           ]),
         ]}
       />
 
-      {/* =========================================================================
-          1) HERO SECTION
-          Calm, authoritative, architectural.
-          No kickers/eyebrows, no fake star badges, no floating stat stickers.
-          Fraunces (Headings) + IBM Plex Sans (Body, CTAs, Meta).
-          ========================================================================= */}
-      <header className="relative bg-[#0B1320] text-white py-12 sm:py-16 lg:py-20 border-b border-slate-800">
-        <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Column: Heading, Subheading, CTAs, Reassurance */}
-            <div className="lg:col-span-7 space-y-6">
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-semibold font-display text-white tracking-[-0.02em] leading-[1.12]">
-                {mezan.heroHeadline}
-              </h1>
-
-              {/* Subheadline */}
-              <p className="text-base sm:text-lg text-slate-300 font-plex font-normal leading-[1.7] max-w-2xl tracking-normal">
-                {mezan.heroSubheadline}
-              </p>
-
-              {/* Grounded Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                <a
-                  href="#quote-section"
-                  className="inline-flex items-center justify-center text-xs sm:text-sm font-semibold font-plex uppercase tracking-wider px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-md hover:shadow-lg transition-all active:scale-[0.99]"
-                >
-                  Request an On-Site Survey
-                </a>
-
-                <a
-                  href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-                    `Hello Homzcare, I would like to request technical details for ${s.shortName} in Dubai.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center text-xs sm:text-sm font-semibold font-plex uppercase tracking-wider px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 backdrop-blur-sm transition-all"
-                >
-                  WhatsApp Dispatch
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Architectural Sliced Mosaic Grid */}
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <MosaicHeroImage
-                src={mezan.heroImage}
-                alt={mezan.heroImageAlt}
-                slug={s.slug}
-              />
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* =========================================================================
-          2) SERVICE OVERVIEW & ENGINEERING SCOPE
-          Editorial 60/40 layout with Fraunces (H2) and IBM Plex Sans (Body/Spec).
-          Right-column definition list with subtle service accent marker.
-          ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-white border-b border-slate-200/80">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 min-[900px]:grid-cols-12 gap-8 min-[900px]:gap-14 items-start">
-            {/* Left Column: 60% (~7 cols) - Narrative & Headline */}
-            <div className="order-1 min-[900px]:col-span-7 flex flex-col justify-between">
-              <div>
-                <h2 className="font-display font-semibold text-[clamp(34px,3.2vw,56px)] leading-[1.05] tracking-[-0.02em] text-[#0B1320] mb-4">
-                  Engineering precision from initial survey to certified handover.
-                </h2>
-
-                <div className="space-y-3.5 max-w-[62ch]">
-                  <p className="font-plex font-normal text-[16px] sm:text-[17.5px] leading-[1.7] text-slate-700 tracking-normal">
-                    {mezan.aboutParagraph}
-                  </p>
-
-                  <p className="font-plex font-normal text-[16px] sm:text-[17.5px] leading-[1.7] text-slate-700 tracking-normal">
-                    Whether deploying in Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence, Dubai Hills Estate, Al Barsha, or Palm Jumeirah villas, our engineers handle authority alignment, community gate permits, internal wall threading, and direct device provisioning without disruption to your daily routine.
-                  </p>
-                </div>
-              </div>
-
-              {/* Desktop Inline CTA row - Left Bottom */}
-              <div className="hidden min-[900px]:flex items-center justify-between gap-4 mt-7 py-4 px-5 sm:px-6 rounded-xl border border-slate-200/70 bg-[#0B1320]/[0.015]">
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-plex text-slate-600">
-                  <span className="font-medium text-slate-500">Speak with an engineer:</span>
-                  <a
-                    href={`tel:${siteConfig.phone.primary}`}
-                    className="font-semibold text-navy hover:text-teal-700 transition-colors tabular-nums"
-                  >
-                    {siteConfig.phone.primaryDisplay}
-                  </a>
-                </div>
-                <a
-                  href="#quote-section"
-                  className="px-5 py-2.5 rounded-lg bg-[#0B1320] hover:bg-slate-800 text-white font-plex font-semibold text-xs uppercase tracking-wider transition-colors shrink-0 shadow-2xs"
-                >
-                  Book on-site survey
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: 40% (~5 cols) - Refined Definition List with Subtle Tint */}
-            <div className="order-2 min-[900px]:col-span-5">
-              <div className="rounded-2xl p-6 sm:p-7 border border-slate-200/60 bg-[#0B1320]/[0.02]">
-                <dl className="divide-y divide-slate-200/70">
-                  {mezan.features.map((f, idx) => (
-                    <div
-                      key={idx}
-                      className="py-[22px] first:pt-0 last:pb-0 border-l-2 pl-4 transition-colors"
-                      style={{
-                        borderLeftColor: s.slug === "cctv-surveillance" ? "#0D9488" : mezan.accent || "#0D9488",
-                      }}
-                    >
-                      <dt className="font-plex font-semibold text-[15px] sm:text-base text-[#0B1320] tracking-normal mb-1 leading-snug">
-                        {f.title}
-                      </dt>
-                      <dd className="font-plex font-normal text-xs sm:text-sm text-slate-600 leading-[1.6] line-clamp-2 m-0">
-                        {f.desc}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-
-            {/* Mobile CTA row - Order 3 (Stacked below right column on mobile) */}
-            <div className="order-3 min-[900px]:hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200/70 bg-[#0B1320]/[0.015]">
-              <div className="flex items-center justify-between sm:justify-start gap-2 text-xs sm:text-sm font-plex text-slate-600">
-                <span className="font-medium text-slate-500">Speak with an engineer:</span>
-                <a
-                  href={`tel:${siteConfig.phone.primary}`}
-                  className="font-semibold text-navy hover:text-teal-700 transition-colors tabular-nums"
-                >
-                  {siteConfig.phone.primaryDisplay}
-                </a>
-              </div>
-              <a
-                href="#quote-section"
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#0B1320] hover:bg-slate-800 text-white font-plex font-semibold text-xs uppercase tracking-wider transition-colors shrink-0 shadow-2xs text-center"
-              >
-                Book on-site survey
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          3) APPLICATION BY PROPERTY TYPOLOGY
-          Replaces the loud solid yellow banner and overlapping cards.
-          Editorial, quiet light-slate surface, static images (NO zoom on hover).
-          ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-[#F8FAFC] border-b border-slate-200/80">
-        <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold font-display text-[#0B1320] tracking-[-0.02em] leading-[1.18] mb-4">
-              {mezan.idealTitle || "Tailored across Dubai property typologies."}
-            </h2>
-            <p className="text-base sm:text-lg text-slate-600 font-plex font-normal leading-[1.7]">
-              {mezan.idealDescription || "Technical specifications and mounting methods are carefully adapted to match your community regulations and building infrastructure."}
-            </p>
-          </div>
-
-          {/* Mosaic Photographic Grid: Alternating staggered widths matching reference layout */}
-          {mezan.scopeCards && mezan.scopeCards.length >= 4 ? (
-            <div className="space-y-4 sm:space-y-6">
-              {/* Row 1: 7 / 5 split */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6">
-                <div className="md:col-span-7 relative h-[280px] sm:h-[340px] lg:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm bg-slate-900 group">
-                  <Image
-                    src={mezan.scopeCards[0].image || `/services/${s.slug}/use-case-1.jpg`}
-                    alt={mezan.scopeCards[0].alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 60vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-
-                <div className="md:col-span-5 relative h-[280px] sm:h-[340px] lg:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm bg-slate-900 group">
-                  <Image
-                    src={mezan.scopeCards[1].image || `/services/${s.slug}/use-case-2.jpg`}
-                    alt={mezan.scopeCards[1].alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-
-              {/* Row 2: 5 / 7 split */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6">
-                <div className="md:col-span-5 relative h-[280px] sm:h-[340px] lg:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm bg-slate-900 group">
-                  <Image
-                    src={mezan.scopeCards[2].image || `/services/${s.slug}/use-case-3.jpg`}
-                    alt={mezan.scopeCards[2].alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-
-                <div className="md:col-span-7 relative h-[280px] sm:h-[340px] lg:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm bg-slate-900 group">
-                  <Image
-                    src={mezan.scopeCards[3].image || `/services/${s.slug}/use-case-4.jpg`}
-                    alt={mezan.scopeCards[3].alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 60vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      {/* =========================================================================
-          4) STANDARD PROVISIONS INCLUDED WITH EVERY INSTALLATION
-          Clean editorial rows on white surface, muted navy check ticks, 1px dividers.
-          Calm on-brand pricing commitment block below.
-          ========================================================================= */}
-      {/* =========================================================================
-          4) STANDARD PROVISIONS INCLUDED WITH EVERY INSTALLATION
-          Radial Infographic System Map with Service-Specific Center Product
-          ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
-        <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-10 sm:mb-14">
-            <h2 className="text-3xl sm:text-4xl font-semibold font-display text-[#0B1320] tracking-[-0.02em] leading-[1.18] mb-3">
-              Standard provisions included with every installation.
-            </h2>
-            <p className="text-base text-slate-600 font-plex font-normal leading-[1.7]">
-              Every project is fully provisioned with authentic hardware, solid-core cabling, concealed containment, and comprehensive commissioning.
-            </p>
-          </div>
-
-          {/* Radial Infographic Map Component */}
-          <IncludedRadialMap
-            accentColor={provisionsConfig.accentColor}
-            centerImage={provisionsConfig.centerImage}
-            centerLabel={provisionsConfig.centerLabel}
-            items={provisionsConfig.items}
+      {/* =====================================================================
+          1. CENTERED HERO BANNER (Matching /services, /about, /areas-we-serve & /contact)
+          ===================================================================== */}
+      <section className="relative overflow-hidden bg-navy text-white py-14 sm:py-18 lg:py-22 min-h-[300px] sm:min-h-[360px] flex items-center">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={data.heroImage}
+            alt={data.heroImageAlt}
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-center"
           />
-
-          {/* Calm, On-Brand Pricing Commitment Block */}
           <div
-            className="mt-14 sm:mt-16 rounded-2xl bg-slate-50/90 border border-slate-200/80 border-l-4 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-            style={{ borderLeftColor: provisionsConfig.accentColor || "#1B3A6B" }}
-          >
-            <div className="space-y-1.5">
-              <h3 className="text-lg sm:text-xl font-semibold font-display text-navy">
-                Itemized pricing with zero hidden surcharges.
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 font-plex leading-[1.7] max-w-3xl">
-                {s.pricing}
-              </p>
-            </div>
+            className="absolute inset-0 bg-gradient-to-b from-[#0C1F3E]/82 via-[#10254D]/82 to-[#091832]/92"
+            aria-hidden="true"
+          />
+        </div>
 
+        <div className="relative z-10 container-x text-center max-w-3xl mx-auto">
+          <h1 className="hero-reveal text-4xl sm:text-5xl md:text-[54px] font-bold font-heading text-white tracking-tight leading-tight">
+            {data.heroTitle}
+          </h1>
+          <p className="hero-reveal anim-delay-150 mt-4 text-base sm:text-lg text-slate-100/95 font-sans leading-relaxed max-w-2xl mx-auto">
+            {data.heroSummary}
+          </p>
+          <div className="hero-reveal anim-delay-250 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <a
-              href="#quote-section"
-              className="btn btn-primary text-xs sm:text-sm font-semibold font-plex uppercase tracking-wider px-7 py-3.5 rounded-xl sm:shrink-0 text-center shadow-xs transition-all"
+              href="#free-quote"
+              className="btn btn-primary min-h-[48px] !py-3.5 !px-7 text-sm sm:text-base shadow-md w-full sm:w-auto"
             >
-              Get Itemized Quote
+              Get a Free Quote
+            </a>
+            <a
+              href={`tel:${siteConfig.phone.primary}`}
+              className="btn bg-white text-[#10254D] hover:bg-soft min-h-[48px] !py-3.5 !px-7 text-sm sm:text-base shadow-sm tabular-nums w-full sm:w-auto"
+            >
+              Call {siteConfig.phone.primaryDisplay}
             </a>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          5) DUBAI COMPLIANCE & ENGINEERING STANDARDS
-          Replaces fake counter metrics with genuine regulatory facts.
-          ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-[#0B1320] text-white border-b border-slate-800">
-        <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold font-display text-white tracking-[-0.02em] leading-[1.18] mb-4">
-              Certified compliance with Dubai authorities.
-            </h2>
-            <p className="text-base text-slate-300 font-plex font-normal leading-[1.7]">
-              All electrical, network, and security installations are executed in strict alignment with Dubai Civil Defense, DEWA electrical codes, and SIRA technical frameworks.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {/* SIRA Framework Box */}
-            <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-              <h3 className="text-xl font-semibold font-display text-white">
-                SIRA-Aligned Security Standards
-              </h3>
-              <p className="text-sm text-slate-300 font-plex leading-[1.7]">
-                For commercial facilities, retail spaces, and luxury residences requiring formal surveillance certifications, our installations adhere to minimum camera resolution mandates, mandatory retention schedules, tamper-resistant mounting heights, and secure video archiving protocols.
+      {/* =====================================================================
+          2. INTRO SPLIT WITH GREEN CHECKMARKS & TORN-PAPER EDITORIAL PHOTO
+          ===================================================================== */}
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="container-x">
+          <h2 className="reveal text-3xl sm:text-4xl lg:text-[40px] font-bold font-heading text-[#10254D] tracking-tight leading-[1.12] mb-6 sm:mb-8">
+            {data.introHeading}
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="reveal-left lg:col-span-6 space-y-5">
+              <p className="text-sm sm:text-base text-[#334155] font-sans leading-relaxed">
+                {data.introParagraph}
               </p>
-              <div className="text-xs text-slate-400 font-plex pt-2 border-t border-slate-800/80">
-                <span>Documentation: Site layouts, Camera coverage maps, and System sign-off report</span>
+
+              <ul className="space-y-3 pt-1">
+                {data.introHighlights.map((item) => (
+                  <li key={item.strong} className="flex items-start gap-3">
+                    <span
+                      className="mt-0.5 w-5 h-5 rounded-full bg-[#1F7A35] flex items-center justify-center text-white shrink-0"
+                      aria-hidden="true"
+                    >
+                      <HiCheck className="w-3.5 h-3.5 stroke-[2.5]" />
+                    </span>
+                    <span className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                      {item.lead}{" "}
+                      <strong className="font-bold text-[#10254D]">
+                        {item.strong}
+                      </strong>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 pt-3">
+                <a
+                  href="#free-quote"
+                  className="btn btn-primary min-h-[46px] inline-flex items-center justify-center text-xs sm:text-sm font-bold uppercase tracking-wider px-7 py-3.5 rounded-[10px] shadow-sm"
+                >
+                  Request Written Quote
+                </a>
+                <a
+                  href={`tel:${siteConfig.phone.primary}`}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#10254D] hover:text-[#1F7A35] transition-colors py-2 tabular-nums"
+                >
+                  <HiOutlinePhone className="w-4 h-4" aria-hidden="true" />
+                  <span>Call now ({siteConfig.phone.primaryDisplay})</span>
+                </a>
               </div>
             </div>
 
-            {/* DEWA Framework Box */}
-            <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-              <h3 className="text-xl font-semibold font-display text-white">
-                DEWA Electrical & Wiring Compliance
-              </h3>
-              <p className="text-sm text-slate-300 font-plex leading-[1.7]">
-                Power distribution boards, smart switches, and power supplies are equipped with dedicated circuit breaker isolation, proper grounding, surge suppression, and heat-resistant containment built specifically to endure Dubai summer ambient temperature extremes.
-              </p>
-              <div className="text-xs text-slate-400 font-plex pt-2 border-t border-slate-800/80">
-                <span>Safety: Isolated circuits, Overload trip protection, and Fire-rated UPVC conduits</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Real Equipment & Hardware Ecosystem */}
-          <div className="pt-8 border-t border-slate-800">
-            <span className="block text-xs font-semibold font-plex uppercase tracking-widest text-slate-400 mb-6 text-center sm:text-left">
-              Engineered With Enterprise Hardware Ecosystems
-            </span>
-            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-6 text-slate-300 font-plex font-semibold text-sm sm:text-base">
-              <span>HIKVISION</span>
-              <span>DAHUA</span>
-              <span>HONEYWELL</span>
-              <span>SCHNEIDER ELECTRIC</span>
-              <span>PHILIPS HUE</span>
-              <span>UBIQUITI UNIFI</span>
-              <span>APPLE HOMEKIT</span>
+            {/* Right Torn-Paper Collage Photo Frame */}
+            <div className="reveal-right delay-100 lg:col-span-6 flex items-center justify-center">
+              <TornPaperPhoto
+                src={data.introImage}
+                alt={data.introImageAlt}
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          6) VERIFIED TECHNICAL PROJECT GALLERY
-          Static 6-photo masonry showcasing real wiring, installations & testing.
-          NO hover zoom animations.
-          ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-white border-b border-slate-200/80">
-        <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
-            <h2 className="text-3xl sm:text-4xl font-semibold font-display text-[#0B1320] tracking-[-0.02em] leading-[1.18] mb-3">
-              On-site technical deployment gallery.
+      {/* =====================================================================
+          3. STAGGERED 4-COLUMN EDITORIAL SCOPE SECTION ON LIGHT BLUE
+          ===================================================================== */}
+      <section className="py-12 sm:py-16 bg-[#F4F7FC]">
+        <div className="container-x max-w-6xl mx-auto">
+          <div className="reveal mb-8 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-[#10254D] tracking-tight leading-tight">
+              {data.explorerHeading}{" "}
+              <span className="text-[#1557A0]">{data.explorerHighlight}</span>
             </h2>
-            <p className="text-base text-slate-600 font-plex font-normal leading-[1.7]">
-              Photographs of actual cable routing, device mounting, server rack terminations, and finished residential handovers across Dubai.
-            </p>
           </div>
 
-          {/* 6-Photo Grid: Strictly static images */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-            {mezan.galleryPhotos.map((photo, idx) => (
-              <div
-                key={idx}
-                className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shadow-xs"
-              >
-                <Image
-                  src={photo.url}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                  className="object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <span className="block text-xs sm:text-sm font-semibold font-plex line-clamp-1">
-                    {photo.title}
-                  </span>
-                  <span className="block text-[11px] text-slate-300 font-plex mt-0.5">
-                    Homzcare Engineering
-                  </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y divide-slate-200 sm:divide-y-0 sm:gap-x-8 sm:gap-y-10 lg:gap-0 items-stretch">
+            {data.zones.map((zone, idx) => {
+              const staggerOffsets = [
+                "lg:pt-0",
+                "lg:pt-32",
+                "lg:pt-5",
+                "lg:pt-28",
+              ];
+              const colDelays = ["", "delay-100", "delay-150", "delay-200"];
+              return (
+                <div
+                  key={zone.id}
+                  className={`reveal ${colDelays[idx] ?? ""} py-7 sm:py-0 lg:px-7 ${
+                    idx === 0 ? "pt-0 lg:pl-0" : ""
+                  } ${idx === data.zones.length - 1 ? "pb-0 lg:pr-0" : ""}`}
+                >
+                  <div className={staggerOffsets[idx] ?? ""}>
+                    <h3
+                      className={`font-bold font-heading text-[#10254D] tracking-tight leading-[1.2] ${
+                        idx === 0
+                          ? "text-xl sm:text-2xl lg:text-[23px]"
+                          : "text-lg sm:text-xl lg:text-[20px]"
+                      }`}
+                    >
+                      {zone.title}
+                    </h3>
+                    <p className="mt-4 text-sm text-[#334155] font-sans leading-[1.68]">
+                      {zone.summary}
+                    </p>
+                    <p className="mt-3.5 text-sm text-[#475569] font-sans leading-[1.68]">
+                      {zone.detail}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          7) FREQUENTLY ASKED QUESTIONS (Split Consultation Callout + Accordion)
-          Fraunces (Headings) + IBM Plex Sans (Body/Meta).
-          ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-[#F8FAFC] border-b border-slate-200/80">
-        <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column: Direct Consultation Card */}
-            <div className="lg:col-span-5 space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-semibold font-display text-[#0B1320] tracking-[-0.02em] leading-[1.18]">
-                Frequently asked questions.
+      {/* =====================================================================
+          4. HOW WE WORK — ORGANIC STAGGERED 4-STEP FLOW ON WHITE
+          ===================================================================== */}
+      <section className="py-12 sm:py-16 bg-white text-[#10254D]">
+        <div className="container-x">
+          <div className="reveal max-w-2xl mb-6 sm:mb-8">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-[-0.02em] leading-[1.15] text-[#10254D]">
+              {data.executionHeading}
+            </h2>
+          </div>
+
+          <ServiceProcessFlow steps={data.executionSteps} />
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5. STANDARDS — SIGNATURE LIGHT-BLUE EDITORIAL BAND (/unslop)
+          Matches Homzcare #C2DCF5 band; Newsreader display + Montserrat list.
+          No boxes, no lines, no ticks, no numbers, no dots, no em dashes.
+          ===================================================================== */}
+      <section className="bg-[#C2DCF5] text-[#10254D] py-16 sm:py-20">
+        <div className="container-x max-w-5xl mx-auto">
+          <div className="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-5">
+              <h2 className="font-newsreader text-4xl sm:text-[46px] font-semibold text-[#10254D] leading-[1.06] tracking-[-0.025em] text-balance">
+                Our standard on every villa
               </h2>
-              <p className="text-base text-slate-600 font-plex font-normal leading-[1.7]">
-                Clear details on municipal authority permits, typical installation lead times, hardware guarantees, and emergency response across Dubai.
-              </p>
+              <ul className="mt-8 space-y-3.5 pl-2 list-none m-0">
+                {data.stripPillars.map((pillar) => (
+                  <li key={pillar} className="flex items-center gap-3">
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="h-4 w-4 shrink-0 text-[#18612A]"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2.5 8.5L6.2 12.2L13.5 3.8"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="square"
+                        strokeLinejoin="miter"
+                      />
+                    </svg>
+                    <span className="font-sans text-[15px] sm:text-base font-medium text-[#10254D] leading-snug">
+                      {pillar}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
-                <span className="text-xs font-semibold font-plex uppercase tracking-wider text-slate-500 block">
-                  Direct Technical Support
-                </span>
-                <p className="text-sm text-slate-700 font-plex leading-[1.7]">
-                  Need a bespoke layout assessment or building management NOC consultation? Speak directly with our senior engineering lead.
-                </p>
-                <div className="pt-2 flex flex-col gap-2.5">
-                  <a
-                    href={`tel:${siteConfig.phone.primary}`}
-                    className="text-sm font-semibold font-plex text-[#0B1320] hover:text-amber-600 transition-colors tabular-nums"
-                  >
-                    {siteConfig.phone.primaryDisplay}
-                  </a>
-                  <a
-                    href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-                      `Hello Homzcare, I have a technical question regarding ${s.shortName} in Dubai.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-semibold font-plex text-emerald-700 hover:text-emerald-800 transition-colors"
-                  >
-                    WhatsApp Technical Support
-                  </a>
+            <div className="lg:col-span-7 space-y-8">
+              {data.standards.map((standard) => (
+                <div key={standard.title}>
+                  <h3 className="font-newsreader text-2xl sm:text-[28px] font-semibold text-[#10254D] leading-[1.18] tracking-[-0.02em]">
+                    {standard.title}
+                  </h3>
+                  <p className="mt-3 max-w-[54ch] font-sans text-sm sm:text-[15.5px] font-normal text-[#1E293B] leading-[1.7] text-pretty">
+                    {standard.description}
+                  </p>
                 </div>
-              </div>
-            </div>
-
-            {/* Right Column: Clean Accordion */}
-            <div className="lg:col-span-7">
-              <ServiceFaqAccordion faqs={extendedFaqs} accent={s.slug === "cctv-surveillance" ? "#0D9488" : mezan.accent || "#D97706"} />
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          8) DIRECT QUOTE & CONSULTATION SECTION
-          Clean, focused, high-contrast.
-          No stock photos of people pointing at forms.
-          ========================================================================= */}
-      <section id="quote-section" className="py-20 sm:py-24 bg-white">
-        <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold font-display text-[#0B1320] tracking-[-0.02em] leading-[1.18] mb-3">
-              Request an on-site survey or quotation.
+      {/* =====================================================================
+          6. FREQUENTLY ASKED QUESTIONS (Exact /contact Section 3 signature)
+          ===================================================================== */}
+      <section className="bg-white py-12 sm:py-16">
+        <div className="container-x max-w-4xl mx-auto">
+          <div className="reveal text-center mb-8 sm:mb-10">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#10254D] tracking-tight leading-tight">
+              Frequently Asked Questions
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 font-plex font-normal leading-[1.7]">
-              Confirm an engineering visit across any Dubai neighborhood. Written scopes and transparent hardware pricing provided within 24 hours.
-            </p>
           </div>
 
-          <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-10">
-            <div className="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
-              <div>
-                <span className="text-xs font-semibold font-plex uppercase tracking-wider text-slate-500 block">
-                  Service Selection
-                </span>
-                <span className="text-lg font-semibold font-display text-[#0B1320]">
-                  {s.name}
-                </span>
-              </div>
-              <span className="text-xs font-semibold font-plex text-emerald-700">
-                Direct Dispatch
-              </span>
-            </div>
-
-            <LeadForm
-              variant="service"
-              source={`service:${s.slug}`}
-              serviceSlug={s.slug}
-              bare={true}
-            />
+          <div className="reveal">
+            <ServiceFaqAccordion items={data.faqs} idPrefix={data.slug} />
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          7. CONTACT US (Exact Homepage HomeContactCard — Email, WhatsApp, Phone)
+          ===================================================================== */}
+      <section id="free-quote" aria-labelledby="contact-heading" className="bg-white">
+        <HomeContactCard
+          subtitle={`Need ${data.shortName.toLowerCase()} for your Dubai villa? Reach out via email, WhatsApp, or phone and speak with our desk directly.`}
+          whatsappText={data.heroWhatsappText}
+          emailSubject={data.emailSubject}
+          posterPrompt={`Need ${data.shortName.toLowerCase()} for your villa?`}
+        />
+      </section>
+
+      {/* =====================================================================
+          8. RELATED VILLA SERVICES CLOSING STRIP (Photo-Backed Buttons)
+          ===================================================================== */}
+      {relatedServices.length > 0 && (
+        <section className="bg-white py-12 sm:py-16">
+          <div className="reveal container-x max-w-[1040px] mx-auto text-center">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#10254D] tracking-tight">
+              Explore Related Villa Services
+            </h2>
+            <p className="mt-3 font-sans text-sm sm:text-base text-[#334155] max-w-2xl mx-auto leading-relaxed">
+              Every service is delivered in-house by our DED-licensed Dubai
+              villa engineering team.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-[820px] mx-auto">
+              {relatedServices.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  href={`/services/${rel.slug}`}
+                  className="group relative flex min-h-[112px] sm:min-h-[124px] items-center justify-center overflow-hidden rounded-[12px] px-5 py-4 text-center shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10254D] focus-visible:ring-offset-2"
+                >
+                  <Image
+                    src={rel.heroImage}
+                    alt={rel.heroImageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 280px"
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[#09172E]/68 transition-colors duration-200 group-hover:bg-[#09172E]/52"
+                  />
+                  <span className="relative z-10 font-heading text-base sm:text-[17px] font-bold text-white leading-snug tracking-tight">
+                    {rel.shortName}
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-6">
+              <Link
+                href="/services"
+                className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm sm:text-[15px] font-medium text-[#1557A0] hover:text-[#10254D] border-b border-transparent hover:border-[#10254D] active:border-[#10254D] focus-visible:border-[#10254D] focus-visible:outline-none pb-0.5 transition-colors duration-200"
+              >
+                <span>View All Services</span>
+                <HiArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                href="/areas-we-serve"
+                className="group inline-flex min-h-[44px] items-center gap-2 font-sans text-sm sm:text-[15px] font-medium text-[#1557A0] hover:text-[#10254D] border-b border-transparent hover:border-[#10254D] active:border-[#10254D] focus-visible:border-[#10254D] focus-visible:outline-none pb-0.5 transition-colors duration-200"
+              >
+                <span>Check Areas We Serve</span>
+                <HiArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

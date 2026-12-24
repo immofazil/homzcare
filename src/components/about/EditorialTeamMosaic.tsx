@@ -9,39 +9,34 @@ interface TeamMember {
 
 const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: "rizwan",
+    id: "rizwan-md",
     name: "Mr. Rizwan Nasir",
     role: "Managing Director",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop",
+    image: "/generated/team/rizwan.jpg",
   },
   {
-    id: "tariq",
-    name: "Tariq Al Hashimi",
+    id: "rizwan-ops",
+    name: "Mr. Rizwan Nasir",
     role: "Technical Operations Lead",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80&auto=format&fit=crop",
+    image: "/generated/team/rizwan.jpg",
   },
   {
-    id: "amina",
-    name: "Amina Al Mansoor",
+    id: "rizwan-auto",
+    name: "Mr. Rizwan Nasir",
     role: "Senior Automation Engineer",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop",
+    image: "/generated/team/rizwan.jpg",
   },
   {
-    id: "karim",
-    name: "Karim Haddad",
+    id: "rizwan-sec",
+    name: "Mr. Rizwan Nasir",
     role: "SIRA Security Specialist",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80&auto=format&fit=crop",
+    image: "/generated/team/rizwan.jpg",
   },
   {
-    id: "lina",
-    name: "Lina Farooq",
+    id: "rizwan-care",
+    name: "Mr. Rizwan Nasir",
     role: "Care & Dispatch Coordinator",
-    image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80&auto=format&fit=crop",
+    image: "/generated/team/rizwan.jpg",
   },
 ];
 

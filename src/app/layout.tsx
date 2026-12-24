@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { Montserrat, IBM_Plex_Sans, Inter, Cormorant_Garamond, Bitter, Raleway, Newsreader, Epilogue, Abril_Fatface, Lato, Archivo_Narrow, Tenor_Sans, Bubblegum_Sans } from "next/font/google";
+import { Montserrat, IBM_Plex_Sans, Inter, Cormorant_Garamond, Bitter, Raleway, Newsreader, Epilogue, Oswald, Source_Serif_4, Archivo_Narrow, Tenor_Sans, Bubblegum_Sans } from "next/font/google";
 import { RevealObserver } from "@/components/reveal-observer";
 
 const montserrat = Montserrat({
@@ -145,18 +145,18 @@ const epilogue = Epilogue({
   weight: ["400", "500", "600", "700"],
 });
 
-const abrilFatface = Abril_Fatface({
+const oswald = Oswald({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-abril-fatface",
-  weight: ["400"],
+  variable: "--font-oswald",
+  weight: ["400", "500", "600", "700"],
 });
 
-const lato = Lato({
+const sourceSerif4 = Source_Serif_4({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-lato",
-  weight: ["400", "700"],
+  variable: "--font-source-serif-4",
+  weight: ["400", "500", "600", "700"],
 });
 
 const archivoNarrow = Archivo_Narrow({
@@ -182,7 +182,7 @@ const bubblegumSans = Bubblegum_Sans({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${ibmPlexSans.variable} ${inter.variable} ${cormorantGaramond.variable} ${bitter.variable} ${raleway.variable} ${newsreader.variable} ${epilogue.variable} ${abrilFatface.variable} ${lato.variable} ${archivoNarrow.variable} ${tenorSans.variable} ${bubblegumSans.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${ibmPlexSans.variable} ${inter.variable} ${cormorantGaramond.variable} ${bitter.variable} ${raleway.variable} ${newsreader.variable} ${epilogue.variable} ${oswald.variable} ${sourceSerif4.variable} ${archivoNarrow.variable} ${tenorSans.variable} ${bubblegumSans.variable}`}>
       <body className="bg-topo text-ink antialiased font-sans">
         <RevealObserver />
         <Header />

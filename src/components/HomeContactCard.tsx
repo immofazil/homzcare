@@ -1,10 +1,25 @@
 import { siteConfig } from "@/lib/site-config";
 import { HiOutlineArrowRight } from "react-icons/hi2";
 
-export function HomeContactCard() {
+export interface HomeContactCardProps {
+  subtitle?: string;
+  whatsappText?: string;
+  emailSubject?: string;
+  posterPrompt?: string;
+}
+
+export function HomeContactCard({
+  subtitle = "Have a villa maintenance or smart home project in mind? Reach out and talk to our Dubai desk directly.",
+  whatsappText = siteConfig.whatsappMessage,
+  emailSubject,
+  posterPrompt = "Have a villa job in mind?",
+}: HomeContactCardProps = {}) {
   const whatsappUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
-    siteConfig.whatsappMessage
+    whatsappText
   )}`;
+  const mailtoHref = emailSubject
+    ? `mailto:${siteConfig.email}?subject=${encodeURIComponent(emailSubject)}`
+    : `mailto:${siteConfig.email}`;
 
   return (
     <div>
@@ -18,7 +33,7 @@ export function HomeContactCard() {
             Contact Us
           </h2>
           <p className="mt-3 font-raleway text-sm sm:text-base text-[#334155] max-w-md leading-relaxed">
-            Have a villa maintenance or smart home project in mind? Reach out and talk to our Dubai desk directly.
+            {subtitle}
           </p>
         </div>
       </div>
@@ -36,14 +51,14 @@ export function HomeContactCard() {
                 Send your inquiry, floor plan, or maintenance list to our Dubai desk.
               </p>
               <a
-                href={`mailto:${siteConfig.email}`}
+                href={mailtoHref}
                 className="mt-3 inline-block font-raleway text-sm sm:text-[15px] font-semibold text-[#10254D] underline underline-offset-4 decoration-[#10254D]/30 hover:decoration-[#10254D] transition-colors self-start"
               >
                 {siteConfig.email}
               </a>
               <div className="mt-auto pt-6">
                 <a
-                  href={`mailto:${siteConfig.email}`}
+                  href={mailtoHref}
                   className="group inline-flex items-center gap-2.5 rounded-[10px] bg-[#10254D] px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#1B3A6B] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <span>Send email</span>
@@ -119,7 +134,7 @@ export function HomeContactCard() {
             rel="noopener noreferrer"
             className="group mt-10 max-w-2xl mx-auto flex items-center justify-between gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-[#10254D] hover:text-[#1B3A6B] transition-colors"
           >
-            <span className="shrink-0">Have a villa job in mind?</span>
+            <span className="shrink-0">{posterPrompt}</span>
             <span
               aria-hidden="true"
               className="relative flex-1 flex items-center h-3 text-[#10254D]/65 group-hover:text-[#10254D] transition-colors"
