@@ -140,17 +140,23 @@ export function recordServerSubmission(identifier: string): void {
 }
 
 /**
- * Verify Cloudflare Turnstile token or cryptographic client challenge token.
+ * Verify the security check on a form submission.
+ *
+ * With a Turnstile secret set, only a token that Cloudflare confirms is accepted.
+ * Without one, the built-in token only filters out basic bots: anyone can create it.
  */
 export async function verifyCaptcha(
   token: string | undefined,
   clientIp: string
 ): Promise<{ success: boolean; error?: string }> {
-  // If Turnstile secret key is configured in environment, verify with Cloudflare
   const turnstileSecret =
     process.env.TURNSTILE_SECRET_KEY || process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
 
-  if (turnstileSecret && token && token.startsWith("0.")) {
+  if (turnstileSecret) {
+    if (!token) {
+      return { success: false, error: "Please complete the security check." };
+    }
+
     try {
       const formData = new URLSearchParams();
       formData.append("secret", turnstileSecret);
@@ -165,24 +171,23 @@ export async function verifyCaptcha(
       });
 
       const data = await res.json();
-      if (data.success) {
+      if (data?.success === true) {
         return { success: true };
       }
       return { success: false, error: "Captcha verification failed. Please try again." };
     } catch (err) {
-      console.error("Cloudflare Turnstile verification error:", err);
-      // Fallback allowed if upstream verification service encounters transient timeout
-      return { success: true };
+      console.error(
+        "Cloudflare Turnstile could not be reached:",
+        err instanceof Error ? err.name : "unknown error"
+      );
+      return {
+        success: false,
+        error: "We could not complete the security check. Please try again, or call or WhatsApp us.",
+      };
     }
   }
 
-  // Require token in production when Turnstile is enforced
-  if (!token && process.env.NODE_ENV === "production" && turnstileSecret) {
-    return { success: false, error: "Please complete the security check." };
-  }
-
-  // Built-in verification: validate hc_sec_<ts36>_<nonce> format and 2-hour freshness window
-  if (!turnstileSecret && token) {
+  if (token) {
     const match = BUILTIN_CAPTCHA_REGEX.exec(token);
     if (!match) {
       return { success: false, error: "Security verification failed. Please refresh and try again." };
@@ -192,21 +197,6 @@ export async function verifyCaptcha(
     if (!Number.isFinite(ts) || ts > now + CAPTCHA_FUTURE_SKEW_MS || now - ts > CAPTCHA_MAX_AGE_MS) {
       return { success: false, error: "Security verification expired. Please refresh and try again." };
     }
-    return { success: true };
-  }
-
-  // If Turnstile secret is set and a non-Turnstile token was sent, validate built-in format too
-  if (turnstileSecret && token) {
-    const match = BUILTIN_CAPTCHA_REGEX.exec(token);
-    if (!match) {
-      return { success: false, error: "Captcha verification failed. Please try again." };
-    }
-    const ts = Number.parseInt(match[1], 36);
-    const now = Date.now();
-    if (!Number.isFinite(ts) || ts > now + CAPTCHA_FUTURE_SKEW_MS || now - ts > CAPTCHA_MAX_AGE_MS) {
-      return { success: false, error: "Security verification expired. Please refresh and try again." };
-    }
-    return { success: true };
   }
 
   return { success: true };

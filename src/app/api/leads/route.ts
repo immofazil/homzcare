@@ -48,9 +48,17 @@ const cleanText = (val: unknown, maxLen: number, allowNewlines = false): string 
   return str.replace(pattern, "").trim().slice(0, maxLen);
 };
 
-const sanitizeErrorMessage = (err: unknown): string => {
-  const raw = err instanceof Error ? err.message : String(err);
-  return raw.replace(/postgres(?:ql)?:\/\/\S+/gi, "[redacted]");
+/**
+ * Short error code for logs. Database error messages can contain the customer's
+ * details, so the message itself must never be logged.
+ */
+const safeErrorCode = (err: unknown): string => {
+  const cause = err instanceof Error ? err.cause : undefined;
+  for (const item of [cause, err]) {
+    const code = (item as { code?: unknown } | null | undefined)?.code;
+    if (typeof code === "string" && /^[A-Z0-9_]{1,40}$/.test(code)) return code;
+  }
+  return "UNKNOWN";
 };
 
 const hashString = async (input: string): Promise<string> => {
@@ -227,7 +235,7 @@ export async function handleLeadSubmission(req: Request) {
   } catch (err) {
     console.warn(
       "DB insert unavailable or failed, proceeding with fallback lead dispatch:",
-      sanitizeErrorMessage(err)
+      safeErrorCode(err)
     );
   }
 
