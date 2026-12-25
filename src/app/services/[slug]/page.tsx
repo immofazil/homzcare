@@ -23,6 +23,9 @@ import {
 
 type Params = { slug: string };
 
+// Unknown addresses return a real 404 instead of a page that says "not found" with status 200
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return ALL_SERVICE_SLUGS.map((slug) => ({ slug }));
 }
@@ -36,6 +39,11 @@ export async function generateMetadata({
   const data = getServicePageData(slug);
   if (!data) return { title: "Service Not Found" };
 
+  const ogImg =
+    typeof data.heroImage === "string"
+      ? `${siteConfig.url}${data.heroImage}`
+      : `${siteConfig.url}/og-image.jpg`;
+
   return {
     title: data.metaTitle,
     description: data.metaDescription,
@@ -47,9 +55,7 @@ export async function generateMetadata({
       siteName: siteConfig.name,
       images: [
         {
-          url: `${siteConfig.url}/og-image.jpg`,
-          width: 1200,
-          height: 630,
+          url: ogImg,
           alt: `${data.shortName} for Dubai Villas | Homzcare`,
         },
       ],
@@ -58,7 +64,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${data.shortName} in Dubai | Homzcare`,
       description: data.ogDescription,
-      images: [`${siteConfig.url}/og-image.jpg`],
+      images: [ogImg],
     },
   };
 }
@@ -85,7 +91,12 @@ export default async function ServiceDetailPage({
       <JsonLd
         data={[
           localBusinessSchema(),
-          serviceSchema(data.schemaName, data.schemaDescription, pageUrl),
+          serviceSchema(
+            data.schemaName,
+            data.schemaDescription,
+            pageUrl,
+            typeof data.heroImage === "string" ? `${siteConfig.url}${data.heroImage}` : undefined
+          ),
           faqSchema(data.faqs),
           breadcrumbSchema([
             { name: "Home", url: siteConfig.url },

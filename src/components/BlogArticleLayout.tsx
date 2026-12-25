@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
-import { type BlogPost } from "@/lib/data";
+import { type BlogPost } from "@/lib/blog-posts";
+import { ArticleSearchJump } from "@/components/blog/ArticleSearchJump";
 import {
   HiOutlineArrowLeft,
   HiOutlineCheck,
@@ -88,7 +89,8 @@ export function BlogArticleLayout({
   )}`;
 
   return (
-    <article className="min-h-screen bg-white text-[#10254D]">
+    <article id="blog-article" className="min-h-screen bg-white text-[#10254D]">
+      <ArticleSearchJump post={post} />
       {/* =====================================================================
           1. ARTICLE HEADER (Flat Navy Scrim + Sharp Share & Call Actions)
           ===================================================================== */}
@@ -351,17 +353,12 @@ export function BlogArticleLayout({
 
                 {sec.internalLink && (
                   <div className="not-prose my-7 rounded-[10px] bg-[#E8F2FC] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="space-y-0.5">
-                      <span className="block text-xs font-semibold text-[#1557A0]">
-                        Related service
-                      </span>
-                      <p className="text-[15px] font-medium text-[#10254D] m-0 leading-snug">
-                        {sec.internalLink.text}
-                      </p>
-                    </div>
+                    <p className="text-[15px] font-medium text-[#10254D] !m-0 leading-snug">
+                      {sec.internalLink.text}
+                    </p>
                     <Link
                       href={sec.internalLink.href}
-                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[8px] bg-[#10254D] hover:bg-[#1B3A6B] px-5 py-2.5 text-sm font-semibold text-white transition-colors whitespace-nowrap"
+                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[8px] border border-[#10254D]/15 bg-white hover:bg-[#F4F7FC] px-5 py-2.5 text-sm font-semibold !text-[#10254D] !no-underline transition-colors whitespace-nowrap"
                     >
                       {sec.internalLink.label}
                     </Link>
@@ -446,6 +443,28 @@ export function BlogArticleLayout({
               </div>
             </section>
           )}
+
+          {/* Quiet Official Reference Links */}
+          {post.aboutArticle?.sourceLinks &&
+            post.aboutArticle.sourceLinks.length > 0 && (
+              <p className="mt-8 text-xs text-[#475569] leading-relaxed">
+                References:{" "}
+                {post.aboutArticle.sourceLinks.map((source, idx) => (
+                  <span key={source.url}>
+                    {idx > 0 && ", "}
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#1557A0] hover:text-[#10254D] underline underline-offset-2 transition-colors"
+                    >
+                      {source.label}
+                    </a>
+                  </span>
+                ))}
+                .
+              </p>
+            )}
 
           {/* Clean End-of-Article Contact Band */}
           <div className="my-12 bg-[#C2DCF5] text-[#10254D] p-8 sm:p-10 text-center">

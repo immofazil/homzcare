@@ -29,9 +29,10 @@ export default function SearchPage() {
   return (
     <Suspense
       fallback={
-        <div className="container-x py-16 text-center">
-          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-navy border-t-transparent"></div>
-          <p className="mt-4 text-sm text-ink-mute">Loading search results...</p>
+        <div className="min-h-screen bg-white">
+          <div className="flex h-[340px] items-center justify-center bg-navy">
+            <p className="text-sm text-white/85">Loading search results...</p>
+          </div>
         </div>
       }
     >

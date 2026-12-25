@@ -5,6 +5,8 @@ import { siteConfig } from "@/lib/site-config";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { FloatingActions } from "@/components/floating-actions";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -14,25 +16,6 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: [
-    "Homzcare Dubai",
-    "HomeCare Dubai",
-    "Villa AC maintenance Dubai",
-    "AC maintenance Dubai Springs",
-    "AC maintenance Jumeirah Golf Estates",
-    "AC maintenance Dubai Hills Estate",
-    "AC maintenance Al Barsha villas",
-    "AC maintenance Palm Jumeirah villas",
-    "AC maintenance Jumeirah Beach Residence villas",
-    "Villa deep cleaning Dubai",
-    "Cleaning company Dubai Springs",
-    "Smart home automation Dubai villas",
-    "CCTV installation Dubai villas",
-    "Villa maintenance Dubai",
-    "Electrician Dubai villas",
-    "Plumber Dubai villas",
-    "Handyman Dubai villas",
-  ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -61,6 +44,12 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: ["/og-image.jpg"],
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
+  },
   robots: {
     index: true,
     follow: true,
@@ -75,6 +64,8 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
     ],
@@ -85,7 +76,7 @@ export const metadata: Metadata = {
   },
 };
 
-import { Montserrat, IBM_Plex_Sans, Inter, Cormorant_Garamond, Bitter, Raleway, Newsreader, Epilogue, Oswald, Source_Serif_4, Archivo_Narrow, Tenor_Sans, Bubblegum_Sans } from "next/font/google";
+import { Montserrat, Inter, Cormorant_Garamond, Bitter, Raleway, Newsreader, Epilogue, Oswald, Source_Serif_4, Bubblegum_Sans } from "next/font/google";
 import { RevealObserver } from "@/components/reveal-observer";
 
 const montserrat = Montserrat({
@@ -93,13 +84,6 @@ const montserrat = Montserrat({
   display: "swap",
   variable: "--font-montserrat",
   weight: ["300", "400", "500", "600", "700", "800", "900"],
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-ibm-plex",
-  weight: ["400", "500", "600"],
 });
 
 const inter = Inter({
@@ -159,20 +143,6 @@ const sourceSerif4 = Source_Serif_4({
   weight: ["400", "500", "600", "700"],
 });
 
-const archivoNarrow = Archivo_Narrow({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-archivo-narrow",
-  weight: ["400", "500", "600", "700"],
-});
-
-const tenorSans = Tenor_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-tenor-sans",
-  weight: ["400"],
-});
-
 const bubblegumSans = Bubblegum_Sans({
   subsets: ["latin"],
   display: "swap",
@@ -182,13 +152,15 @@ const bubblegumSans = Bubblegum_Sans({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${ibmPlexSans.variable} ${inter.variable} ${cormorantGaramond.variable} ${bitter.variable} ${raleway.variable} ${newsreader.variable} ${epilogue.variable} ${oswald.variable} ${sourceSerif4.variable} ${archivoNarrow.variable} ${tenorSans.variable} ${bubblegumSans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${montserrat.variable} ${inter.variable} ${cormorantGaramond.variable} ${bitter.variable} ${raleway.variable} ${newsreader.variable} ${epilogue.variable} ${oswald.variable} ${sourceSerif4.variable} ${bubblegumSans.variable}`}>
       <body className="bg-topo text-ink antialiased font-sans">
         <RevealObserver />
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <FloatingActions />
+        <CookieConsentBanner />
+        <ConsentAnalytics />
       </body>
     </html>
   );

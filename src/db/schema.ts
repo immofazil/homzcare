@@ -49,8 +49,8 @@ export const leads = pgTable(
     sourceIdx: index("leads_source_idx").on(table.source),
     statusIdx: index("leads_status_idx").on(table.status),
     createdAtIdx: index("leads_created_at_idx").on(table.createdAt),
+    ipHashIdx: index("leads_ip_hash_idx").on(table.ipHash),
   })
 );
 
 export type Lead = typeof leads.$inferSelect;
-export type NewLead = typeof leads.$inferInsert;

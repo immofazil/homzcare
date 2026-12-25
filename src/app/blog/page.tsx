@@ -1,36 +1,36 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
-import { blogPosts } from "@/lib/data";
+import { blogPosts } from "@/lib/blog-posts";
 import { JsonLd, breadcrumbSchema, localBusinessSchema } from "@/components/json-ld";
 import { BlogHero } from "@/components/blog/BlogHero";
 import { BlogClient } from "./blog-client";
 
 export const metadata: Metadata = {
-  title: "Blog - Smart Home, AC Maintenance and Villa Care Guides",
+  title: "Dubai Villa Maintenance & Smart Home Guides",
   description:
-    "Explore Homzcare's editorial guides on AC maintenance, water tank disinfection, DEWA electrical safety, smart home automation, villa painting, and SIRA CCTV security in Dubai.",
+    "Practical Dubai villa guides on AC maintenance, water tank cleaning, DEWA electrical safety, smart home automation, painting, and CCTV.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog - Smart Home, AC Maintenance and Villa Care Guides",
+    title: "Dubai Villa Maintenance & Smart Home Guides",
     description:
-      "Practical guides for AC maintenance, water tank cleaning, electrical safety, smart home automation, and SIRA CCTV security across Dubai.",
+      "Practical Dubai villa guides on AC maintenance, water tank cleaning, DEWA electrical safety, smart home automation, painting, and CCTV.",
     url: `${siteConfig.url}/blog`,
     siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.url}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Homzcare Blog - Dubai Home Maintenance & Engineering Guides",
+        url: `${siteConfig.url}/generated/hero-blog.jpg`,
+        width: 1344,
+        height: 756,
+        alt: "Homzcare Dubai Villa Care Guides",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog - Smart Home, AC Maintenance and Villa Care Guides",
+    title: "Dubai Villa Maintenance & Smart Home Guides",
     description:
-      "Practical guides for AC maintenance, water tank cleaning, electrical safety, smart home, and CCTV in Dubai.",
-    images: [`${siteConfig.url}/og-image.jpg`],
+      "Practical Dubai villa guides on AC maintenance, water tank cleaning, DEWA electrical safety, smart home automation, painting, and CCTV.",
+    images: [`${siteConfig.url}/generated/hero-blog.jpg`],
   },
 };
 

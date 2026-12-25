@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
 import { HiStar } from "react-icons/hi2";
 
@@ -48,52 +47,6 @@ function PartialStarIcon({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-export interface ComparisonItem {
-  id: number;
-  topic: string;
-  usual: string;
-  homzcare: string;
-  proof: string;
-}
-
-export const comparisons: ComparisonItem[] = [
-  {
-    id: 1,
-    topic: "Arrival",
-    usual: "Sometime between 9 and 5.",
-    homzcare: "A set arrival window and a WhatsApp update before our van pulls up.",
-    proof: "Live updates",
-  },
-  {
-    id: 2,
-    topic: "Price",
-    usual: "We will tell you once we open it up.",
-    homzcare: "An itemized written quote approved by you before any work begins.",
-    proof: "Fixed upfront",
-  },
-  {
-    id: 3,
-    topic: "Who shows up",
-    usual: "Whoever is free that day.",
-    homzcare: "DEWA and SIRA licensed technicians who protect your floors and furniture first.",
-    proof: "Licensed crew",
-  },
-  {
-    id: 4,
-    topic: "After the job",
-    usual: "Call us if it happens again.",
-    homzcare: "A 14-day workmanship warranty, with free return visits if anything needs adjusting.",
-    proof: "14-day warranty",
-  },
-  {
-    id: 5,
-    topic: "Emergencies",
-    usual: "Earliest slot is tomorrow morning.",
-    homzcare: "A senior technician dispatched in 30 to 45 minutes, day or night.",
-    proof: "24/7 dispatch",
-  },
-];
-
 export function WhyHomzCare({ className = "" }: { className?: string }) {
   return (
     <section
@@ -115,7 +68,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
             {/* Selectable Decorative Echo Rows */}
             <div
               aria-hidden="true"
-              className="reveal delay-100 hidden sm:flex flex-col items-center -mt-1 md:-mt-2 relative z-10"
+              className="reveal delay-100 flex flex-col items-center -mt-1 md:-mt-2 relative z-10"
             >
               <span className="text-[clamp(3.3rem,11.8vw,8.4rem)] font-black uppercase tracking-[-0.045em] leading-[0.86] text-[#10254D]/[0.08]">
                 Why Us?
@@ -125,8 +78,10 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
               </span>
             </div>
 
+            {/* Phones: statement left, photo right, as on desktop. From sm up both are absolutely placed. */}
+            <div className="mt-6 sm:mt-0 flex items-start justify-between gap-4">
             {/* Left Flanking Statement */}
-            <div className="reveal-left delay-150 mt-6 sm:mt-0 sm:absolute sm:left-0 sm:top-[36%] z-20 max-w-[215px]">
+            <div className="reveal-left delay-150 sm:absolute sm:left-0 sm:top-[36%] z-20 max-w-[215px]">
               <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.03em] leading-[1.35] text-[#10254D]">
                 We combine
                 <br />
@@ -137,7 +92,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
             </div>
 
             {/* Right Overlapping Photo Tile + Caption */}
-            <div className="reveal-right delay-150 mt-6 sm:mt-0 sm:absolute sm:-right-4 md:-right-10 lg:-right-16 sm:top-[16%] z-20 flex flex-row sm:flex-col items-center sm:items-end gap-4 sm:gap-2.5">
+            <div className="reveal-right delay-150 sm:absolute sm:-right-4 md:-right-10 lg:-right-16 sm:top-[16%] z-20 flex flex-col items-end gap-2.5">
               <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden shadow-[0_18px_40px_-18px_rgba(16,37,77,0.42)] bg-white shrink-0 transition-transform duration-300 hover:-translate-y-1">
                 <Image
                   src="/why/poster-inspect.jpg"
@@ -147,13 +102,14 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
                   className="object-cover object-right"
                 />
               </div>
-              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.03em] leading-[1.3] text-[#10254D] sm:text-right max-w-[165px]">
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.03em] leading-[1.3] text-[#10254D] text-right max-w-[165px]">
                 Fixed quote
                 <br />
                 before work
                 <br />
                 begins
               </p>
+            </div>
             </div>
           </div>
         </div>
@@ -168,7 +124,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
           {/* 3 x 2 Asymmetric Poster Grid (with Seam-Bridging Photo at Top-Left) */}
           <div className="relative max-w-[820px] mx-auto">
             {/* Seam-Bridging Photo Tile (Overlapping White Zone, Strip, and ONLY the empty corner of Card 1) */}
-            <div className="reveal-scale hidden md:block absolute -top-[194px] -left-[162px] lg:-top-[238px] lg:-left-[210px] z-30 w-52 h-52 lg:w-64 lg:h-64 rounded-2xl overflow-hidden shadow-[0_20px_44px_-18px_rgba(16,37,77,0.45)] bg-white transition-transform duration-300 hover:-translate-y-1">
+            <div className="reveal-scale sm:hidden md:block absolute -top-[136px] left-0 md:-top-[194px] md:-left-[162px] lg:-top-[238px] lg:-left-[210px] z-30 w-36 h-36 md:w-52 md:h-52 lg:w-64 lg:h-64 rounded-2xl overflow-hidden shadow-[0_20px_44px_-18px_rgba(16,37,77,0.45)] bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src="/why/poster-plan.jpg"
                 alt="Villa floor plan, keys, level, and hard hat prepared before maintenance work"
@@ -178,9 +134,9 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-5">
               {/* Slot 1: Navy */}
-              <article className="reveal delay-75 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
+              <article className="reveal delay-75 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
                 <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-white text-balance md:min-h-[54px]">
                   On-time arrival and live alerts
                 </h3>
@@ -190,7 +146,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
               </article>
 
               {/* Slot 2: White */}
-              <article className="reveal delay-150 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
+              <article className="reveal delay-150 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
                 <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-[#10254D] text-balance md:min-h-[54px]">
                   Fixed written quote
                 </h3>
@@ -200,7 +156,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
               </article>
 
               {/* Slot 3: Navy */}
-              <article className="reveal delay-200 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
+              <article className="reveal delay-200 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 sm:min-h-[236px] flex flex-col justify-start bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
                 <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-white text-balance md:min-h-[54px]">
                   Licensed villa technicians
                 </h3>
@@ -210,7 +166,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
               </article>
 
               {/* Slot 4: White */}
-              <article className="reveal delay-150 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
+              <article className="reveal delay-150 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
                 <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-[#10254D] text-balance md:min-h-[54px]">
                   14-day workmanship warranty
                 </h3>
@@ -220,7 +176,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
               </article>
 
               {/* Slot 5: Navy Google Reviews */}
-              <article className="reveal delay-250 rounded-2xl p-6 sm:p-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-between bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
+              <article className="reveal delay-250 rounded-2xl p-6 sm:p-7 sm:min-h-[236px] flex flex-col justify-between bg-[#10254D] text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.45)]">
                 <div className="inline-flex items-center gap-2 self-start">
                   <GoogleGIcon className="h-4 w-4 shrink-0" />
                   <span className="font-raleway text-[11px] font-bold uppercase tracking-[0.08em] text-white/90">
@@ -255,7 +211,7 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
               </article>
 
               {/* Slot 6: White */}
-              <article className="reveal delay-300 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 min-h-[215px] sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
+              <article className="reveal delay-300 rounded-2xl pt-8 sm:pt-9 pb-6 sm:pb-7 px-6 sm:px-7 sm:min-h-[236px] flex flex-col justify-start bg-white border border-[#10254D]/10 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-16px_rgba(16,37,77,0.22)]">
                 <h3 className="font-bitter text-[21px] sm:text-[22px] font-bold tracking-tight leading-[1.22] text-[#10254D] text-balance md:min-h-[54px]">
                   24/7 emergency dispatch
                 </h3>

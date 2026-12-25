@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
-import { blogPosts } from "@/lib/data";
+import { blogPosts } from "@/lib/blog-posts";
 import { ServicesCarousel } from "@/components/ServicesCarousel";
 import { WhyHomzCare } from "@/sections/WhyHomzCare";
 import { HomeContactCard } from "@/components/HomeContactCard";
@@ -11,23 +11,25 @@ import { CustomerReviews } from "@/components/CustomerReviews";
 import { HiStar, HiOutlineArrowRight } from "react-icons/hi2";
 import {
   JsonLd,
-  breadcrumbSchema,
   faqSchema,
   localBusinessSchema,
   organizationSchema,
+  websiteSchema,
 } from "@/components/json-ld";
 
 export const dynamic = "force-static";
 
-const homeTitle = "Homzcare Dubai - AC Maintenance, Cleaning and Smart Home Services";
+const homeTitle = "Homzcare Dubai | Villa AC, Smart Home & Property Maintenance";
+const homeDescription =
+  "Licensed villa AC maintenance, deep cleaning, smart home automation, SIRA-aligned CCTV, and 24/7 MEP support across 16 Dubai villa communities.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
-  description: siteConfig.description,
+  description: homeDescription,
   alternates: { canonical: "/" },
   openGraph: {
     title: homeTitle,
-    description: siteConfig.description,
+    description: homeDescription,
     url: siteConfig.url,
     siteName: siteConfig.name,
     images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }],
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: homeTitle,
-    description: siteConfig.description,
+    description: homeDescription,
     images: [siteConfig.ogImage],
   },
 };
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
 const heroFAQs = [
   {
     q: "Are you licensed in Dubai?",
-    a: "Yes. Homzcare (HomeCare Dubai) is a licensed technical services company focused exclusively on private villas across Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.",
+    a: "Yes. Homzcare is a licensed technical services company focused exclusively on private villas across Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.",
   },
   {
     q: "Do you service apartments or only villas?",
@@ -56,14 +58,6 @@ const heroFAQs = [
     a: "We provide fixed written quotes after a quick phone or site assessment. Work never starts without your explicit approval.",
   },
 ];
-
-function briefSentence(text: string): string {
-  const firstPeriod = text.indexOf(".");
-  if (firstPeriod > 20 && firstPeriod < 140) {
-    return text.slice(0, firstPeriod + 1);
-  }
-  return text.length > 125 ? `${text.slice(0, 122).trimEnd()}...` : text;
-}
 
 function HeroPartialStarIcon({ fillPercent = 80 }: { fillPercent?: number }) {
   const clipId = `hero-star-partial-${fillPercent}`;
@@ -101,9 +95,9 @@ export default function HomePage() {
     <>
       <JsonLd
         data={[
+          websiteSchema(),
           organizationSchema(),
-          localBusinessSchema({ includeAggregateRating: true }),
-          breadcrumbSchema([{ name: "Home", url: siteConfig.url }]),
+          localBusinessSchema(),
           faqSchema(heroFAQs),
         ]}
       />
@@ -111,12 +105,14 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative bg-navy text-white py-12 sm:py-16 lg:py-16 min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] flex items-center overflow-x-clip">
         <div className="absolute inset-0 overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: "url('/generated/hero-home.jpg')",
-            }}
-            aria-hidden="true"
+          <Image
+            src="/generated/hero-home.jpg"
+            alt="Private luxury Dubai villa serviced by Homzcare"
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-navy-dark/80" aria-hidden="true" />
         </div>
@@ -130,7 +126,7 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="hero-reveal anim-delay-100 font-inter mt-5 text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed">
-                Licensed HomeCare and smart home technical services exclusively for Dubai villas. Reliable AC maintenance, villa cleaning, CCTV security, and 24/7 care in Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.
+                Licensed property care and smart home technical services exclusively for Dubai villas. Reliable AC maintenance, villa cleaning, CCTV security, and 24/7 care in Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.
               </p>
               <div className="hero-reveal anim-delay-200 mt-8 flex flex-col sm:flex-row gap-3.5">
                 <Link href="/contact" className="btn btn-primary !py-3.5 !px-6 text-base shadow-md">

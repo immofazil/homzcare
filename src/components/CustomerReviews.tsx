@@ -23,7 +23,7 @@ const REVIEWS: ReviewItem[] = [
     author: "Nadia Haddad",
     location: "Dubai Springs",
     quote:
-      "Their HomeCare technicians completed a full villa deep clean, water tank sanitization, and electrical safety check in one coordinated visit. Surfaces were protected throughout and zero mess was left behind.",
+      "Their Homzcare technicians completed a full villa deep clean, water tank sanitization, and electrical safety check in one coordinated visit. Surfaces were protected throughout and zero mess was left behind.",
     rating: 5,
   },
   {

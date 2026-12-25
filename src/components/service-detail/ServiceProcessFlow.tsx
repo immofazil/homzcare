@@ -157,11 +157,11 @@ export function ServiceProcessFlow({ steps }: ServiceProcessFlowProps) {
       </div>
 
       {/* Mobile & Tablet Clean Stacked / 2-Column Reflow */}
-      <ol className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-6 list-none p-0 m-0">
+      <ol className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-0 sm:gap-6 list-none p-0 m-0">
         {items.map((step, idx) => (
           <li key={step.step} className="reveal">
             <div
-              className={`relative h-full border border-[#B7C6D9]/80 ${MOBILE_RADIUS[idx % 4]} px-7 py-7`}
+              className={`relative sm:h-full border border-[#B7C6D9]/80 ${MOBILE_RADIUS[idx % 4]} px-7 py-7`}
               style={{ backgroundColor: MASTER_BLOBS[idx % 4].fill }}
             >
               <h3 className="font-heading text-lg font-bold text-[#10254D] leading-snug">
@@ -171,6 +171,24 @@ export function ServiceProcessFlow({ steps }: ServiceProcessFlowProps) {
                 {step.description}
               </p>
             </div>
+            {/* Phone connector, matching the desktop S-flow arrows */}
+            {idx < items.length - 1 && (
+              <svg
+                viewBox="0 0 80 48"
+                fill="none"
+                className={`sm:hidden block mx-auto h-12 w-20 ${idx % 2 ? "-scale-x-100" : ""}`}
+                aria-hidden="true"
+              >
+                <circle cx="24" cy="5" r="4" fill="#70849E" />
+                <path
+                  d="M 24 5 C 24 28, 56 18, 56 43 M 49 36 L 56 44 L 63 36"
+                  stroke="#70849E"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
           </li>
         ))}
       </ol>

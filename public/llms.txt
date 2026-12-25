@@ -1,34 +1,82 @@
-# Homzcare Smart Home Technical Services (HomeCare Dubai)
+# Homzcare
 
-> We Make Your Home Smarter. Licensed AC maintenance, villa deep cleaning, smart home automation, CCTV surveillance, electrical, plumbing, and 24-hour technical maintenance exclusively for private villas in Dubai, UAE.
+> We Make Your Home Smarter. Licensed villa AC maintenance, deep cleaning, smart home automation, SIRA-aligned CCTV, electrical, plumbing, and 24/7 MEP support for private villas in Dubai, UAE.
 
 ## Company Profile
 
-- Brand Name: Homzcare Smart Home Technical Services (HomeCare Dubai)
+- Brand Name: Homzcare
+- Legal Entity: Homzcare Smart Home Technical Services
 - Domain: https://www.homzcare.ae
 - Tagline: We Make Your Home Smarter. Your home, our care.
-- Customer Rating: 4.9 out of 5 stars across 120+ verified Dubai reviews
 - Contact Person: Mr. Rizwan Nasir
 - Head Office: Office No. 1425, Tamani Arts, Business Bay, Dubai, United Arab Emirates
 - Landline Phone: +971 4 566 2215
 - Mobile and WhatsApp: +971 50 917 2163
 - Email: care@homzcare.ae
 - WhatsApp Direct Link: https://wa.me/971509172163
-- Operating Hours: Mon - Sat 8:00 AM - 9:00 PM, Sun 9:00 AM - 6:00 PM, 24-hour emergency support
+- Operating Hours: Mon - Sat 8:00 AM - 9:00 PM, Sun 9:00 AM - 6:00 PM, 24/7 emergency support available
 
-## Core Services in Dubai
+## Key Facts
 
-1. AC Maintenance and Energy Management Dubai - Preventative AC servicing, emergency AC breakdown repairs, deep coil pressure sanitization, AC duct cleaning, refrigerant gas top-ups, and smart thermostat integration (Nest, Ecobee, Honeywell) for lower DEWA bills.
-2. Villa Cleaning and Maintenance Support Dubai - Full villa deep cleaning, water tank sanitization, customized Annual Maintenance Contracts (AMCs), electrical diagnostics, plumbing leak repairs, and handyman services.
-3. Smart Home Automation Dubai - Unified whole-home automation connecting lighting, climate, motorized curtains, security sensors, Apple HomeKit, Google Home, and Amazon Alexa.
-4. CCTV Surveillance Dubai - 4K IP security cameras, continuous NVR recording, full-color night vision, AI human detection, video doorbells, and encrypted mobile remote viewing.
-5. Smart Lighting Dubai - Custom architectural smart switches, dimmers, automated scenes, circadian schedules, and voice control.
-6. Access Control Dubai - Keyless biometric fingerprint smart door locks, RFID keypads, smart video doorbells, and remote mobile unlock.
-7. Audio and Video Solutions Dubai - Multi-room audio distribution (Sonos, Denon), architectural ceiling speakers, home cinema Dolby Atmos, and 4K AV switching.
+- Homzcare services private villas in Dubai.
+- Homzcare does not service apartments.
+- Homzcare operates from Business Bay, Dubai, United Arab Emirates.
+- Homzcare provides fixed written estimates before work starts.
+- Homzcare dispatches technicians across 16 Dubai villa communities.
+- Homzcare provides 24/7 emergency technical support for villas in Dubai.
+- Homzcare delivers licensed AC maintenance, deep cleaning, water tank sanitization, smart home automation, CCTV surveillance, access control, audio and video solutions, electrical, and plumbing services.
+
+## Core Services
+
+- [CCTV & Surveillance](https://www.homzcare.ae/services/cctv-surveillance): 4K IP security cameras, continuous NVR recording, full-color night vision, AI human detection, video doorbells, and encrypted mobile remote viewing.
+- [Smart Lighting](https://www.homzcare.ae/services/smart-lighting): Architectural smart switches, dimmers, automated scenes, circadian schedules, and voice control.
+- [Access Control](https://www.homzcare.ae/services/access-control): Keyless biometric fingerprint smart door locks, RFID keypads, smart video doorbells, and remote mobile unlock.
+- [Home Automation](https://www.homzcare.ae/services/home-automation): Unified whole-home automation connecting lighting, climate, motorized curtains, security sensors, Apple HomeKit, Google Home, and Amazon Alexa.
+- [AC & Energy Management](https://www.homzcare.ae/services/ac-energy-management): Preventative AC servicing, emergency AC breakdown repairs, deep coil pressure sanitization, AC duct cleaning, refrigerant gas top-ups, and smart thermostat integration.
+- [Audio & Video Solutions](https://www.homzcare.ae/services/audio-video-solutions): Multi-room audio distribution (Sonos, Denon), architectural ceiling speakers, Dolby Atmos home cinema, and 4K AV switching.
+- [Maintenance & Support](https://www.homzcare.ae/services/maintenance-support): Villa deep cleaning, water tank sanitization, customized Annual Maintenance Contracts (AMCs), electrical diagnostics, plumbing leak repairs, and 24/7 handyman support.
 
 ## Villa Service Areas in Dubai
 
-Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence (JBR), Dubai Hills Estate, Al Barsha Villas, and Palm Jumeirah. Homzcare focuses exclusively on private villas and does not service apartments.
+Homzcare serves private villas in the following 16 Dubai villa communities:
+
+1. Dubai Springs
+2. Jumeirah Golf Estates
+3. Jumeirah Beach Residence (JBR)
+4. Dubai Hills Estate
+5. Al Barsha Villas
+6. Palm Jumeirah
+7. Dubai Science Park
+8. Emirates Hills
+9. The Meadows
+10. The Lakes
+11. Jumeirah Park
+12. Jumeirah Islands
+13. Arabian Ranches
+14. Umm Suqeim
+15. Jumeirah
+16. Al Wasl
+
+## Technical Guides
+
+- [How to Choose a CCTV System for Your Dubai Villa](https://www.homzcare.ae/blog/how-to-choose-cctv-system-dubai-villa)
+- [Annual Home Maintenance Checklist for UAE Residents](https://www.homzcare.ae/blog/annual-home-maintenance-checklist-uae)
+- [Smart Home Upgrades That Add Value to Your Property](https://www.homzcare.ae/blog/smart-home-upgrades-that-add-value)
+- [Why Your Dubai Villa Has Wi-Fi Dead Zones (And How to Fix It)](https://www.homzcare.ae/blog/wifi-dead-zones-dubai-villas)
+- [AC Maintenance Before Summer: A Dubai Homeowner's Guide](https://www.homzcare.ae/blog/ac-maintenance-before-summer-dubai)
+- [What to Look for When Hiring a Handyman in Dubai](https://www.homzcare.ae/blog/what-to-look-for-hiring-handyman-dubai)
+- [Villa Water Tank Cleaning & Disinfection Guide for Dubai Families](https://www.homzcare.ae/blog/villa-water-tank-cleaning-guide-dubai)
+- [DEWA Electrical Safety & DB Load Balancing Guide for Dubai Villas](https://www.homzcare.ae/blog/dewa-electrical-safety-db-guide-dubai)
+- [Interior & Exterior Villa Painting Guide for Dubai's Summer Climate](https://www.homzcare.ae/blog/villa-painting-weatherproofing-guide-dubai)
+
+## Site Pages
+
+- [Home](https://www.homzcare.ae/)
+- [About Homzcare](https://www.homzcare.ae/about)
+- [Services](https://www.homzcare.ae/services)
+- [Areas We Serve](https://www.homzcare.ae/areas-we-serve)
+- [Blog](https://www.homzcare.ae/blog)
+- [Contact](https://www.homzcare.ae/contact)
 
 ## Five Core Promises
 
@@ -36,7 +84,7 @@ Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence (JBR), Dubai Hill
 2. Quality Work: Skilled technicians, top-tier results.
 3. Transparent Pricing: No hidden fees, clear written estimates.
 4. Satisfaction Guaranteed: We get it right, or we fix it.
-5. Always-On Emergency Support: Fast dispatch across Dubai communities.
+5. Always-On Emergency Support: Fast dispatch across Dubai villa communities.
 
 ## Direct Contact
 

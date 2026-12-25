@@ -1,4 +1,3 @@
-import React from "react";
 
 interface VisitStep {
   num: string;
@@ -41,7 +40,9 @@ export function HowItWorksSteps() {
       {visitSteps.map((step, idx) => (
         <li
           key={step.num}
-          className={`reveal ${delays[idx] ?? ""} group flex flex-col items-start`}
+          className={`reveal ${delays[idx] ?? ""} group flex flex-col items-start ${
+            idx % 2 === 1 ? "max-sm:items-end max-sm:text-right" : ""
+          }`}
         >
           {/* Crisp Hexagonal Numeral Badge */}
           <div className="relative h-20 w-[72px] mb-5 flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-1">

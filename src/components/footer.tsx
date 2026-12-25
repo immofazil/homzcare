@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/lib/data";
+import { CookiePreferencesButton } from "@/components/CookieConsentBanner";
 import { CTASection } from "@/components/sections";
 
 export function Footer() {
@@ -112,6 +113,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-green transition-colors">Privacy</Link>
             <Link href="/terms-conditions" className="hover:text-green transition-colors">Terms</Link>
+            <CookiePreferencesButton />
             <span>Dubai, UAE</span>
           </div>
         </div>

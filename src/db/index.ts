@@ -1,35 +1,53 @@
-import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
+import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+
+type DbInstance = ReturnType<typeof drizzle>;
 
 const globalForDb = globalThis as typeof globalThis & {
   __arenaNextJsPostgresqlPool?: Pool;
-  __arenaNextJsPostgresqlDb?: NodePgDatabase;
+  __arenaNextJsPostgresqlDb?: DbInstance;
 };
 
-export function getPool(): Pool | null {
+function getPool(): Pool {
+  if (globalForDb.__arenaNextJsPostgresqlPool) {
+    return globalForDb.__arenaNextJsPostgresqlPool;
+  }
+
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) {
-    return null;
+    throw new Error("DATABASE_URL is required");
   }
 
-  if (!globalForDb.__arenaNextJsPostgresqlPool) {
-    globalForDb.__arenaNextJsPostgresqlPool = new Pool({
-      connectionString: databaseUrl,
-    });
-  }
+  const createdPool = new Pool({
+    connectionString: databaseUrl,
+    max: 10,
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 5_000,
+  });
 
-  return globalForDb.__arenaNextJsPostgresqlPool;
+  globalForDb.__arenaNextJsPostgresqlPool = createdPool;
+  return createdPool;
 }
 
-export function getDb(): NodePgDatabase | null {
-  const existingPool = getPool();
-  if (!existingPool) {
-    return null;
-  }
-
+function getDb(): DbInstance {
   if (!globalForDb.__arenaNextJsPostgresqlDb) {
-    globalForDb.__arenaNextJsPostgresqlDb = drizzle(existingPool);
+    globalForDb.__arenaNextJsPostgresqlDb = drizzle(getPool());
   }
-
   return globalForDb.__arenaNextJsPostgresqlDb;
 }
+
+export const pool: Pool = new Proxy({} as Pool, {
+  get(_target, prop) {
+    const instance = getPool();
+    const value = Reflect.get(instance, prop, instance);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});
+
+export const db: DbInstance = new Proxy({} as DbInstance, {
+  get(_target, prop) {
+    const instance = getDb();
+    const value = Reflect.get(instance, prop, instance);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});

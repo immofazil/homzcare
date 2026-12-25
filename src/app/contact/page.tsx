@@ -11,31 +11,31 @@ import {
 import { ContactFaq, type ContactFaqItem } from "./ContactFaq";
 
 export const metadata: Metadata = {
-  title: "Contact Us - Free Quotation via WhatsApp, Phone or Email",
+  title: "Contact Homzcare for Dubai Villa Quotes",
   description:
-    "Contact Homzcare in Dubai via WhatsApp, Phone, or Email for a free quotation on AC maintenance, smart home automation, CCTV, electrical, plumbing, and villa care.",
+    "Contact Homzcare by WhatsApp, phone, or email for free fixed quotes on Dubai villa AC maintenance, deep cleaning, smart home, and CCTV.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact Us - Free Quotation via WhatsApp, Phone or Email",
+    title: "Contact Homzcare for Dubai Villa Quotes",
     description:
-      "Reach Homzcare via WhatsApp, Phone, or Email for a free, no-obligation quotation and same-day dispatch across Dubai.",
+      "Contact Homzcare by WhatsApp, phone, or email for free fixed quotes on Dubai villa AC maintenance, deep cleaning, smart home, and CCTV.",
     url: `${siteConfig.url}/contact`,
     siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.url}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Homzcare Smart Home Technical Services Dubai - Contact Us",
+        url: `${siteConfig.url}/generated/hero-blog.jpg`,
+        width: 1344,
+        height: 756,
+        alt: "Contact Homzcare Dubai",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Us - Free Quotation via WhatsApp, Phone or Email",
+    title: "Contact Homzcare for Dubai Villa Quotes",
     description:
-      "Contact Homzcare via WhatsApp, Phone, or Email for a free quotation across Dubai.",
-    images: [`${siteConfig.url}/og-image.jpg`],
+      "Contact Homzcare by WhatsApp, phone, or email for free fixed quotes on Dubai villa AC maintenance, deep cleaning, smart home, and CCTV.",
+    images: [`${siteConfig.url}/generated/hero-blog.jpg`],
   },
 };
 

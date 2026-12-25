@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { HiOutlineChevronDown } from "react-icons/hi2";
 
 export interface ContactFaqItem {

@@ -6,24 +6,31 @@ import { JsonLd, breadcrumbSchema, localBusinessSchema } from "@/components/json
 import { HiCheck, HiOutlinePhone } from "react-icons/hi2";
 
 export const metadata: Metadata = {
-  title: "Services - AC Maintenance, Cleaning and Smart Home Solutions",
+  title: "Dubai Villa AC, Smart Home & CCTV Services",
   description:
-    "Explore Homzcare's 7 licensed technical services in Dubai: AC maintenance and duct cleaning, residential deep cleaning, smart home automation, CCTV surveillance, smart lighting, access control, and 24/7 maintenance across Palm Jumeirah and Dubai Springs.",
+    "Explore 7 licensed Dubai villa services: AC maintenance, deep cleaning, smart home automation, lighting, CCTV, access control, and 24/7 care.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Services - AC Maintenance, Cleaning and Smart Home Solutions",
+    title: "Dubai Villa AC, Smart Home & CCTV Services",
     description:
-      "Licensed AC maintenance, residential and deep cleaning, smart home automation, CCTV surveillance, and 24/7 property care across Palm Jumeirah, Dubai Springs, and Dubai.",
+      "Explore 7 licensed Dubai villa services: AC maintenance, deep cleaning, smart home automation, lighting, CCTV, access control, and 24/7 care.",
     url: `${siteConfig.url}/services`,
     siteName: siteConfig.name,
-    images: [{ url: `${siteConfig.url}/og-image.jpg`, width: 1200, height: 630, alt: "Homzcare Technical Services Dubai" }],
+    images: [
+      {
+        url: `${siteConfig.url}/generated/hero-services.jpg`,
+        width: 1344,
+        height: 756,
+        alt: "Homzcare Dubai Villa Services",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services - AC Maintenance, Cleaning and Smart Home Solutions",
+    title: "Dubai Villa AC, Smart Home & CCTV Services",
     description:
-      "Licensed AC maintenance, residential cleaning, smart home automation, and CCTV security across Dubai.",
-    images: [`${siteConfig.url}/og-image.jpg`],
+      "Explore 7 licensed Dubai villa services: AC maintenance, deep cleaning, smart home automation, lighting, CCTV, access control, and 24/7 care.",
+    images: [`${siteConfig.url}/generated/hero-services.jpg`],
   },
 };
 

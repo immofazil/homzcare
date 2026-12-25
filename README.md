@@ -4,16 +4,13 @@ A modern, high-performance, and SEO-optimized web application for **Homzcare Sma
 
 - **Website:** [https://www.homzcare.ae](https://www.homzcare.ae)
 - **Tech Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Drizzle ORM · PostgreSQL
-- **Key Features:**
-  - Interactive Smart Trust Constellation HUD
-  - Real-time Global Search Overlay (Services, Areas, Guides) with keyboard shortcuts (`Cmd+K` / `/` / `Esc`)
-  - Dynamic 7 Core Services Strip Carousel with fluid drag and navigation
-  - Comprehensive Areas We Serve directory (9+ Dubai communities)
-  - Interactive Services Accordion with visual preview showcase
-  - Lead capture form with anti-spam protection, rate limiting, and webhook integration
-  - Rich JSON-LD Structured Data (Organization, LocalBusiness, Service, FAQPage, BreadcrumbList, Article)
-  - AI Crawler optimization manifest (`llms.txt`)
-  - Full mobile responsiveness with tactile micro-interactions and high-contrast accessibility
+- **What it includes:**
+  - Pages for 7 services, 16 villa areas, 9 guides, about, contact and legal
+  - One search behind both the header dropdown and `/search`, covering full article text
+  - Google and AI search basics: sitemap, robots, structured business data, `llms.txt`
+  - Cookie consent, with Google Analytics loading only after a visitor accepts
+  - Lead API with rate limiting (`/api/leads`). No page shows an enquiry form at the moment
+- **SEO plan and launch steps:** [SEO.md](SEO.md)
 
 ---
 
@@ -77,17 +74,16 @@ homzcare/
 ├── src/
 │   ├── app/                 # Next.js App Router (pages, api routes, sitemap, robots)
 │   │   ├── about/           # About Us page
-│   │   ├── areas-we-serve/  # Areas directory & dynamic community hubs
+│   │   ├── areas-we-serve/  # Areas directory
 │   │   ├── blog/            # Blog index & dynamic articles
 │   │   ├── contact/         # Contact & instant quote page
 │   │   ├── services/        # Services directory & dynamic service detail pages
 │   │   ├── thank-you/       # Submission confirmation page
 │   │   └── api/             # API routes (/api/contact, /api/leads, etc.)
-│   ├── components/          # Reusable UI components & HUD widgets
+│   ├── components/          # Reusable UI components
 │   ├── db/                  # Drizzle ORM database schema & client configuration
-│   ├── hooks/               # Custom React hooks (e.g. useGlobalFormRateLimit)
-│   ├── lib/                 # Site configuration, constants, and structured data
-│   └── sections/            # Page-specific sections (WhyHomzCare, AreasWeServe, etc.)
+│   ├── lib/                 # Site settings, services, areas, articles and search
+│   └── sections/            # Page-specific sections (WhyHomzCare)
 ├── .env.example             # Environment variable template
 ├── .gitignore               # Git ignore rules
 ├── package.json             # Dependencies and build scripts

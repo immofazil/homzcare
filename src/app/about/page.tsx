@@ -13,31 +13,31 @@ import {
 } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "About Us | Licensed Technical Services in Dubai",
+  title: "About Homzcare | Dubai Villa Specialists",
   description:
-    "Homzcare (HomeCare Dubai) is a licensed technical services company providing AC maintenance, residential deep cleaning, smart home automation, CCTV security, and property maintenance across Palm Jumeirah, Dubai Springs, and all Dubai communities.",
+    "Homzcare is a licensed technical services team for Dubai villas, offering AC maintenance, deep cleaning, smart home automation, and CCTV.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Us | Licensed Technical Services in Dubai",
+    title: "About Homzcare | Dubai Villa Specialists",
     description:
-      "Licensed AC maintenance, residential cleaning, smart home automation, CCTV surveillance, and property maintenance across Palm Jumeirah, Dubai Springs, and Dubai.",
+      "Homzcare is a licensed technical services team for Dubai villas, offering AC maintenance, deep cleaning, smart home automation, and CCTV.",
     url: `${siteConfig.url}/about`,
     siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.url}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "About Us | Homzcare Dubai Licensed Technical Services",
+        url: `${siteConfig.url}/generated/hero-blog.jpg`,
+        width: 1344,
+        height: 756,
+        alt: "About Homzcare Dubai Villa Specialists",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Us | Licensed Technical Services in Dubai",
+    title: "About Homzcare | Dubai Villa Specialists",
     description:
-      "Licensed AC maintenance, residential cleaning, smart home automation, CCTV security, and property maintenance in Dubai.",
-    images: [`${siteConfig.url}/og-image.jpg`],
+      "Homzcare is a licensed technical services team for Dubai villas, offering AC maintenance, deep cleaning, smart home automation, and CCTV.",
+    images: [`${siteConfig.url}/generated/hero-blog.jpg`],
   },
 };
 

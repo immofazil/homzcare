@@ -1,38 +1,6 @@
-import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { type BlogPost } from "@/lib/data";
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-/**
- * Deterministic YYYY-MM-DD -> "Month Day, Year" formatter
- * Prevents SSR / client hydration mismatches across timezones & locales.
- */
-export function formatEditorialDate(isoDate: string): string {
-  const parts = isoDate.split("-");
-  if (parts.length !== 3) return isoDate;
-  const year = Number(parts[0]);
-  const monthIdx = Number(parts[1]) - 1;
-  const day = Number(parts[2]);
-  if (!Number.isFinite(year) || monthIdx < 0 || monthIdx > 11 || !Number.isFinite(day)) {
-    return isoDate;
-  }
-  return `${MONTHS[monthIdx]} ${day}, ${year}`;
-}
+import { type BlogPost } from "@/lib/blog-posts";
 
 export interface BlogCardProps {
   post: BlogPost;

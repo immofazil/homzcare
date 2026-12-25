@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
-import { blogPosts, blogBySlug } from "@/lib/data";
+import { blogPosts, blogBySlug } from "@/lib/blog-posts";
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema, localBusinessSchema } from "@/components/json-ld";
 import { BlogArticleLayout } from "@/components/BlogArticleLayout";
 
 type Params = { slug: string };
+
+// Unknown addresses return a real 404 instead of a page that says "not found" with status 200
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -22,7 +25,7 @@ export async function generateMetadata(
   const ogImage = post.featuredImage?.url || `${siteConfig.url}/og-image.jpg`;
 
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -37,8 +40,6 @@ export async function generateMetadata(
       images: [
         {
           url: ogImage,
-          width: 1200,
-          height: 630,
           alt: post.featuredImage?.alt || post.title,
         },
       ],
@@ -69,17 +70,15 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       <JsonLd
         data={[
           localBusinessSchema(),
-          articleSchema(
-            post.title,
-            post.excerpt,
+          articleSchema({
+            title: post.title,
+            description: post.excerpt,
             url,
-            post.publishDate,
-            post.author,
-            post.featuredImage.url,
-            post.modifiedDate,
-            post.category,
-            post.aboutArticle?.reviewedBy
-          ),
+            image: post.featuredImage.url,
+            publishDate: post.publishDate,
+            modifiedDate: post.modifiedDate,
+            category: post.category,
+          }),
           post.faqs && post.faqs.length > 0 ? faqSchema(post.faqs) : null,
           breadcrumbSchema([
             { name: "Home", url: siteConfig.url },

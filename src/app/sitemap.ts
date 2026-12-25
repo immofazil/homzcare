@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
-import { services, blogPosts } from "@/lib/data";
+import { services } from "@/lib/data";
+import { blogPosts } from "@/lib/blog-posts";
+
+const STATIC_LAST_MODIFIED = new Date("2026-12-25T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const staticPaths = [
     "",
     "/about",
@@ -16,13 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const staticEntries = staticPaths.map((p) => ({
     url: `${siteConfig.url}${p}`,
-    lastModified: now,
+    lastModified: STATIC_LAST_MODIFIED,
     changeFrequency: p === "" ? ("weekly" as const) : ("monthly" as const),
     priority: p === "" ? 1.0 : 0.8,
   }));
   const serviceEntries = services.map((s) => ({
     url: `${siteConfig.url}/services/${s.slug}`,
-    lastModified: now,
+    lastModified: STATIC_LAST_MODIFIED,
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));

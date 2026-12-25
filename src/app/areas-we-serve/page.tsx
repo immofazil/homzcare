@@ -7,24 +7,31 @@ import { AreaCard, type AreaItemData } from "@/components/area-card";
 import { HiOutlineArrowRight } from "react-icons/hi2";
 
 export const metadata: Metadata = {
-  title: "Villa Areas We Serve Across Dubai",
+  title: "Villa Service Areas Across 16 Dubai Districts",
   description:
-    "Homzcare (HomeCare Dubai) focuses exclusively on private villas, delivering licensed AC maintenance, villa deep cleaning, smart home automation, and SIRA CCTV security in Dubai Springs, Jumeirah Golf Estates, Jumeirah Beach Residence (JBR), Dubai Hills Estate, Al Barsha Villas, and Palm Jumeirah.",
+    "Licensed AC maintenance, deep cleaning, smart home automation, and CCTV across 16 Dubai villa communities including Palm Jumeirah and Springs.",
   alternates: { canonical: "/areas-we-serve" },
   openGraph: {
-    title: "Villa Areas We Serve Across Dubai",
+    title: "Villa Service Areas Across 16 Dubai Districts",
     description:
-      "Same-day AC maintenance, villa deep cleaning, and smart home services exclusively for villas in Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.",
+      "Licensed AC maintenance, deep cleaning, smart home automation, and CCTV across 16 Dubai villa communities including Palm Jumeirah and Springs.",
     url: `${siteConfig.url}/areas-we-serve`,
     siteName: siteConfig.name,
-    images: [{ url: `${siteConfig.url}/og-image.jpg`, width: 1200, height: 630, alt: "Homzcare Dubai Villa Service Coverage" }],
+    images: [
+      {
+        url: `${siteConfig.url}/generated/hero-areas.jpg`,
+        width: 1344,
+        height: 756,
+        alt: "Homzcare Dubai Villa Service Areas",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Villa Areas We Serve Across Dubai",
+    title: "Villa Service Areas Across 16 Dubai Districts",
     description:
-      "Dedicated villa AC maintenance, deep cleaning, and smart home services in Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha, and Palm Jumeirah.",
-    images: [`${siteConfig.url}/og-image.jpg`],
+      "Licensed AC maintenance, deep cleaning, smart home automation, and CCTV across 16 Dubai villa communities including Palm Jumeirah and Springs.",
+    images: [`${siteConfig.url}/generated/hero-areas.jpg`],
   },
 };
 

@@ -2,8 +2,7 @@
 
 import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { services, areas, blogPosts, type Service, type Area, type BlogPost } from "@/lib/data";
+import type { SiteSearchResults } from "@/lib/site-search";
 import {
   HiOutlineMagnifyingGlass,
   HiOutlineXMark,
@@ -23,12 +22,8 @@ interface SearchResultItem {
 const POPULAR_SEARCHES = [
   "CCTV & Surveillance",
   "Smart Lighting",
-  "Access Control",
-  "Home Automation",
   "AC & Energy Management",
-  "Audio & Video Solutions",
   "Maintenance & Support",
-  "Dubai Marina",
 ];
 
 export function ExpandableSearch({
@@ -42,6 +37,8 @@ export function ExpandableSearch({
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [selectedIndex, setSelectedIndex] = useState(-1);
+  // Loaded on first open, so pages do not download every article up front
+  const [searchSite, setSearchSite] = useState<((term: string) => SiteSearchResults) | null>(null);
 
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,6 +50,11 @@ export function ExpandableSearch({
     setSelectedIndex(-1);
     setActiveCategory("all");
   }, []);
+
+  useEffect(() => {
+    if (!isOpen || searchSite) return;
+    import("@/lib/site-search").then((m) => setSearchSite(() => m.searchSite));
+  }, [isOpen, searchSite]);
 
   // Focus input when opened
   useEffect(() => {
@@ -105,77 +107,42 @@ export function ExpandableSearch({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen, closeSearch]);
 
-  // Filtered live results
+  // Live results, matched and ordered like the search page
   const rawResults = useMemo<SearchResultItem[]>(() => {
-    const trimmed = query.trim().toLowerCase();
-    if (!trimmed) return [];
+    if (!searchSite) return [];
+    const found = searchSite(query);
 
-    const items: SearchResultItem[] = [];
+    const serviceItems = found.services.map((s) => ({
+      id: `service-${s.slug}`,
+      type: "service" as const,
+      title: s.name,
+      subtitle: s.tagline || s.description.slice(0, 75) + "...",
+      href: `/services/${s.slug}`,
+      badge: "Service",
+    }));
 
-    // 1. Services
-    services.forEach((s: Service) => {
-      const matchScore =
-        (s.name.toLowerCase().includes(trimmed) ? 10 : 0) +
-        (s.shortName.toLowerCase().includes(trimmed) ? 10 : 0) +
-        (s.tagline.toLowerCase().includes(trimmed) ? 5 : 0) +
-        (s.description.toLowerCase().includes(trimmed) ? 4 : 0) +
-        (s.keywords.some((k) => k.toLowerCase().includes(trimmed)) ? 6 : 0) +
-        (s.included.some((inc) => inc.toLowerCase().includes(trimmed)) ? 3 : 0);
+    const areaItems = found.areas.map((a) => ({
+      id: `area-${a.slug}`,
+      type: "area" as const,
+      title: a.name,
+      subtitle: `${a.landmark} - ${a.propertyTypes.join(", ")}`,
+      href: "/areas-we-serve",
+      badge: "Area",
+    }));
 
-      if (matchScore > 0) {
-        items.push({
-          id: `service-${s.slug}`,
-          type: "service",
-          title: s.name,
-          subtitle: s.tagline || s.description.slice(0, 75) + "...",
-          href: `/services/${s.slug}`,
-          badge: "Service",
-        });
-      }
-    });
+    const guideItems = found.guides.map(({ post }) => ({
+      id: `blog-${post.slug}`,
+      type: "blog" as const,
+      title: post.title,
+      subtitle: `${post.category} - ${post.readTime}`,
+      href: `/blog/${post.slug}`,
+      badge: "Guide",
+    }));
 
-    // 2. Areas
-    areas.forEach((a: Area) => {
-      const match =
-        a.name.toLowerCase().includes(trimmed) ||
-        a.description.toLowerCase().includes(trimmed) ||
-        a.landmark.toLowerCase().includes(trimmed) ||
-        a.nearby.some((n) => n.toLowerCase().includes(trimmed)) ||
-        a.propertyTypes.some((p) => p.toLowerCase().includes(trimmed));
-
-      if (match) {
-        items.push({
-          id: `area-${a.slug}`,
-          type: "area",
-          title: a.name,
-          subtitle: `${a.landmark} - ${a.propertyTypes.join(", ")}`,
-          href: "/areas-we-serve",
-          badge: "Area",
-        });
-      }
-    });
-
-    // 3. Blog Posts
-    blogPosts.forEach((b: BlogPost) => {
-      const match =
-        b.title.toLowerCase().includes(trimmed) ||
-        b.excerpt.toLowerCase().includes(trimmed) ||
-        b.category.toLowerCase().includes(trimmed);
-
-      if (match) {
-        items.push({
-          id: `blog-${b.slug}`,
-          type: "blog",
-          title: b.title,
-          subtitle: `${b.category} - ${b.readTime}`,
-          href: `/blog/${b.slug}`,
-          badge: "Guide",
-        });
-      }
-    });
-
-    return items;
-  }, [query]);
+    return found.areasFirst
+      ? [...areaItems, ...serviceItems, ...guideItems]
+      : [...serviceItems, ...areaItems, ...guideItems];
+  }, [query, searchSite]);
 
   // Apply Category Tab Filter
   const filteredResults = useMemo(() => {
@@ -370,7 +337,7 @@ export function ExpandableSearch({
                     ))}
                   </div>
                 </div>
-              ) : filteredResults.length > 0 ? (
+              ) : !searchSite ? null : filteredResults.length > 0 ? (
                 /* Filtered list of matching results */
                 <ul className="py-1 space-y-1">
                   {filteredResults.map((item, idx) => (

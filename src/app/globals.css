@@ -3,47 +3,17 @@
 @theme {
   --color-navy: #1B3A6B;
   --color-navy-dark: #142A4F;
-  --color-navy-light: #2A4F87;
   --color-green: #1F7A35;
   --color-green-dark: #18612A;
-  --color-blue: #2563EB;
-  --color-blue-dark: #1D4ED8;
   --color-soft: #F4F6F8;
   --color-soft-2: #EEF2F6;
   --color-ink: #1A1A1A;
   --color-ink-soft: #4A4A4A;
   --color-ink-mute: #59606C;
-  --color-gold: #D4A93A;
   --color-line: #E5E7EB;
   --font-sans: var(--font-raleway), "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-heading: var(--font-bitter), "Bitter", Georgia, serif;
-  --font-google-sans: var(--font-raleway), "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-montserrat: var(--font-montserrat), "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-condensed: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-bitter), "Bitter", Georgia, serif;
-  --font-ibm-plex: var(--font-raleway), "Raleway", system-ui, -apple-system, sans-serif;
-  --font-outfit: var(--font-raleway), "Raleway", system-ui, sans-serif;
-  --font-serif: var(--font-bitter), "Bitter", Georgia, serif;
-  --font-orbitron: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
-  --font-josefin: var(--font-raleway), "Raleway", system-ui, sans-serif;
-  --font-signature: var(--font-raleway), "Raleway", system-ui, sans-serif;
-}
-
-@utility font-display {
-  font-family: var(--font-bitter), "Bitter", Georgia, serif;
-  letter-spacing: -0.02em;
-}
-
-@utility font-plex {
-  font-family: var(--font-raleway), "Raleway", system-ui, -apple-system, sans-serif;
-}
-
-@utility font-rating {
-  font-family: var(--font-rating), "Bodoni Moda", Georgia, serif;
-}
-
-@utility font-playfair {
-  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
 }
 
 @utility font-inter {
@@ -52,10 +22,6 @@
 
 @utility font-garamond {
   font-family: var(--font-garamond), "Cormorant Garamond", "EB Garamond", Georgia, serif;
-}
-
-@utility font-cursive {
-  font-family: var(--font-cursive), "Dancing Script", cursive;
 }
 
 @utility font-bitter {
@@ -80,14 +46,6 @@
 
 @utility font-source-serif-4 {
   font-family: var(--font-source-serif-4), "Source Serif 4", Georgia, serif;
-}
-
-@utility font-archivo-narrow {
-  font-family: var(--font-archivo-narrow), "Archivo Narrow", system-ui, -apple-system, sans-serif;
-}
-
-@utility font-tenor-sans {
-  font-family: var(--font-tenor-sans), "Tenor Sans", system-ui, -apple-system, sans-serif;
 }
 
 @utility font-bubblegum-sans {
@@ -119,13 +77,9 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6, .h-title, .h-eyebrow, .h-hero-title, .h-title-hero, .font-heading {
+  h1, h2, h3, h4, h5, h6, .h-title, .font-heading {
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
-  }
-
-  .font-condensed {
-    font-family: var(--font-condensed);
   }
 
   * {
@@ -232,18 +186,6 @@
   background: var(--color-green-dark);
 }
 
-.btn-primary-blue {
-  background: var(--color-blue);
-  color: #ffffff;
-}
-.btn-primary-blue:hover {
-  background: var(--color-blue-dark);
-  box-shadow: 0 8px 22px -6px rgba(37, 99, 235, 0.45);
-}
-.btn-primary-blue:active {
-  background: var(--color-blue-dark);
-}
-
 .btn-navy {
   background: var(--color-navy);
   color: #ffffff;
@@ -270,33 +212,6 @@
   background: var(--color-navy-dark);
 }
 
-.btn-ghost {
-  background: #ffffff;
-  color: var(--color-navy);
-  border-color: #ffffff;
-}
-.btn-ghost:hover {
-  background: #F4F6F8;
-  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.1);
-}
-.btn-ghost:active {
-  background: #E5E9F0;
-}
-
-.btn-white {
-  background: #ffffff;
-  color: var(--color-navy);
-  border-color: #ffffff;
-}
-.btn-white:hover {
-  background: #F8FAFC;
-  color: var(--color-navy-dark);
-  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.3);
-}
-.btn-white:active {
-  background: #EAEFF5;
-}
-
 .container-x {
   width: 100%;
   max-width: 1200px;
@@ -313,17 +228,6 @@
 .section { padding-top: 4rem; padding-bottom: 4rem; }
 @media (min-width: 768px) {
   .section { padding-top: 5.5rem; padding-bottom: 5.5rem; }
-}
-
-.h-eyebrow {
-  display: block;
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--color-green);
-  margin-bottom: 0.35rem;
 }
 
 .h-title {
@@ -388,11 +292,6 @@ label {
 .prose a:hover { color: var(--color-green); }
 
 /* Editorial Blog Styling */
-.blog-hero-stroke {
-  -webkit-text-stroke: 1.5px rgba(43, 168, 74, 0.9);
-  color: transparent;
-  display: inline;
-}
 
 .editorial-dropcap::first-letter {
   font-size: 3.5rem;
@@ -403,27 +302,6 @@ label {
   font-weight: 900;
   color: var(--color-navy);
   font-family: var(--font-sans);
-}
-
-@keyframes radar-pulse {
-  0% { transform: scale(0.95); opacity: 0.2; }
-  50% { transform: scale(1.15); opacity: 0.8; }
-  100% { transform: scale(0.95); opacity: 0.2; }
-}
-
-@keyframes float-subtle-1 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
-}
-
-@keyframes float-subtle-2 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(6px); }
-}
-
-@keyframes float-subtle-3 {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
 }
 
 /* ==========================================================================
@@ -446,11 +324,6 @@ label {
 .delay-200 { transition-delay: 200ms; }
 .delay-250 { transition-delay: 250ms; }
 .delay-300 { transition-delay: 300ms; }
-.delay-350 { transition-delay: 350ms; }
-.delay-400 { transition-delay: 400ms; }
-.delay-500 { transition-delay: 500ms; }
-.delay-600 { transition-delay: 600ms; }
-.delay-700 { transition-delay: 700ms; }
 
 /* Accessibility: Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
@@ -462,11 +335,6 @@ label {
     transform: none !important;
     transition: none !important;
   }
-}
-
-@keyframes signal-flow {
-  0% { stroke-dashoffset: 36; }
-  100% { stroke-dashoffset: 0; }
 }
 
 /* ==========================================================================
@@ -536,13 +404,11 @@ label {
 .hero-reveal {
   animation: hero-entrance 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.anim-delay-75  { animation-delay: 75ms; }
 .anim-delay-100 { animation-delay: 100ms; }
 .anim-delay-150 { animation-delay: 150ms; }
 .anim-delay-200 { animation-delay: 200ms; }
 .anim-delay-250 { animation-delay: 250ms; }
 .anim-delay-300 { animation-delay: 300ms; }
-.anim-delay-400 { animation-delay: 400ms; }
 
 @keyframes hero-entrance {
   from {
@@ -605,20 +471,6 @@ label {
   animation-play-state: paused;
 }
 
-/* Smooth float animation for subtle living accents */
-@keyframes float-gentle {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-.float-gentle {
-  animation: float-gentle 5.5s ease-in-out infinite;
-}
-
 /* Refined nav link hover underline */
 .nav-link-underline {
   position: relative;
@@ -646,8 +498,7 @@ label {
     scroll-behavior: auto;
   }
   .modal-enter,
-  .hero-reveal,
-  .float-gentle {
+  .hero-reveal {
     animation: none !important;
   }
   .reviews-marquee-viewport {
@@ -659,4 +510,10 @@ label {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* Searched words inside an article opened from blog search */
+::highlight(blog-search) {
+  background-color: #ffe58a;
+  color: #10254d;
 }
