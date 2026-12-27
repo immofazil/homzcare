@@ -186,17 +186,6 @@
   background: var(--color-green-dark);
 }
 
-.btn-navy {
-  background: var(--color-navy);
-  color: #ffffff;
-}
-.btn-navy:hover {
-  background: var(--color-navy-dark);
-  box-shadow: 0 8px 22px -6px rgba(27, 58, 107, 0.45);
-}
-.btn-navy:active {
-  background: var(--color-navy-dark);
-}
 
 .btn-outline {
   background: transparent;

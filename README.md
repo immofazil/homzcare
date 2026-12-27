@@ -3,13 +3,13 @@
 A modern, high-performance, and SEO-optimized web application for **Homzcare Smart Home Technical Services**, Dubai, UAE.
 
 - **Website:** [https://www.homzcare.ae](https://www.homzcare.ae)
-- **Tech Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Drizzle ORM · PostgreSQL
+- **Tech Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
 - **What it includes:**
   - Pages for 7 services, 16 villa areas, 9 guides, about, contact and legal
   - One search behind both the header dropdown and `/search`, covering full article text
   - Google and AI search basics: sitemap, robots, structured business data, `llms.txt`
   - Cookie consent, with Google Analytics loading only after a visitor accepts
-  - Lead API with rate limiting (`/api/leads`). No page shows an enquiry form at the moment
+  - Visitors get in touch by phone, WhatsApp or email. There is no enquiry form and no database
 - **SEO plan and launch steps:** [SEO.md](SEO.md)
 
 ---
@@ -43,26 +43,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Environment Variables
 
-Configure your `.env` file based on `.env.example`:
-
-```env
-DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/homzcare
-IP_HASH_SALT=your-secure-salt-key
-
-# Optional: Webhook URL for CRM / Google Sheets forwarding
-LEAD_WEBHOOK_URL=https://script.google.com/macros/s/.../exec
-```
-
----
-
-## Database Management
-
-Apply database migrations via Drizzle ORM:
-
-```bash
-# Push schema updates to PostgreSQL
-npx drizzle-kit push
-```
+Every setting is optional. `.env.example` lists them: Google Analytics, search engine verification, IndexNow and brand profile links.
 
 ---
 
@@ -76,12 +57,10 @@ homzcare/
 │   │   ├── about/           # About Us page
 │   │   ├── areas-we-serve/  # Areas directory
 │   │   ├── blog/            # Blog index & dynamic articles
-│   │   ├── contact/         # Contact & instant quote page
+│   │   ├── contact/         # Contact page
 │   │   ├── services/        # Services directory & dynamic service detail pages
-│   │   ├── thank-you/       # Submission confirmation page
-│   │   └── api/             # API routes (/api/contact, /api/leads, etc.)
+│   │   └── api/             # IndexNow route, tells search engines about updates
 │   ├── components/          # Reusable UI components
-│   ├── db/                  # Drizzle ORM database schema & client configuration
 │   ├── lib/                 # Site settings, services, areas, articles and search
 │   └── sections/            # Page-specific sections (WhyHomzCare)
 ├── .env.example             # Environment variable template

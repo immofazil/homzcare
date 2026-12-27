@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
   },
   experimental: {
+    // Pages and stylesheet must share one Google Fonts download. In separate
+    // workers they can get different answers, and fonts silently stop applying.
+    webpackBuildWorker: false,
     optimizePackageImports: [
       "react-icons/hi",
       "react-icons/hi2",
@@ -46,12 +49,12 @@ const nextConfig: NextConfig = {
 
     const cspDirectives = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "frame-src 'self' https://www.google.com https://maps.google.com https://challenges.cloudflare.com",
-      "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com",
+      "frame-src 'self' https://www.google.com https://maps.google.com",
+      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
