@@ -4,12 +4,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   outputFileTracingRoot: process.cwd(),
-  allowedDevOrigins: [
-    "192.168.1.*",
-    "ais-dev-xcrovhlzjvuown2vkgv6m7-297566987209.europe-west2.run.app",
-    "ais-pre-xcrovhlzjvuown2vkgv6m7-297566987209.europe-west2.run.app",
-    "*.run.app",
-  ],
+  // Lets phones on the home Wi-Fi open the development server
+  allowedDevOrigins: ["192.168.1.*"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [],

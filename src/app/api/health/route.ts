@@ -1,12 +1,13 @@
 import { db } from "@/db";
+import { getClientIp } from "@/lib/client-ip";
 import { checkApiRateLimit } from "@/lib/rate-limiter";
 import { sql } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
-  const rateLimit = checkApiRateLimit(ip, 30, 60_000);
+  const ip = getClientIp(req.headers) ?? "unknown";
+  const rateLimit = checkApiRateLimit(`health:${ip}`, 30, 60_000);
   if (!rateLimit.allowed) {
     return Response.json(
       { ok: false, error: "Too many requests" },

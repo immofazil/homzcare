@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { leads } from "@/db/schema";
+import { getClientIp, hashIp } from "@/lib/client-ip";
 import { siteConfig } from "@/lib/site-config";
 import {
   checkApiRateLimit,
   checkServerRateLimit,
+  clearServerSubmission,
   recordServerSubmission,
   verifyCaptcha,
 } from "@/lib/rate-limiter";
@@ -13,6 +15,9 @@ export const runtime = "nodejs";
 
 const MAX_PAYLOAD_BYTES = 32_768;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Ceiling for the whole site, in case someone gets around the per-visitor limits
+const MAX_ENQUIRIES_PER_WINDOW = 20;
+const ENQUIRY_WINDOW_MS = 10 * 60_000;
 const PHONE_REGEX = /^[+\d\s()-]{7,30}$/;
 
 type LeadBody = {
@@ -61,24 +66,10 @@ const safeErrorCode = (err: unknown): string => {
   return "UNKNOWN";
 };
 
-const hashString = async (input: string): Promise<string> => {
-  const data = new TextEncoder().encode(input);
-  if (typeof crypto === "undefined" || !crypto.subtle) {
-    let h = 0;
-    for (let i = 0; i < data.length; i++) h = (h * 31 + data[i]) >>> 0;
-    return h.toString(16);
-  }
-  const buf = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(buf))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("")
-    .slice(0, 32);
-};
-
 export async function handleLeadSubmission(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
+  const ip = getClientIp(req.headers);
   const ua = cleanText(req.headers.get("user-agent") ?? "", 1000);
-  const ipHash = await hashString(ip + (process.env.IP_HASH_SALT ?? "homzcare"));
+  const ipHash = hashIp(ip ?? "unknown");
 
   // 0. Early API flood rate limit before parsing or DB work
   const apiLimit = checkApiRateLimit(ipHash, 10, 60_000);
@@ -198,7 +189,7 @@ export async function handleLeadSubmission(req: Request) {
   }
 
   // 2. Server-side Captcha & anti-bot verification
-  const captchaResult = await verifyCaptcha(captchaToken, ip);
+  const captchaResult = await verifyCaptcha(captchaToken, ip ?? "");
   if (!captchaResult.success) {
     return NextResponse.json(
       { error: captchaResult.error || "Security verification failed. Please try again." },
@@ -206,11 +197,27 @@ export async function handleLeadSubmission(req: Request) {
     );
   }
 
+  const siteLimit = checkApiRateLimit(
+    "all-enquiries",
+    MAX_ENQUIRIES_PER_WINDOW,
+    ENQUIRY_WINDOW_MS
+  );
+  if (!siteLimit.allowed) {
+    return NextResponse.json(
+      { error: "We are receiving a lot of requests right now. Please call or WhatsApp us." },
+      { status: 429, headers: { "Retry-After": siteLimit.retryAfterSeconds.toString() } }
+    );
+  }
+
+  // Start the 3-minute cooldown now, so a double click cannot send the request twice
+  recordServerSubmission(ipHash);
+
   // 3. Generate Reference ID
   const refRandom = Math.floor(100000 + Math.random() * 900000);
   const referenceId = `REF-HC-${refRandom}`;
 
   let insertedId: number | undefined;
+  let delivered = false;
 
   try {
     const [inserted] = await db
@@ -226,46 +233,69 @@ export async function handleLeadSubmission(req: Request) {
         message: message || null,
         source: source as (typeof VALID_SOURCES)[number],
         page: page || null,
-        ipHash: ipHash || null,
+        // Without a private salt the hash is useless, so nothing is stored
+        ipHash: ip && process.env.IP_HASH_SALT?.trim() ? ipHash : null,
         userAgent: ua || null,
       })
       .returning({ id: leads.id });
 
     insertedId = inserted?.id;
+    delivered = insertedId !== undefined;
   } catch (err) {
     console.warn(
-      "DB insert unavailable or failed, proceeding with fallback lead dispatch:",
+      "Enquiry could not be saved to the database:",
       safeErrorCode(err)
     );
   }
 
-  // 4. Record successful submission to lock 3-minute server cooldown
-  recordServerSubmission(ipHash);
-
-  // Fire-and-forget webhook (HTTPS only, bounded timeout)
+  // 4. Forward to the webhook (HTTPS only, bounded timeout)
   const webhook = process.env.LEAD_WEBHOOK_URL;
   if (webhook && webhook.startsWith("https://")) {
-    fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(5000),
-      body: JSON.stringify({
-        id: insertedId,
-        referenceId,
-        name,
-        email,
-        phone,
-        service,
-        propertyType,
-        area,
-        preferredDate,
-        message,
-        source,
-        page,
-        createdAt: new Date().toISOString(),
-        to: siteConfig.email,
-      }),
-    }).catch(() => undefined);
+    try {
+      const response = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(5000),
+        body: JSON.stringify({
+          id: insertedId,
+          referenceId,
+          name,
+          email,
+          phone,
+          service,
+          propertyType,
+          area,
+          preferredDate,
+          message,
+          source,
+          page,
+          createdAt: new Date().toISOString(),
+          to: siteConfig.email,
+        }),
+      });
+      if (response.ok) {
+        delivered = true;
+      } else {
+        console.error("Lead webhook refused the enquiry with status", response.status);
+      }
+    } catch (err) {
+      console.error(
+        "Lead webhook could not be reached:",
+        err instanceof Error ? err.name : "unknown error"
+      );
+    }
+  }
+
+  // 5. Never tell a customer we have their request unless it reached us somewhere
+  if (!delivered) {
+    clearServerSubmission(ipHash);
+    console.error("Enquiry was not saved or forwarded. Check DATABASE_URL and LEAD_WEBHOOK_URL.");
+    return NextResponse.json(
+      {
+        error: `We could not send your request. Please call ${siteConfig.phone.primaryDisplay} or WhatsApp ${siteConfig.whatsappDisplay}.`,
+      },
+      { status: 503 }
+    );
   }
 
   return NextResponse.json({

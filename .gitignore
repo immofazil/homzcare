@@ -29,12 +29,17 @@ yarn-error.log*
 *.log
 
 # Local environment files
-.env*.local
-.env
+.env*
+!.env.example
 
 # Scratch scripts & Agent metadata
 /scratch/
+.agent/
 .agents/
+.claude/
+.codex/
+.kiro/
+.opencode/
 .gemini/
 
 # IDE files

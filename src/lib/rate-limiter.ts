@@ -139,6 +139,11 @@ export function recordServerSubmission(identifier: string): void {
   submissionStore.set(identifier, now);
 }
 
+/** Lift the cooldown when a submission failed, so the customer can try again. */
+export function clearServerSubmission(identifier: string): void {
+  submissionStore.delete(identifier);
+}
+
 /**
  * Verify the security check on a form submission.
  *
