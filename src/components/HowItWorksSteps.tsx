@@ -72,5 +72,3 @@ export function HowItWorksSteps() {
     </ol>
   );
 }
-
-export default HowItWorksSteps;

@@ -23,11 +23,7 @@ import {
   HiOutlineArrowRight,
 } from "react-icons/hi2";
 
-export interface ServicesCarouselProps {
-  className?: string;
-}
-
-export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
+export function ServicesCarousel() {
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -115,7 +111,7 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
   return (
     <div
       ref={containerRef}
-      className={`relative w-full ${className}`}
+      className="relative w-full"
       onKeyDown={handleKeyDown}
       tabIndex={0}
       role="region"
@@ -260,5 +256,3 @@ export function ServicesCarousel({ className = "" }: ServicesCarouselProps) {
   </div>
   );
 }
-
-export default ServicesCarousel;

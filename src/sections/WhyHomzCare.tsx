@@ -47,10 +47,10 @@ function PartialStarIcon({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-export function WhyHomzCare({ className = "" }: { className?: string }) {
+export function WhyHomzCare() {
   return (
     <section
-      className={`overflow-x-clip ${className}`}
+      className="overflow-x-clip"
       aria-labelledby="why-homzcare-heading"
     >
       {/* Upper White Poster Zone */}
@@ -226,5 +226,3 @@ export function WhyHomzCare({ className = "" }: { className?: string }) {
     </section>
   );
 }
-
-export default WhyHomzCare;

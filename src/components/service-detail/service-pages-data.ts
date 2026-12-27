@@ -6,7 +6,6 @@ export interface ServiceZone {
   title: string;
   summary: string;
   detail: string;
-  image: string | StaticImageData;
 }
 
 export interface ServiceExecutionStep {
@@ -110,7 +109,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Wide dynamic range optics handle harsh midday Dubai sun and bright car headlights at night without washing out faces or number plates.",
         detail:
           "We mount low-profile matte-white turret cameras along the gate fascia or soffit line so cables stay hidden inside conduit, keeping the villa elevation clean.",
-        image: "/generated/svc-cctv.jpg",
       },
       {
         id: "perimeter-eaves",
@@ -119,7 +117,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Overlapping sightlines along perimeter boundary walls eliminate blind spots around side walkways, maid entrances, and service gates.",
         detail:
           "Every exterior dome is tucked under roof eaves or timber soffits and sealed against sandstorms and 50°C ambient heat, drawing power and video over one shielded cable.",
-        image: "/generated/svc-cctv.jpg",
       },
       {
         id: "garden-pool",
@@ -128,7 +125,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Large-aperture low-light sensors maintain crisp color detail across landscaped gardens, travertine patios, and poolside boundaries after dusk.",
         detail:
           "Instead of harsh floodlights that disturb outdoor dining areas, calibrated starlight optics use existing pathway lighting to deliver clear night footage with fewer false alerts.",
-        image: "/generated/svc-cctv.jpg",
       },
       {
         id: "nvr-rack",
@@ -137,7 +133,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "All camera feeds terminate inside a neatly dressed wall cabinet housing a dedicated 4K NVR with surveillance-grade hard drives.",
         detail:
           "Every Cat6 run is labeled by zone, tested for line integrity, and paired with encrypted mobile viewing so your recordings stay private inside your villa with zero monthly cloud fees.",
-        image: "/generated/svc-cctv.jpg",
       },
     ],
 
@@ -254,7 +249,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Replace cluttered banks of six or eight rocker switches with clean, labeled scene plates that guests and family members understand immediately.",
         detail:
           "Our electricians install no-neutral or neutral-wired Zigbee and Matter dimmers inside standard UK and EU backboxes, keeping full manual wall control even if your router restarts.",
-        image: "/generated/svc-smart-lighting.jpg",
       },
       {
         id: "recessed-tracks",
@@ -263,7 +257,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Group downlights, pendant fixtures, and directional magnetic tracks into independent dimming zones so dining rooms and living spaces shift smoothly from daytime clarity to evening warmth.",
         detail:
           "We verify LED driver compatibility and load wattage per circuit before fitting dimmers, eliminating buzzing transformers and low-level flicker.",
-        image: "/generated/svc-smart-lighting.jpg",
       },
       {
         id: "linear-coves",
@@ -272,7 +265,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Recessed linear profiles along wall reveals, stair treads, and dressing corridors respond automatically to sunset timers or low-glare night motion sensors.",
         detail:
           "Hallway and bathroom circuits dim to 15% warm light after midnight so family members move safely without waking the house with full overhead glare.",
-        image: "/generated/svc-smart-lighting.jpg",
       },
       {
         id: "din-panel",
@@ -281,7 +273,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "For full-villa renovations and larger estates, centralized DIN-rail dimmers and relay modules sit neatly inside the utility enclosure with labeled circuit diagrams.",
         detail:
           "Every circuit is phase-balanced, thermally spaced, and protected by dedicated breakers in strict alignment with DEWA electrical regulations.",
-        image: "/generated/svc-smart-lighting.jpg",
       },
     ],
 
@@ -398,7 +389,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Heavy-duty mortise bodies with rapid optical fingerprint recognition, anti-peep PIN keypads, and flush mechanical handles sized for solid timber or pivot villa doors.",
         detail:
           "Our technicians measure door thickness, backset depth, and strike alignment before fitting so the deadbolt engages smoothly with zero door rattle.",
-        image: "/generated/svc-access-control.jpg",
       },
       {
         id: "perimeter-gate",
@@ -407,7 +397,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Outdoor entry terminals and 2K video intercoms built to withstand direct Dubai sunlight, blowing sand, and coastal salt humidity near Palm Jumeirah and JBR.",
         detail:
           "Answer deliveries and guests from your phone with two-way audio and release the exterior gate remotely without walking out in midday heat.",
-        image: "/generated/svc-access-control.jpg",
       },
       {
         id: "side-aluminum",
@@ -416,7 +405,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Narrow-stile RFID and PIN smart locks engineered specifically for slim aluminum-framed patio doors, service entrances, and home office partitions.",
         detail:
           "Issue recurring time-window PIN codes for housekeepers, pool technicians, or gardeners that only work on scheduled weekdays and log every entry.",
-        image: "/generated/svc-access-control.jpg",
       },
       {
         id: "maglock-strike",
@@ -425,7 +413,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "High-holding-force electric strikes and electromagnetic locks wired neatly through concealed conduit for double villa gates and perimeter walkways.",
         detail:
           "Configured with interior push-to-exit buttons, battery backup power supplies, and fail-safe egress hardware so residents can always exit freely during a power cut.",
-        image: "/generated/svc-access-control.jpg",
       },
     ],
 
@@ -542,7 +529,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Mounted at natural doorway heights in the foyer, living room, and master suite so anyone in the villa can adjust AC setpoints, curtains, and room scenes without opening a phone.",
         detail:
           "Each screen is organized by room name in plain language with single-tap presets for Morning, Leaving Home, and Goodnight.",
-        image: "/generated/svc-home-automation.jpg",
       },
       {
         id: "local-hubs",
@@ -551,7 +537,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Dedicated local bridges process Zigbee, Thread, and Matter commands inside your home network rather than routing every switch press through distant cloud servers.",
         detail:
           "We pair the hub with your chosen voice ecosystem (Apple HomeKit, Amazon Alexa, or Google Home) and verify Wi-Fi coverage so large multi-floor villas have zero dead zones.",
-        image: "/generated/svc-home-automation.jpg",
       },
       {
         id: "climate-energy",
@@ -560,7 +545,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Coordinate room thermostats with balcony door contacts, occupancy sensors, and under-sink water leak detectors to stop wasted cooling and catch plumbing leaks early.",
         detail:
           "If a terrace sliding door stays open for three minutes, the room AC shifts to fan-only mode automatically; if a water heater pan leaks, you get an immediate phone alert.",
-        image: "/generated/svc-home-automation.jpg",
       },
       {
         id: "motorized-curtains",
@@ -569,7 +553,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Heavy double-height blackout drapes and sheer curtains open gently at sunrise and close automatically during peak afternoon sun to keep glass-fronted rooms cooler.",
         detail:
           "Motors support gentle pull-to-start manual operation and hide completely behind your existing pelmet or gypsum ceiling cove.",
-        image: "/generated/svc-home-automation.jpg",
       },
     ],
 
@@ -686,7 +669,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Fine desert dust packs tightly into outdoor condenser fins, forcing compressors to draw heavy current and trip on peak 48°C afternoons.",
         detail:
           "We wash condenser coils cleanly with fin-safe pressure jets, check capacitor microfarads and contactor wear, and verify R410A or R32 operating pressures with digital gauges.",
-        image: "/generated/svc-ac.jpg",
       },
       {
         id: "smart-thermostats",
@@ -695,7 +677,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Replace inaccurate manual dials with Nest, Ecobee, or Honeywell smart thermostats programmed around your family schedule and bedroom sleep temperatures.",
         detail:
           "Automated away setbacks stop empty guest rooms and daytime living areas from running full-blast cooling for ten hours a day, cutting monthly DEWA cooling load noticeably.",
-        image: "/generated/svc-ac.jpg",
       },
       {
         id: "ac-electrical",
@@ -704,7 +685,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Aging AC isolators and loose breaker terminals overheat under continuous summer compressor load, causing sudden breaker trips and scorched wiring.",
         detail:
           "Our DEWA-aligned technicians torque-check AC distribution boards, replace heat-fatigued contactors, and fit digital energy sub-meters when homeowners want real consumption tracking.",
-        image: "/generated/svc-ac.jpg",
       },
       {
         id: "duct-diffusers",
@@ -713,7 +693,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Condensation mixed with fine Dubai dust coats supply ducts and linear slot diffusers, leaving stale odors and restricting cold airflow into bedrooms.",
         detail:
           "We protect beds and flooring with polythene sheeting, clean plenum boxes, evaporator coils, and slot grilles thoroughly, and verify outlet Delta-T temperature before leaving.",
-        image: "/generated/svc-ac.jpg",
       },
     ],
 
@@ -830,7 +809,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Flush-mounted speakers sit level inside gypsum false ceilings with magnetic micro-bezel grilles painted to match your ceiling finish.",
         detail:
           "Each room operates as an independent zone so family members can stream different playlists in the kitchen, lounge, and master suite, or group every zone together when hosting.",
-        image: "/generated/svc-audio-video.jpg",
       },
       {
         id: "av-rack",
@@ -839,7 +817,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Move streaming amplifiers, Apple TV boxes, PlayStations, and HDMI matrix switchers out of living room consoles and into one ventilated equipment rack.",
         detail:
           "We separate shielded audio and HDMI conduits from high-voltage power cables to prevent 50Hz hum and ground loops, labeling every termination clearly for future service.",
-        image: "/generated/svc-audio-video.jpg",
       },
       {
         id: "home-cinema",
@@ -848,7 +825,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Dedicated media rooms engineered with 4K laser projectors, ambient-light-rejecting screens, recessed surround speakers, and calibrated active subwoofers.",
         detail:
           "We measure room dimensions and seating sightlines first, tune speaker delays and crossover levels with calibration microphones, and tie lighting dimming into one cinema button.",
-        image: "/generated/svc-audio-video.jpg",
       },
       {
         id: "media-walls",
@@ -857,7 +833,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Precision-leveled OLED wall mounts with recessed cable containment boxes hide every power cord and HDMI lead behind marble, timber, or gypsum feature walls.",
         detail:
           "For villa gardens and pergolas, we install IP66 weatherproof rock and satellite speakers with buried conduit built to withstand summer heat and irrigation spray.",
-        image: "/generated/svc-audio-video.jpg",
       },
     ],
 
@@ -974,7 +949,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Tripping ELCBs, flickering circuits, and warm wall sockets point to loose terminations or imbalanced phases inside your villa distribution board.",
         detail:
           "Our licensed electricians use calibrated multimeters and insulation testers to diagnose earth leakage faults accurately, balance heavy appliance loads, and fit genuine switchgear.",
-        image: "/why/emergency.jpg",
       },
       {
         id: "emergency-dispatch",
@@ -983,7 +957,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Burst flexi-hoses, tripped main breakers, and failed AC capacitors rarely wait for Monday morning. Our mobile vans stay positioned near our core Dubai villa districts.",
         detail:
           "Each van carries common OEM replacement valves, pumps, capacitors, and breakers so urgent faults are fixed on the first visit rather than delayed for days.",
-        image: "/why/emergency.jpg",
       },
       {
         id: "plumbing-pumps",
@@ -992,7 +965,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Weak shower pressure, noisy rooftop booster pumps, and sediment inside domestic water tanks affect daily comfort and pipe longevity across Dubai villas.",
         detail:
           "We service pressure vessels, replace corroded water heater elements and safety valves, repair concealed leaks, and perform food-grade domestic water tank sanitization.",
-        image: "/why/emergency.jpg",
       },
       {
         id: "preventative-amc",
@@ -1001,7 +973,6 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Annual Maintenance Contracts replace surprise mid-summer breakdowns with scheduled quarterly visits covering AC units, electrical boards, plumbing valves, and ceiling hatches.",
         detail:
           "Each AMC also includes dedicated handyman hours for mounting shelves, tightening door closers, resealing wet areas, and keeping smart home or Wi-Fi hardware healthy.",
-        image: "/why/emergency.jpg",
       },
     ],
 

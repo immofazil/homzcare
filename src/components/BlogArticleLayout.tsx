@@ -337,7 +337,6 @@ export function BlogArticleLayout({
             {post.content.map((sec, i) => (
               <section key={i} className="mb-10">
                 <h2>{sec.h2}</h2>
-                {sec.h3 && <h3>{sec.h3}</h3>}
 
                 {sec.paragraphs.map((p, j) => (
                   <p key={j}>{p}</p>
@@ -399,7 +398,6 @@ export function BlogArticleLayout({
                 <span className="font-semibold text-[#10254D]">
                   {post.pullQuote.author}
                 </span>
-                {post.pullQuote.role && <span>, {post.pullQuote.role}</span>}
               </figcaption>
             </figure>
           )}

@@ -26,13 +26,7 @@ const POPULAR_SEARCHES = [
   "Maintenance & Support",
 ];
 
-export function ExpandableSearch({
-  className = "",
-  tone = "light",
-}: {
-  className?: string;
-  tone?: "light" | "dark";
-}) {
+export function ExpandableSearch() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
@@ -178,7 +172,7 @@ export function ExpandableSearch({
   };
 
   return (
-    <div ref={containerRef} className={`relative ${className}`}>
+    <div ref={containerRef} className="relative">
       {/* 1. Default State: Clean Borderless Search Icon Button */}
       <button
         type="button"
@@ -188,12 +182,8 @@ export function ExpandableSearch({
         title="Search (Ctrl+K)"
         className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200 focus:outline-none active:scale-95 select-none ${
           isOpen
-            ? tone === "dark"
-              ? "bg-white/20 text-white shadow-sm"
-              : "bg-navy text-white shadow-sm"
-            : tone === "dark"
-            ? "text-white/90 hover:text-white hover:bg-white/10"
-            : "text-ink/75 hover:text-navy hover:bg-soft"
+            ? "bg-white/20 text-white shadow-sm"
+            : "text-white/90 hover:text-white hover:bg-white/10"
         }`}
       >
         <HiOutlineMagnifyingGlass className="h-5 w-5" />

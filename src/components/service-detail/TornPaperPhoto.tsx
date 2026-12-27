@@ -3,7 +3,6 @@ import Image, { type StaticImageData } from "next/image";
 interface TornPaperPhotoProps {
   src: string | StaticImageData;
   alt: string;
-  sizes?: string;
 }
 
 // Jagged deckled torn-paper polygon matching the editorial collage reference
@@ -13,11 +12,7 @@ const TORN_OUTER_CLIP =
 const TORN_SCRAP_CLIP =
   "polygon(0% 3%, 8% 1%, 17% 3.5%, 27% 1.2%, 38% 3%, 49% 1.5%, 61% 3.2%, 72% 1%, 84% 3%, 95% 1.5%, 100% 3%, 98.5% 18%, 100% 34%, 98.2% 51%, 100% 68%, 98.5% 85%, 100% 97%, 88% 99%, 76% 97%, 63% 99%, 50% 97.2%, 37% 99%, 24% 97%, 11% 99%, 0% 97%, 1.5% 82%, 0% 65%, 1.8% 48%, 0% 31%, 1.5% 15%)";
 
-export function TornPaperPhoto({
-  src,
-  alt,
-  sizes = "(max-width: 1024px) 92vw, 560px",
-}: TornPaperPhotoProps) {
+export function TornPaperPhoto({ src, alt }: TornPaperPhotoProps) {
   return (
     <div className="relative mx-auto w-full max-w-[540px] px-4 py-5 sm:px-6 sm:py-6">
       {/* Top-Right Offset Torn Kraft Paper Backing */}
@@ -45,7 +40,7 @@ export function TornPaperPhoto({
               src={src}
               alt={alt}
               fill
-              sizes={sizes}
+              sizes="(max-width: 1024px) 92vw, 560px"
               className="object-cover object-center"
             />
           </div>

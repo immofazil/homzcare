@@ -112,7 +112,7 @@ export function Header() {
               })}
             </nav>
 
-            <ExpandableSearch tone="dark" />
+            <ExpandableSearch />
 
             <Link
               href="/contact"
@@ -150,7 +150,7 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-2">
-          <ExpandableSearch tone="dark" />
+          <ExpandableSearch />
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white hover:bg-white/10 active:scale-95 transition-all"

@@ -31,7 +31,6 @@ export function articlePassages(post: BlogPost): Passage[] {
     ...post.content.flatMap((section) =>
       [
         section.h2,
-        section.h3 ?? "",
         ...section.paragraphs,
         ...(section.listItems ?? []),
         section.internalLink?.text ?? "",

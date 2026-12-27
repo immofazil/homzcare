@@ -1,8 +1,3 @@
-export type BlogAuthor = {
-  name: string;
-  role?: string;
-};
-
 export type BlogPost = {
   slug: string;
   title: string;
@@ -14,11 +9,10 @@ export type BlogPost = {
   readTime: string;
   publishDate: string;
   modifiedDate?: string;
-  author: BlogAuthor;
+  author: { name: string };
   featuredImage: {
     url: string;
     alt: string;
-    caption?: string;
   };
   inlineImage?: {
     url: string;
@@ -30,7 +24,6 @@ export type BlogPost = {
   pullQuote: {
     quote: string;
     author: string;
-    role?: string;
   };
   proTip: {
     title: string;
@@ -39,7 +32,6 @@ export type BlogPost = {
   relatedSlugs?: string[];
   content: {
     h2: string;
-    h3?: string;
     paragraphs: string[];
     listItems?: string[];
     internalLink?: {
@@ -70,7 +62,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/generated/blog/cctv-cover.jpg",
       alt: "4K IP CCTV surveillance security cameras installed on a luxury Dubai villa exterior",
-      caption: "High-definition 4K PoE security cameras provide encrypted 24/7 video recording, license plate capture, and AI human detection.",
     },
     inlineImage: {
       url: "/generated/blog/cctv-inline.jpg",
@@ -242,7 +233,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/generated/blog/amc-cover.jpg",
       alt: "Modern luxury Dubai residential villa with private pool and garden architecture",
-      caption: "Comprehensive preventative home maintenance protects your property value and prevents expensive system failures.",
     },
     inlineImage: {
       url: "/generated/blog/amc-inline.jpg",
@@ -388,7 +378,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/generated/blog/smart-home-cover.jpg",
       alt: "Modern luxury smart home living room with automated ambient lighting and smart touchscreen control",
-      caption: "Integrated smart lighting scenes and automated climate controls increase rental appeal and command premium tenancy yields.",
     },
     inlineImage: {
       url: "/generated/blog/smart-home-inline.jpg",
@@ -539,7 +528,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/generated/blog/wifi-cover.jpg",
       alt: "Ceiling mounted enterprise Wi-Fi 6 access point delivering high-speed wireless coverage in a luxury villa",
-      caption: "Hardwired ceiling access points eliminate dead zones and deliver Gigabit speeds across all villa floors.",
     },
     inlineImage: {
       url: "/generated/blog/wifi-inline.jpg",
@@ -680,7 +668,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/generated/blog/ac-summer-cover.jpg",
       alt: "AC technician servicing split unit air conditioner indoor evaporator coil in Dubai home",
-      caption: "Deep chemical coil washing removes sand buildup, eliminates microbial odors, and restores factory cooling efficiency.",
     },
     inlineImage: {
       url: "/generated/blog/ac-summer-inline.jpg",
@@ -822,7 +809,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/generated/blog/handyman-cover.jpg",
       alt: "Professional certified handyman with tool belt ready for home repairs in Dubai",
-      caption: "Professional handymen carry valid DED technical trade licenses, specialized equipment, and comprehensive insurance.",
     },
     inlineImage: {
       url: "/generated/blog/handyman-inline.jpg",
@@ -977,7 +963,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/services/water-tank.jpg",
       alt: "Clean interior of a sanitized residential water storage tank in a Dubai villa",
-      caption: "Routine bi-annual tank scrubbing, vacuuming, and safe chlorine disinfection keep domestic villa water crystal clear year-round.",
     },
     inlineImage: {
       url: "/services/plumbing.jpg",
@@ -1095,7 +1080,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/services/electrical.jpg",
       alt: "Organized villa electrical distribution board with labeled circuit breakers in Dubai",
-      caption: "Balanced three-phase loading and calibrated ELCB protection keep Dubai villas safe during peak summer AC demand.",
     },
     inlineImage: {
       url: "/why/emergency.jpg",
@@ -1204,7 +1188,6 @@ export const blogPosts: BlogPost[] = [
     featuredImage: {
       url: "/services/painting.jpg",
       alt: "Freshly painted bright modern villa living room with crisp architectural molding in Dubai",
-      caption: "Proper surface preparation, alkali-resistant priming, and washable low-VOC finishes deliver lasting architectural clarity.",
     },
     inlineImage: {
       url: "/services/home-improvements.jpg",

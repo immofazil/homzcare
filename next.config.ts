@@ -12,11 +12,8 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: [
-      "react-icons",
       "react-icons/hi",
       "react-icons/hi2",
-      "react-icons/fi",
-      "react-icons/bi",
       "react-icons/fa6",
     ],
   },

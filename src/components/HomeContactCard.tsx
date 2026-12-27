@@ -151,5 +151,3 @@ export function HomeContactCard({
     </div>
   );
 }
-
-export default HomeContactCard;

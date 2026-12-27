@@ -116,5 +116,3 @@ export function RevealObserver() {
 
   return null;
 }
-
-export default RevealObserver;

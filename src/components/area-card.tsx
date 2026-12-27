@@ -1,13 +1,9 @@
-import React from "react";
 import Image from "next/image";
 
 export interface AreaItemData {
   name: string;
-  descriptor?: string;
-  description?: string;
   image: string;
   alt: string;
-  icon?: React.ReactNode;
 }
 
 export interface AreaCardProps {
@@ -53,5 +49,3 @@ export function AreaCard({ area }: AreaCardProps) {
     </article>
   );
 }
-
-export default AreaCard;

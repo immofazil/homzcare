@@ -167,5 +167,3 @@ export function CustomerReviews() {
     </section>
   );
 }
-
-export default CustomerReviews;
