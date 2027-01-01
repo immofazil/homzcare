@@ -132,7 +132,7 @@ export default function AboutPage() {
 
             {/* Right Organic Framed Photo (Matches reference: single hands-on photo + offset soft blue shape) */}
             <div className="reveal-right delay-100 lg:col-span-6 flex items-center justify-center">
-              <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-square mx-auto transition-transform duration-500 hover:-translate-y-1">
+              <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-square mx-auto">
                 <div
                   aria-hidden="true"
                   className="absolute -top-5 -left-5 right-1 bottom-0 rounded-[60%_40%_50%_50%/45%_55%_45%_55%] bg-[#E4EEFC] -rotate-6"
@@ -154,7 +154,7 @@ export default function AboutPage() {
           <div className="mt-16 sm:mt-20 lg:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center max-w-[1100px] mx-auto">
             {/* Left Organic Framed Photo (Matches reference: single planning photo + offset soft blue shape) */}
             <div className="reveal-left delay-100 order-2 lg:order-1 lg:col-span-6 flex items-center justify-center">
-              <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-square mx-auto transition-transform duration-500 hover:-translate-y-1">
+              <div className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-square mx-auto">
                 <div
                   aria-hidden="true"
                   className="absolute -top-5 -right-5 left-1 bottom-0 rounded-[40%_60%_48%_52%/52%_45%_55%_48%] bg-[#E4EEFC] rotate-6"

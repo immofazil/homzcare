@@ -82,7 +82,7 @@ export function Header() {
                 alt="Homzcare Logo"
                 width={40}
                 height={40}
-                className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                className="h-9 w-auto object-contain"
                 priority
               />
               <span className="leading-tight">

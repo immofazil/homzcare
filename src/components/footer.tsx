@@ -20,7 +20,7 @@ export function Footer() {
       <div className="container-x py-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" className="flex items-center gap-3 group" aria-label="Homzcare home">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm shrink-0 transition-transform group-hover:scale-105">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm shrink-0">
               <Image
                 src="/logo-icon.svg"
                 alt="Homzcare Logo"

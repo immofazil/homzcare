@@ -6,12 +6,12 @@ import { BlogHero } from "@/components/blog/BlogHero";
 import { BlogClient } from "./blog-client";
 
 export const metadata: Metadata = {
-  title: "Dubai Villa Maintenance & Smart Home Guides",
+  title: "Dubai Villa Care & Smart Home Guides",
   description:
     "Practical Dubai villa guides on AC maintenance, water tank cleaning, DEWA electrical safety, smart home automation, painting, and CCTV.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Dubai Villa Maintenance & Smart Home Guides",
+    title: "Dubai Villa Care & Smart Home Guides",
     description:
       "Practical Dubai villa guides on AC maintenance, water tank cleaning, DEWA electrical safety, smart home automation, painting, and CCTV.",
     url: `${siteConfig.url}/blog`,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dubai Villa Maintenance & Smart Home Guides",
+    title: "Dubai Villa Care & Smart Home Guides",
     description:
       "Practical Dubai villa guides on AC maintenance, water tank cleaning, DEWA electrical safety, smart home automation, painting, and CCTV.",
     images: [`${siteConfig.url}/generated/hero-blog.jpg`],

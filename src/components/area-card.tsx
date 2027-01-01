@@ -12,7 +12,7 @@ export interface AreaCardProps {
 
 export function AreaCard({ area }: AreaCardProps) {
   return (
-    <article className="group relative h-full filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-[transform,filter] duration-300 ease-out hover:-translate-y-1 hover:drop-shadow-[0_12px_22px_rgba(16,37,77,0.12)]">
+    <article className="group relative h-full filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-[filter] duration-300 ease-out hover:drop-shadow-[0_12px_22px_rgba(16,37,77,0.12)]">
       {/* Outer border wrapper with compact chamfered top-left corner */}
       <div
         className="relative h-full bg-slate-200/90 p-[1px] transition-colors duration-300 group-hover:bg-slate-300"

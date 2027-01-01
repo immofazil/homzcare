@@ -61,13 +61,13 @@ export function EditorialTeamMosaic() {
                 key={member.id}
                 className={`reveal ${delays[idx] ?? ""} group flex flex-col items-center text-center min-w-0`}
               >
-                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden shadow-[0_14px_30px_-14px_rgba(16,37,77,0.35)] shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
+                <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden shadow-[0_14px_30px_-14px_rgba(16,37,77,0.35)] shrink-0">
                   <Image
                     src={member.image}
                     alt={`${member.name}, ${member.role}`}
                     fill
                     sizes="144px"
-                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover object-top"
                   />
                 </div>
 

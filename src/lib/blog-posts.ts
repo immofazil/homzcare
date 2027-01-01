@@ -173,9 +173,9 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        h2: "8. Turnkey Pricing Benchmarks and Warranty Protection in Dubai",
+        h2: "8. What Affects Your Quote and Warranty Protection in Dubai",
         paragraphs: [
-          "Transparent pricing is essential when choosing a low-voltage technical contractor in Dubai. A turnkey 4-camera 4K wired installation for a townhome typically ranges from AED 1,800 to AED 2,500. A comprehensive 8-camera 4K system for a 4 to 5-bedroom villa (including NVR, 6TB surveillance drive, pure copper Cat6 cabling, concealed conduit, and mobile configuration) ranges from AED 2,800 to AED 4,500. Large luxury estates requiring 12 to 16 cameras with PTZ tracking range from AED 5,500 to AED 9,500.",
+          "Transparent pricing is essential when choosing a low-voltage technical contractor in Dubai. Your quote depends on the number of cameras, recorder and storage size, cable run lengths, and whether you need motorized PTZ cameras. Ask for the equipment and the installation labor to be listed separately in writing.",
           "Confirm your installation includes clear post-installation technical support and documented system handover.",
         ],
         internalLink: {
@@ -188,7 +188,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: "How much does a complete 8-camera 4K CCTV system cost for a Dubai villa?",
-        a: "A turnkey 8-camera wired 4K CCTV package for a standard Dubai villa, including an 8-channel PoE NVR, 6TB surveillance hard drive, high-grade Cat6 cabling, neat conduit installation, and mobile app setup, typically costs between AED 2,800 and AED 4,500 depending on cable run lengths and architectural layout.",
+        a: "It depends on the recorder, hard drive size, cable run lengths, and your villa layout. Send us a few photos or book a site visit. We confirm a fixed price in writing before any work starts.",
       },
       {
         q: "Are CCTV installations legally compliant with Dubai Police and SIRA guidelines for private residences?",
@@ -333,7 +333,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: "How much does an Annual Maintenance Contract (AMC) cost in Dubai?",
-        a: "Basic 1 to 2-bedroom apartment AMCs start around AED 1,100 per year. Comprehensive villa contracts covering unlimited emergency callouts, 4 scheduled quarterly AC overhauls, plumbing, and electrical inspections range from AED 2,800 to AED 6,500 per year depending on built-up area and property age.",
+        a: "It depends on the size and age of your property, the number of AC units, and how many visits you want each year. We confirm a fixed price in writing before any work starts.",
       },
       {
         q: "How often should AC filters be cleaned in the UAE?",
@@ -472,9 +472,9 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        h2: "6. Budgeting, Payback Periods, and Property Valuation Lift",
+        h2: "6. Planning, Payback Periods, and Property Valuation Lift",
         paragraphs: [
-          "A standard smart home package for a 2-bedroom apartment (smart climate control, lighting scenes, and keyless smart lock) starts from AED 3,500. Full 4 to 5-bedroom villa automations range from AED 8,000 to AED 22,000 depending on lighting circuit counts and motorized curtain integration.",
+          "A typical smart home package for a 2-bedroom apartment covers climate control, lighting scenes, and a keyless smart lock. Full villa automation depends on the number of lighting circuits and whether you add motorized curtains.",
           "With DEWA energy bill reductions averaging up to 22% annually, smart climate controls typically pay for themselves within 4 to 6 months of operation.",
         ],
       },
@@ -482,7 +482,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: "How much does it cost to automate a villa in Dubai?",
-        a: "A standard apartment automation package (smart lighting, smart thermostat, and digital door lock) starts from AED 3,500. Full 4-bedroom villa integrations range from AED 8,000 to AED 22,000 depending on lighting circuits, smart motorized curtains, and audio distribution.",
+        a: "It depends on the number of lighting circuits and rooms, and whether you add motorized curtains or audio. You can start with a few rooms and add more later. We confirm a fixed price in writing before any work starts.",
       },
       {
         q: "Can I take my smart devices with me if I move to a new home?",
@@ -608,9 +608,9 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        h2: "6. Complete Villa Networking Cost and Timeline Guide",
+        h2: "6. Choosing the Right Network for Your Villa",
         paragraphs: [
-          "A turnkey 3-node Tri-Band Wi-Fi 6 mesh setup with installation starts around AED 1,200. Full enterprise villa installations with 4 to 6 ceiling access points, structured patch panels, and concealed Cat6 cabling range from AED 2,800 to AED 5,500.",
+          "A 3-node Tri-Band Wi-Fi 6 mesh suits many homes. Larger villas often need 4 to 6 ceiling access points, structured patch panels, and concealed Cat6 cabling.",
           "All cabling is routed neatly through existing telecommunication conduits and ceiling cavities with zero cosmetic wall damage.",
         ],
         internalLink: {
@@ -623,7 +623,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: "How much does a whole-villa Wi-Fi system cost in Dubai?",
-        a: "A 3-node Tri-Band Wi-Fi 6 mesh system with professional installation starts around AED 1,200. Full enterprise villa setups with 4 to 6 ceiling access points and concealed Cat6 cabling range from AED 2,800 to AED 5,500 depending on villa size and floor count.",
+        a: "It depends on your villa size, the number of floors and access points, and how much new cabling is needed. We confirm a fixed price in writing before any work starts.",
       },
       {
         q: "Will new Wi-Fi access points work with my existing Etisalat or Du router?",
@@ -756,16 +756,16 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        h2: "6. Pricing, Package Options, and Scheduling Advice",
+        h2: "6. Package Options and Scheduling Advice",
         paragraphs: [
-          "A standard deep chemical service for a split or ducted AC unit starts at AED 199 per unit. Comprehensive villa packages covering 4 to 6 units typically range from AED 650 to AED 1,200. Scheduling your visit in early spring ensures unhurried technical care before seasonal technician shortages occur.",
+          "You can book a deep chemical service for a single split or ducted AC unit, or a villa package covering every unit in one visit. Scheduling your visit in early spring ensures unhurried technical care before seasonal technician shortages occur.",
         ],
       },
     ],
     faqs: [
       {
         q: "How much does professional AC servicing cost in Dubai?",
-        a: "A standard deep chemical service for a split or ducted AC unit starts at AED 199 per unit. Comprehensive villa packages covering 4 to 6 units typically range from AED 650 to AED 1,200.",
+        a: "It depends on the number and type of AC units, their condition, and whether the ducts need cleaning too. We confirm a fixed price in writing before any work starts.",
       },
       {
         q: "How often should AC coils be chemically washed in Dubai?",
@@ -825,8 +825,8 @@ export const blogPosts: BlogPost[] = [
     specifications: [
       { label: "Licensing Authority", value: "Dubai DET Licensed Technical Services" },
       { label: "Scope & Gate-Pass Readiness", value: "Written Scope + Community NOC Ready" },
-      { label: "Typical Single-Task Visit", value: "AED 149 to AED 199 Fixed Price" },
-      { label: "Multi-Task Half-Day Package", value: "AED 350 to AED 550" },
+      { label: "Quote Type", value: "Fixed, Itemized, and in Writing" },
+      { label: "Visit Options", value: "Single Task, Half Day, or Full Day" },
       { label: "Response Window", value: "30-45 minutes across major Dubai areas" },
     ],
     pullQuote: {
@@ -903,9 +903,9 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        h2: "6. Fair Pricing Benchmarks for Common Handyman Tasks in Dubai",
+        h2: "6. Choosing the Right Handyman Visit in Dubai",
         paragraphs: [
-          "Standard single-task visits in Dubai start from AED 149 to AED 199. Multi-task punch list packages (e.g., hanging 4 mirrors, fixing 2 door handles, and mounting a 65-inch TV) range from AED 350 to AED 550 fixed price. Half-day and full-day dedicated technician rentals range from AED 450 to AED 850.",
+          "Book a single-task visit for one small job. If you have a list, such as hanging 4 mirrors, fixing 2 door handles, and mounting a 65-inch TV, group the jobs into a half-day or full-day visit so they are done together.",
         ],
         internalLink: {
           text: "Explore all residential communities and areas we serve across Dubai",
@@ -917,7 +917,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: "How much does a handyman visit cost in Dubai?",
-        a: "Standard single-task visits start from AED 149 to AED 199. Multi-task punch list packages (e.g., hanging 4 mirrors, fixing 2 door handles, mounting a TV) range from AED 350 to AED 550 fixed price.",
+        a: "It depends on the number of jobs, the wall type, and any materials needed. Send photos of each job on WhatsApp. We confirm a fixed price in writing before any work starts.",
       },
       {
         q: "Can a handyman mount heavy items onto Dubai drywall partitions?",
@@ -1046,7 +1046,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: "How much does villa water tank cleaning cost in Dubai?",
-        a: "Standard cleaning and disinfection for a single residential GRP or underground villa tank typically ranges from AED 350 to AED 650 depending on tank capacity and roof accessibility.",
+        a: "It depends on the size and number of tanks and how easy they are to reach. We confirm a fixed price in writing before any work starts.",
       },
       {
         q: "Is the water safe to use immediately after sanitization?",
@@ -1159,7 +1159,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: "How much does a full villa electrical safety inspection cost?",
-        a: "A complete DB thermal scan, terminal tightening, phase load test, and ELCB diagnostic typically starts from AED 249 to AED 399 depending on the number of sub-distribution boards in the villa.",
+        a: "It depends on the number of distribution boards in your villa. The visit covers a thermal scan, terminal tightening, a phase load test, and ELCB checks. We confirm a fixed price in writing before any work starts.",
       },
       {
         q: "Why does my kitchen or water heater switch feel warm to the touch?",

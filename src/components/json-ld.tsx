@@ -74,7 +74,6 @@ export const localBusinessSchema = () => ({
   url: siteConfig.url,
   telephone: siteConfig.phone.primary,
   email: siteConfig.email,
-  priceRange: "AED 150 - AED 25000",
   knowsAbout: KNOWS_ABOUT,
   address: ADDRESS,
   geo: {

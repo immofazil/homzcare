@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { HiArrowRight, HiCheck, HiOutlinePhone } from "react-icons/hi2";
 import { siteConfig } from "@/lib/site-config";
 import { serviceBySlug } from "@/lib/data";
+import { blogPosts } from "@/lib/blog-posts";
+import { BlogCard } from "@/components/blog/BlogCard";
 import {
   JsonLd,
   breadcrumbSchema,
@@ -85,6 +87,10 @@ export default async function ServiceDetailPage({
     .map((relSlug) => getServicePageData(relSlug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
     .slice(0, 3);
+
+  const guides = data.guides
+    .map((guideSlug) => blogPosts.find((post) => post.slug === guideSlug))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post));
 
   return (
     <div className="min-h-screen bg-white text-[#10254D] font-sans">
@@ -361,7 +367,28 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* =====================================================================
-          8. RELATED VILLA SERVICES CLOSING STRIP (Photo-Backed Buttons)
+          8. ARTICLES ABOUT THIS SERVICE
+          ===================================================================== */}
+      {guides.length > 0 && (
+        <section aria-labelledby="guides-heading" className="bg-[#F4F7FC] py-12 sm:py-16">
+          <div className="reveal container-x max-w-[1040px] mx-auto">
+            <h2
+              id="guides-heading"
+              className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#10254D] tracking-tight text-center"
+            >
+              Helpful Guides Before You Book
+            </h2>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+              {guides.map((post) => (
+                <BlogCard key={post.slug} post={post} variant="horizontal" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =====================================================================
+          9. RELATED VILLA SERVICES CLOSING STRIP (Photo-Backed Buttons)
           ===================================================================== */}
       {relatedServices.length > 0 && (
         <section className="bg-white py-12 sm:py-16">
@@ -379,14 +406,14 @@ export default async function ServiceDetailPage({
                 <Link
                   key={rel.slug}
                   href={`/services/${rel.slug}`}
-                  className="group relative flex min-h-[112px] sm:min-h-[124px] items-center justify-center overflow-hidden rounded-[12px] px-5 py-4 text-center shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10254D] focus-visible:ring-offset-2"
+                  className="group relative flex min-h-[112px] sm:min-h-[124px] items-center justify-center overflow-hidden rounded-[12px] px-5 py-4 text-center shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10254D] focus-visible:ring-offset-2"
                 >
                   <Image
                     src={rel.heroImage}
                     alt={rel.heroImageAlt}
                     fill
                     sizes="(max-width: 640px) 100vw, 280px"
-                    className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover object-center"
                   />
                   <div
                     aria-hidden="true"

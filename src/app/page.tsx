@@ -19,7 +19,7 @@ import {
 
 export const dynamic = "force-static";
 
-const homeTitle = "Homzcare Dubai | Villa AC, Smart Home & Property Maintenance";
+const homeTitle = "Homzcare Dubai | Smart Home, AC & Villa Care Team";
 const homeDescription =
   "Licensed villa AC maintenance, deep cleaning, smart home automation, SIRA-aligned CCTV, and 24/7 MEP support across 16 Dubai villa communities.";
 
@@ -246,7 +246,7 @@ export default function HomePage() {
                         alt={post.featuredImage.alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 620px"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className="object-cover"
                       />
                     </div>
                     <h3 className="mt-3.5 text-xl sm:text-[22px] font-bold text-[#10254D] group-hover:text-[#1B3A6B] transition-colors leading-[1.28] tracking-[-0.015em]">
@@ -272,7 +272,7 @@ export default function HomePage() {
                           alt={post.featuredImage.alt}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
-                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                          className="object-cover"
                         />
                       </div>
                       <h3 className="mt-3 text-[16px] sm:text-[17px] font-bold text-[#10254D] group-hover:text-[#1B3A6B] transition-colors leading-[1.3]">

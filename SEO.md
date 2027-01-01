@@ -59,14 +59,13 @@ from the website. Google ranks them by relevance, distance and how well known yo
 | Search | Page |
 | --- | --- |
 | homzcare, homzcare dubai | `/` |
-| villa maintenance company Dubai | `/` and `/services` |
 | CCTV installation Dubai villa | `/services/cctv-surveillance` |
 | smart lighting Dubai | `/services/smart-lighting` |
 | smart door lock installation Dubai | `/services/access-control` |
 | home automation Dubai | `/services/home-automation` |
-| villa AC maintenance Dubai, duct cleaning | `/services/ac-energy-management` |
-| home cinema installation Dubai | `/services/audio-video-solutions` |
-| villa AMC Dubai, 24/7 handyman | `/services/maintenance-support` |
+| villa AC maintenance, AC repair, AC cleaning, duct cleaning | `/services/ac-energy-management` |
+| home theatre or home cinema installation Dubai | `/services/audio-video-solutions` |
+| villa maintenance Dubai, villa AMC, 24/7 handyman | `/services/maintenance-support` |
 | how to choose a CCTV system for a villa | `/blog/how-to-choose-cctv-system-dubai-villa` |
 | home maintenance checklist UAE | `/blog/annual-home-maintenance-checklist-uae` |
 | smart home upgrades that add value | `/blog/smart-home-upgrades-that-add-value` |

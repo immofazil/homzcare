@@ -93,7 +93,7 @@ export function WhyHomzCare() {
 
             {/* Right Overlapping Photo Tile + Caption */}
             <div className="reveal-right delay-150 sm:absolute sm:-right-4 md:-right-10 lg:-right-16 sm:top-[16%] z-20 flex flex-col items-end gap-2.5">
-              <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden shadow-[0_18px_40px_-18px_rgba(16,37,77,0.42)] bg-white shrink-0 transition-transform duration-300 hover:-translate-y-1">
+              <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden shadow-[0_18px_40px_-18px_rgba(16,37,77,0.42)] bg-white shrink-0">
                 <Image
                   src="/why/poster-inspect.jpg"
                   alt="Site engineer inspecting a modern villa exterior"
@@ -124,7 +124,7 @@ export function WhyHomzCare() {
           {/* 3 x 2 Asymmetric Poster Grid (with Seam-Bridging Photo at Top-Left) */}
           <div className="relative max-w-[820px] mx-auto">
             {/* Seam-Bridging Photo Tile (Overlapping White Zone, Strip, and ONLY the empty corner of Card 1) */}
-            <div className="reveal-scale sm:hidden md:block absolute -top-[136px] left-0 md:-top-[194px] md:-left-[162px] lg:-top-[238px] lg:-left-[210px] z-30 w-36 h-36 md:w-52 md:h-52 lg:w-64 lg:h-64 rounded-2xl overflow-hidden shadow-[0_20px_44px_-18px_rgba(16,37,77,0.45)] bg-white transition-transform duration-300 hover:-translate-y-1">
+            <div className="reveal-scale sm:hidden md:block absolute -top-[136px] left-0 md:-top-[194px] md:-left-[162px] lg:-top-[238px] lg:-left-[210px] z-30 w-36 h-36 md:w-52 md:h-52 lg:w-64 lg:h-64 rounded-2xl overflow-hidden shadow-[0_20px_44px_-18px_rgba(16,37,77,0.45)] bg-white">
               <Image
                 src="/why/poster-plan.jpg"
                 alt="Villa floor plan, keys, level, and hard hat prepared before maintenance work"

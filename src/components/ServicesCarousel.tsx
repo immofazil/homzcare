@@ -201,7 +201,7 @@ export function ServicesCarousel() {
                   className={`group relative overflow-hidden flex flex-col items-center justify-end text-center p-6 rounded-2xl border-0 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-navy focus-visible:outline-none min-h-[210px] sm:min-h-[235px] bg-[#0D203F] ${
                     isSelected
                       ? "ring-2 ring-navy shadow-[0_18px_40px_-12px_rgba(16,37,77,0.4)] -translate-y-1 z-10 cursor-pointer"
-                      : "hover:-translate-y-1 hover:shadow-[0_16px_36px_-12px_rgba(16,37,77,0.34)] cursor-pointer"
+                      : "hover:shadow-[0_16px_36px_-12px_rgba(16,37,77,0.34)] cursor-pointer"
                   }`}
                 >
                   {/* Full-Bleed Service Background Image */}
@@ -210,7 +210,7 @@ export function ServicesCarousel() {
                     alt={`${s.shortName} for Dubai villas`}
                     fill
                     sizes="(max-width: 640px) 88vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover object-center"
                   />
 
                   {/* Dark Navy Scrim for High Contrast Readability */}

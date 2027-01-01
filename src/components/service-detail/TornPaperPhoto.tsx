@@ -30,7 +30,7 @@ export function TornPaperPhoto({ src, alt }: TornPaperPhotoProps) {
       />
 
       {/* Main White Torn-Edge Photographic Frame */}
-      <div className="relative z-10 filter drop-shadow-[0_14px_26px_rgba(16,37,77,0.18)] transition-transform duration-300 hover:-translate-y-0.5">
+      <div className="relative z-10 filter drop-shadow-[0_14px_26px_rgba(16,37,77,0.18)]">
         <div
           className="bg-[#FDFCFA] p-2.5 sm:p-3.5"
           style={{ clipPath: TORN_OUTER_CLIP }}

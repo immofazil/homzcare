@@ -263,7 +263,7 @@ export function SearchClient() {
                   alt={`${service.shortName} in Dubai`}
                   fill
                   sizes={idx === 0 ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
-                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="object-cover object-center"
                 />
                 <span
                   className="absolute inset-0 bg-gradient-to-t from-[#091830]/90 via-[#091830]/40 to-[#091830]/10"

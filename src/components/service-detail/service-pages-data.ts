@@ -57,12 +57,18 @@ export interface ServicePageData {
 
   // Section 5: FAQs
   faqs: ServiceFaqItem[];
+  /** Slugs of the articles shown under the contact section. */
+  guides: string[];
   emailSubject: string;
 }
 
 export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
   "cctv-surveillance": {
     slug: "cctv-surveillance",
+    guides: [
+      "how-to-choose-cctv-system-dubai-villa",
+      "wifi-dead-zones-dubai-villas",
+    ],
     shortName: "CCTV & Surveillance",
     metaTitle: "CCTV Installation Dubai Villas | 4K PoE NVR",
     metaDescription:
@@ -87,7 +93,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
       "Consumer Wi-Fi cameras drop signal behind reinforced concrete villa walls and lose battery life in 50°C heat. Homzcare installs hardwired pure-copper Cat6 PoE cameras with concealed conduit and a private local NVR inside your home across Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha Villas, and Palm Jumeirah.",
     introHighlights: [
       { lead: "Hardwired 4K PoE optics with", strong: "concealed Cat6 conduit and zero loose wires" },
-      { lead: "Private local NVR storage with", strong: "30 to 90 days continuous recording and AED 0 cloud fees" },
+      { lead: "Private local NVR storage with", strong: "30 to 90 days continuous recording and no cloud fees" },
       { lead: "Heat-sealed IP67 metal housings rated for", strong: "Dubai summer heat, dust, and coastal humidity" },
       { lead: "Encrypted iOS & Android live viewing plus", strong: "hands-on playback and app handover" },
     ],
@@ -98,7 +104,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
     explorerHighlight: "real villa blind spots",
     stripPillars: [
       "SIRA-Aligned Placement",
-      "AED 0 Monthly Fees",
+      "No Monthly Fees",
       "Concealed Cat6 Cabling",
     ],
     zones: [
@@ -172,7 +178,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
       {
         title: "Private Local Storage, Zero Monthly Fees",
         description:
-          "Your footage stays encrypted on your own dedicated NVR inside the villa rather than third-party cloud servers, giving you full privacy and AED 0 recurring fees.",
+          "Your footage stays encrypted on your own dedicated NVR inside the villa rather than third-party cloud servers, giving you full privacy and no recurring fees.",
       },
     ],
 
@@ -203,6 +209,10 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
 
   "smart-lighting": {
     slug: "smart-lighting",
+    guides: [
+      "smart-home-upgrades-that-add-value",
+      "dewa-electrical-safety-db-guide-dubai",
+    ],
     shortName: "Smart Lighting",
     metaTitle: "Smart Lighting Dubai Villas | Dimming & Scenes",
     metaDescription:
@@ -343,6 +353,10 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
 
   "access-control": {
     slug: "access-control",
+    guides: [
+      "smart-home-upgrades-that-add-value",
+      "how-to-choose-cctv-system-dubai-villa",
+    ],
     shortName: "Access Control",
     metaTitle: "Smart Door Locks Dubai Villas | Access Control",
     metaDescription:
@@ -483,6 +497,10 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
 
   "home-automation": {
     slug: "home-automation",
+    guides: [
+      "smart-home-upgrades-that-add-value",
+      "wifi-dead-zones-dubai-villas",
+    ],
     shortName: "Home Automation",
     metaTitle: "Home Automation Dubai Villas | Smart Systems",
     metaDescription:
@@ -623,10 +641,14 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
 
   "ac-energy-management": {
     slug: "ac-energy-management",
+    guides: [
+      "ac-maintenance-before-summer-dubai",
+      "annual-home-maintenance-checklist-uae",
+    ],
     shortName: "AC & Energy Management",
-    metaTitle: "AC Maintenance Dubai Villas | Ducts & Repair",
+    metaTitle: "AC Repair & Maintenance Dubai Villas | Ducts",
     metaDescription:
-      "Licensed Dubai villa AC maintenance, chemical coil washing, duct sanitization, 24/7 cooling repair, and Nest or Ecobee smart thermostat installation.",
+      "Licensed villa AC repair, AC cleaning and maintenance in Dubai: coil washing, duct cleaning, 24/7 breakdown help, and Nest or Ecobee thermostats.",
     ogDescription:
       "Certified HVAC maintenance, coil and duct sanitization, emergency AC breakdown repair, and smart thermostat tuning for private Dubai villas.",
     schemaName: "AC & Energy Management Solutions Dubai",
@@ -636,9 +658,9 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
     heroImage: "/generated/svc-ac.jpg",
     heroImageAlt:
       "Homzcare licensed HVAC technician checking air conditioning unit pressure and airflow in a Dubai villa",
-    heroTitle: "AC Maintenance & Energy Care for Dubai Villas",
+    heroTitle: "AC Maintenance & Repair for Dubai Villas",
     heroSummary:
-      "Deep chemical coil washing, duct and diffuser sanitization, rapid breakdown repair, and smart thermostat tuning engineered to restore crisp cooling and lower summer DEWA bills.",
+      "Deep AC cleaning with chemical coil washing, duct cleaning, fast AC repair, and smart thermostat tuning to restore crisp cooling and lower summer DEWA bills.",
     heroWhatsappText:
       "Hello Homzcare, I would like to request a free AC maintenance or smart thermostat quotation for my villa in Dubai.",
 
@@ -688,7 +710,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
       },
       {
         id: "duct-diffusers",
-        title: "Duct Sanitization and Linear Diffuser Cleaning",
+        title: "AC Duct Cleaning and Linear Diffuser Care",
         summary:
           "Condensation mixed with fine Dubai dust coats supply ducts and linear slot diffusers, leaving stale odors and restricting cold airflow into bedrooms.",
         detail:
@@ -750,7 +772,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
         a: "Most Dubai villas use 220V 3-speed fan coil units or split ducted systems. We check your thermostat backbox wiring first and install the proper 24V relay interface where required so Nest or Ecobee controls fan speeds and cooling reliably.",
       },
       {
-        q: "Do you handle urgent AC breakdowns at night or on weekends?",
+        q: "Do you handle urgent AC repair at night or on weekends?",
         a: "Yes. Our emergency HVAC technicians operate 24/7 across Dubai Springs, Jumeirah Golf Estates, JBR, Dubai Hills Estate, Al Barsha Villas, and Palm Jumeirah with typical arrival times of 30 to 45 minutes.",
       },
       {
@@ -763,10 +785,14 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
 
   "audio-video-solutions": {
     slug: "audio-video-solutions",
+    guides: [
+      "wifi-dead-zones-dubai-villas",
+      "smart-home-upgrades-that-add-value",
+    ],
     shortName: "Audio & Video Solutions",
-    metaTitle: "Home Cinema & AV Dubai Villas | Ceiling Audio",
+    metaTitle: "Home Theatre & Cinema Dubai | Ceiling Speakers",
     metaDescription:
-      "Multi-room audio, flush ceiling speakers, 4K Dolby Atmos home cinema rooms, IP66 garden speakers, and clean OLED TV mounting for private Dubai villas.",
+      "Home theatre and 4K Dolby Atmos cinema rooms, multi-room audio, flush ceiling speakers, garden speakers, and clean TV mounting for Dubai villas.",
     ogDescription:
       "Concealed in-ceiling speakers, multi-room Sonos and Bluesound audio, private 4K home cinemas, and clean TV wall mounting for Dubai villas.",
     schemaName: "Audio & Video Solutions & Home Theater Dubai",
@@ -778,7 +804,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
       "Luxury minimalist Dubai villa media room with flush OLED TV and frameless in-ceiling speakers",
     heroTitle: "Audio & Video Solutions for Dubai Villas",
     heroSummary:
-      "Flush-mounted architectural ceiling speakers, multi-room music streaming, private 4K Dolby Atmos cinema rooms, and weatherproof garden soundscapes wired cleanly with zero visible cables.",
+      "Flush-mounted architectural ceiling speakers, multi-room music streaming, private 4K Dolby Atmos home theatre rooms, and weatherproof garden soundscapes wired cleanly with zero visible cables.",
     heroWhatsappText:
       "Hello Homzcare, I would like to request a free audio & video quotation for my villa in Dubai.",
 
@@ -787,7 +813,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
       "Great villa audio should fill living areas, cinema rooms, and poolside patios without trailing wires or bulky boxes. Our AV engineers check ceiling void depth before making dust-controlled gypsum cutouts, isolate shielded audio cabling from AC power lines, and calibrate every room before handover.",
     introHighlights: [
       { lead: "Frameless paintable in-ceiling speakers with", strong: "independent or grouped multi-room streaming" },
-      { lead: "Private 4K laser projection and", strong: "calibrated Dolby Atmos surround sound rooms" },
+      { lead: "Private 4K laser projection and", strong: "calibrated Dolby Atmos home cinema rooms" },
       { lead: "Flush OLED TV wall mounting with", strong: "recessed conduits and zero hanging cords" },
       { lead: "Weather-sealed IP66 outdoor speakers built for", strong: "Dubai villa gardens, pergolas, and poolsides" },
     ],
@@ -820,7 +846,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
       },
       {
         id: "home-cinema",
-        title: "Private 4K Laser Projection and Dolby Atmos",
+        title: "Home Theatre Rooms with 4K Projection and Dolby Atmos",
         summary:
           "Dedicated media rooms engineered with 4K laser projectors, ambient-light-rejecting screens, recessed surround speakers, and calibrated active subwoofers.",
         detail:
@@ -903,6 +929,14 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
 
   "maintenance-support": {
     slug: "maintenance-support",
+    guides: [
+      "annual-home-maintenance-checklist-uae",
+      "villa-water-tank-cleaning-guide-dubai",
+      "dewa-electrical-safety-db-guide-dubai",
+      "villa-painting-weatherproofing-guide-dubai",
+      "what-to-look-for-hiring-handyman-dubai",
+      "ac-maintenance-before-summer-dubai",
+    ],
     shortName: "Maintenance & Support",
     metaTitle: "Villa Maintenance & AMC Dubai | 24/7 Support",
     metaDescription:

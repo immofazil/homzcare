@@ -166,6 +166,7 @@ export const services: Service[] = [
     ],
     related: ["home-automation", "smart-lighting", "cctv-surveillance"],
     keywords: [
+      "Home theatre Dubai",
       "Audio video solutions Dubai",
       "Home theater installation Dubai",
       "Ceiling speakers Dubai",
