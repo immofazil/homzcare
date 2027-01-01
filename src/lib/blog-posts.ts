@@ -1,3 +1,5 @@
+import type { TextLink } from "@/components/LinkedText";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -30,6 +32,8 @@ export type BlogPost = {
     text: string;
   };
   relatedSlugs?: string[];
+  /** Words inside the article that link to another page. */
+  textLinks?: TextLink[];
   content: {
     h2: string;
     paragraphs: string[];
@@ -91,6 +95,9 @@ export const blogPosts: BlogPost[] = [
       text: "Always mount outdoor cameras under architectural roof eaves or install specialized sun hoods. When high coastal humidity hits 90% in August, direct morning sunlight on unprotected camera domes causes condensation that blurs footage during critical morning hours.",
     },
     relatedSlugs: ["smart-home-upgrades-that-add-value", "wifi-dead-zones-dubai-villas"],
+    textLinks: [
+      { phrase: "concrete walls block Wi-Fi signals", href: "/blog/wifi-dead-zones-dubai-villas" },
+    ],
     content: [
       {
         h2: "1. Understanding Villa Security Challenges Across Dubai Communities",
@@ -262,6 +269,11 @@ export const blogPosts: BlogPost[] = [
       text: "Wash or replace your indoor AC return air filters every 4 weeks during peak summer (June to September). Clogged filters force compressors to work 30% harder and cause evaporator coil freeze-ups.",
     },
     relatedSlugs: ["ac-maintenance-before-summer-dubai", "what-to-look-for-hiring-handyman-dubai"],
+    textLinks: [
+      { phrase: "pre-summer HVAC deep overhaul", href: "/blog/ac-maintenance-before-summer-dubai" },
+      { phrase: "water tank cleaning and sanitization", href: "/blog/villa-water-tank-cleaning-guide-dubai" },
+      { phrase: "Electrical distribution board thermal scans", href: "/blog/dewa-electrical-safety-db-guide-dubai" },
+    ],
     content: [
       {
         h2: "1. The Hidden Cost of Deferred Maintenance in the UAE",
@@ -407,6 +419,10 @@ export const blogPosts: BlogPost[] = [
       text: "Before buying smart switches, ensure your wall switch boxes have a neutral wire (blue). Older UAE villas may have switch loops with live only, which require specialized no-neutral smart modules.",
     },
     relatedSlugs: ["how-to-choose-cctv-system-dubai-villa", "ac-maintenance-before-summer-dubai"],
+    textLinks: [
+      { phrase: "Smart Keyless Access & Video Intercoms", href: "/services/access-control" },
+      { phrase: "Wi-Fi infrastructure", href: "/blog/wifi-dead-zones-dubai-villas" },
+    ],
     content: [
       {
         h2: "1. The Dubai Rental Market: Why Smart Features Win Tenants",
@@ -557,6 +573,9 @@ export const blogPosts: BlogPost[] = [
       text: "Never rely purely on wireless repeating between mesh nodes across multi-story villas. Always connect each access point back to the main switch using concealed Cat6 Ethernet cabling.",
     },
     relatedSlugs: ["how-to-choose-cctv-system-dubai-villa", "smart-home-upgrades-that-add-value"],
+    textLinks: [
+      { phrase: "smart home hubs", href: "/blog/smart-home-upgrades-that-add-value" },
+    ],
     content: [
       {
         h2: "1. The Truth About 'Slow Internet' in Dubai",
@@ -565,9 +584,9 @@ export const blogPosts: BlogPost[] = [
           "The bottleneck is almost never your telecommunication subscription speed. It is the fundamental physics of radio waves colliding with thick reinforced concrete slabs, dense aerated blockwork, and metal electrical enclosures.",
         ],
         internalLink: {
-          text: "See how Homzcare designs structured home networks & smart hubs",
+          text: "See how Homzcare plans smart home systems and checks Wi-Fi coverage",
           href: "/services/home-automation",
-          label: "View Networking Services",
+          label: "View Home Automation",
         },
       },
       {
@@ -837,7 +856,7 @@ export const blogPosts: BlogPost[] = [
       title: "Drywall Mounting Rule in Dubai",
       text: "Never allow a handyman to use standard plastic wall plugs on hollow gypsum partition walls for TVs or heavy mirrors. Insist on heavy-duty metal spring toggle anchors or Fischer Duopower plugs rated for hollow blockwork.",
     },
-    relatedSlugs: ["annual-home-maintenance-checklist-uae", "how-to-choose-cctv-system-dubai-villa"],
+    relatedSlugs: ["annual-home-maintenance-checklist-uae", "villa-painting-weatherproofing-guide-dubai"],
     content: [
       {
         h2: "1. Navigating Dubai's Technical Maintenance Services Market",
@@ -1109,6 +1128,9 @@ export const blogPosts: BlogPost[] = [
       text: "Press the small 'T' (Test) button on your distribution board's ELCB/RCD breaker every six months. If the switch fails to trip instantaneously, its internal mechanical latch has seized and must be replaced immediately.",
     },
     relatedSlugs: ["ac-maintenance-before-summer-dubai", "smart-home-upgrades-that-add-value"],
+    textLinks: [
+      { phrase: "smart home hubs", href: "/services/home-automation" },
+    ],
     content: [
       {
         h2: "1. Why Villa Electrical Panels Work Hardest Between May and September",
@@ -1225,9 +1247,9 @@ export const blogPosts: BlogPost[] = [
           "Indoors, continuous air conditioning creates sharp humidity differentials around bathroom doorways, AC linear diffusers, and exterior window reveals. Using the wrong primer or skipping moisture-resistant undercoats leads to bubbling paint and yellowing near ceiling vents.",
         ],
         internalLink: {
-          text: "Request a fixed-price villa painting and finishing quote",
+          text: "See how our team looks after Dubai villas all year round",
           href: "/services/maintenance-support",
-          label: "Explore Painting Services",
+          label: "View Maintenance Services",
         },
       },
       {

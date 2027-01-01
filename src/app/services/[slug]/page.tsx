@@ -14,6 +14,7 @@ import {
   localBusinessSchema,
   serviceSchema,
 } from "@/components/json-ld";
+import { LinkedText } from "@/components/LinkedText";
 import { HomeContactCard } from "@/components/HomeContactCard";
 import { ServiceFaqAccordion } from "@/components/service-detail/ServiceFaqAccordion";
 import { ServiceProcessFlow } from "@/components/service-detail/ServiceProcessFlow";
@@ -256,10 +257,10 @@ export default async function ServiceDetailPage({
                       {zone.title}
                     </h3>
                     <p className="mt-4 text-sm text-[#334155] font-sans leading-[1.68]">
-                      {zone.summary}
+                      <LinkedText text={zone.summary} links={zone.textLinks} />
                     </p>
                     <p className="mt-3.5 text-sm text-[#475569] font-sans leading-[1.68]">
-                      {zone.detail}
+                      <LinkedText text={zone.detail} links={zone.textLinks} />
                     </p>
                   </div>
                 </div>

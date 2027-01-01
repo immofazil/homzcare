@@ -1,11 +1,14 @@
 import type { StaticImageData } from "next/image";
 import type { ServiceFaqItem } from "./ServiceFaqAccordion";
+import type { TextLink } from "@/components/LinkedText";
 
 export interface ServiceZone {
   id: string;
   title: string;
   summary: string;
   detail: string;
+  /** Words in the summary or detail that link to another page. */
+  textLinks?: TextLink[];
 }
 
 export interface ServiceExecutionStep {
@@ -699,6 +702,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Replace inaccurate manual dials with Nest, Ecobee, or Honeywell smart thermostats programmed around your family schedule and bedroom sleep temperatures.",
         detail:
           "Automated away setbacks stop empty guest rooms and daytime living areas from running full-blast cooling for ten hours a day, cutting monthly DEWA cooling load noticeably.",
+        textLinks: [{ phrase: "smart thermostats", href: "/services/home-automation" }],
       },
       {
         id: "ac-electrical",
@@ -1007,6 +1011,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageData> = {
           "Annual Maintenance Contracts replace surprise mid-summer breakdowns with scheduled quarterly visits covering AC units, electrical boards, plumbing valves, and ceiling hatches.",
         detail:
           "Each AMC also includes dedicated handyman hours for mounting shelves, tightening door closers, resealing wet areas, and keeping smart home or Wi-Fi hardware healthy.",
+        textLinks: [{ phrase: "handyman hours", href: "/blog/what-to-look-for-hiring-handyman-dubai" }],
       },
     ],
 

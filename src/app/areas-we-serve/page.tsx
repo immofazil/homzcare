@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd, breadcrumbSchema, localBusinessSchema } from "@/components/json-ld";
+import { LinkedText } from "@/components/LinkedText";
 import { AreaCard, type AreaItemData } from "@/components/area-card";
 import { HiOutlineArrowRight } from "react-icons/hi2";
 
@@ -164,7 +165,14 @@ export default function AreasPage() {
               Exclusive Coverage for <span className="text-[#1557A0] block sm:inline">Dubai Villas</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed max-w-2xl mx-auto">
-              We focus strictly on villas so our technicians carry the right equipment for multi-zone AC systems, private gardens, water tanks, and full-villa security. We do not service apartments.
+              <LinkedText
+                text="We focus strictly on villas so our technicians carry the right equipment for multi-zone AC systems, private gardens, water tanks, and full-villa security. We do not service apartments."
+                links={[
+                  { phrase: "multi-zone AC systems", href: "/services/ac-energy-management" },
+                  { phrase: "water tanks", href: "/services/maintenance-support" },
+                  { phrase: "full-villa security", href: "/services/cctv-surveillance" },
+                ]}
+              />
             </p>
           </div>
 

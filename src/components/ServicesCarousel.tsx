@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useState, useCallback, useEffect, useRef } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaCarouselType } from "embla-carousel";
-import { services, type Service } from "@/lib/data";
+import { services } from "@/lib/data";
 
 export const SERVICE_CARD_IMAGES: Record<string, string> = {
   "cctv-surveillance": "/generated/svc-cctv.jpg",
@@ -24,16 +23,11 @@ import {
 } from "react-icons/hi2";
 
 export function ServicesCarousel() {
-  const router = useRouter();
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // 1. Default State: No card is highlighted/selected on page load
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [isGrabbing, setIsGrabbing] = useState(false);
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(false);
 
-  // 2. Embla Carousel: 4 cards visible on desktop, non-looping with clean snapping
+  // Embla Carousel: 4 cards visible on desktop, non-looping with clean snapping
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: "start",
@@ -67,18 +61,6 @@ export function ServicesCarousel() {
     };
   }, [emblaApi, onSelect]);
 
-  // Click outside to deselect any active card
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setSelectedSlug(null);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
   // Keyboard navigation support
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -88,29 +70,13 @@ export function ServicesCarousel() {
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         scrollNext();
-      } else if (e.key === "Escape") {
-        setSelectedSlug(null);
       }
     },
     [scrollPrev, scrollNext]
   );
 
-  const handleCardClick = (s: Service, index: number) => {
-    if (selectedSlug === s.slug) {
-      // If already selected, clicking it again navigates to the page
-      router.push(`/services/${s.slug}`);
-    } else {
-      // Select the card with persistent highlight
-      setSelectedSlug(s.slug);
-      if (emblaApi) {
-        emblaApi.scrollTo(index);
-      }
-    }
-  };
-
   return (
     <div
-      ref={containerRef}
       className="relative w-full"
       onKeyDown={handleKeyDown}
       tabIndex={0}
@@ -178,37 +144,23 @@ export function ServicesCarousel() {
           }`}
         >
         <div className="flex touch-pan-y -ml-5 sm:-ml-6">
-          {services.map((s, idx) => {
-            const isSelected = selectedSlug === s.slug;
-
+          {services.map((s) => {
             return (
               <div
                 key={s.slug}
                 className="min-w-0 flex-[0_0_88%] sm:flex-[0_0_50%] lg:flex-[0_0_25%] pl-5 sm:pl-6"
               >
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={isSelected}
-                  aria-label={`${s.shortName} service`}
-                  onClick={() => handleCardClick(s, idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleCardClick(s, idx);
-                    }
-                  }}
-                  className={`group relative overflow-hidden flex flex-col items-center justify-end text-center p-6 rounded-2xl border-0 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-navy focus-visible:outline-none min-h-[210px] sm:min-h-[235px] bg-[#0D203F] ${
-                    isSelected
-                      ? "ring-2 ring-navy shadow-[0_18px_40px_-12px_rgba(16,37,77,0.4)] -translate-y-1 z-10 cursor-pointer"
-                      : "hover:shadow-[0_16px_36px_-12px_rgba(16,37,77,0.34)] cursor-pointer"
-                  }`}
+                <Link
+                  href={`/services/${s.slug}`}
+                  draggable={false}
+                  className="group relative overflow-hidden flex flex-col items-center justify-end text-center p-6 rounded-2xl border-0 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-navy focus-visible:outline-none min-h-[210px] sm:min-h-[235px] bg-[#0D203F] hover:shadow-[0_16px_36px_-12px_rgba(16,37,77,0.34)]"
                 >
                   {/* Full-Bleed Service Background Image */}
                   <Image
                     src={SERVICE_CARD_IMAGES[s.slug] ?? "/generated/hero-services.jpg"}
                     alt={`${s.shortName} for Dubai villas`}
                     fill
+                    draggable={false}
                     sizes="(max-width: 640px) 88vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover object-center"
                   />
@@ -216,11 +168,7 @@ export function ServicesCarousel() {
                   {/* Dark Navy Scrim for High Contrast Readability */}
                   <div
                     aria-hidden="true"
-                    className={`absolute inset-0 transition-colors duration-300 ${
-                      isSelected
-                        ? "bg-gradient-to-t from-[#091830]/92 via-[#091830]/55 to-[#091830]/25"
-                        : "bg-gradient-to-t from-[#091830]/88 via-[#091830]/42 to-[#091830]/18 group-hover:from-[#091830]/92 group-hover:via-[#091830]/50"
-                    }`}
+                    className="absolute inset-0 transition-colors duration-300 bg-gradient-to-t from-[#091830]/88 via-[#091830]/42 to-[#091830]/18 group-hover:from-[#091830]/92 group-hover:via-[#091830]/50"
                   />
 
                   {/* Foreground Content */}
@@ -230,23 +178,12 @@ export function ServicesCarousel() {
                     </h3>
 
                     <div className="mt-2 flex justify-center">
-                      {isSelected ? (
-                        <Link
-                          href={`/services/${s.slug}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-400 uppercase tracking-wider hover:text-emerald-300"
-                        >
-                          <span>Explore service</span>
-                          <HiOutlineArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      ) : (
-                        <span className="text-xs font-semibold text-white/80 group-hover:text-white transition-colors">
-                          View details
-                        </span>
-                      )}
+                      <span className="text-xs font-semibold text-white/80 group-hover:text-white transition-colors">
+                        View details
+                      </span>
                     </div>
                   </div>
-                </div>
+                </Link>
               </div>
             );
           })}

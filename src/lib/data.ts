@@ -108,7 +108,7 @@ export const services: Service[] = [
       "Dedicated wall-mounted smart touch control panels",
       "Remote management and real-time energy monitoring dashboards",
     ],
-    related: ["smart-lighting", "ac-energy-management", "cctv-surveillance", "audio-video-solutions"],
+    related: ["smart-lighting", "ac-energy-management", "audio-video-solutions"],
     keywords: [
       "Smart home automation Dubai",
       "Home automation company Dubai",

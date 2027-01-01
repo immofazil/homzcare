@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 import { type BlogPost } from "@/lib/blog-posts";
+import { LinkedText } from "@/components/LinkedText";
 import { ArticleSearchJump } from "@/components/blog/ArticleSearchJump";
 import {
   HiOutlineArrowLeft,
@@ -280,7 +281,7 @@ export function BlogArticleLayout({
                     key={idx}
                     className="text-[15px] sm:text-base text-[#1E293B] leading-[1.6] pl-1"
                   >
-                    {point}
+                    <LinkedText text={point} links={post.textLinks} />
                   </li>
                 ))}
               </ul>
@@ -339,13 +340,13 @@ export function BlogArticleLayout({
                 <h2>{sec.h2}</h2>
 
                 {sec.paragraphs.map((p, j) => (
-                  <p key={j}>{p}</p>
+                  <p key={j}><LinkedText text={p} links={post.textLinks} /></p>
                 ))}
 
                 {sec.listItems && sec.listItems.length > 0 && (
                   <ul className="my-4 space-y-2">
                     {sec.listItems.map((item, k) => (
-                      <li key={k}>{item}</li>
+                      <li key={k}><LinkedText text={item} links={post.textLinks} /></li>
                     ))}
                   </ul>
                 )}
